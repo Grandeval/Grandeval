@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Digital - Akino Store</title>
+  <meta name="description" content="Pilih katalog digital Akino Store: wallpaper estetik, manga, dan stok mobil. Lihat, pilih, lalu unduh atau pesan lewat WhatsApp.">
+  <link rel="canonical" href="https://akinoch.my.id/katalog.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #07070d;
+      --bg-card: rgba(255, 255, 255, .04);
+      --bg-card-hover: rgba(255, 255, 255, .08);
+      --fg: #f0f0f5;
+      --muted: #7a7a90;
+      --accent: #FFDD57;
+      --accent-dim: rgba(255, 221, 87, .12);
+      --border: rgba(255, 255, 255, .06);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --nav-bg: rgba(7, 7, 13, .6);
+      --nav-scrolled: rgba(7, 7, 13, .92);
+      --transition: .35s cubic-bezier(.25, .46, .45, .94);
+    }
+    body.light-theme {
+      --bg: #f5f5fa;
+      --bg-card: rgba(0, 0, 0, .04);
+      --bg-card-hover: rgba(0, 0, 0, .08);
+      --fg: #1a1a24;
+      --muted: #5a5a70;
+      --border: rgba(0, 0, 0, .08);
+      --nav-bg: rgba(245, 245, 250, .7);
+      --nav-scrolled: rgba(245, 245, 250, .95);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      padding-top: 76px;
+      min-height: 100vh;
+      transition: background var(--transition), color var(--transition);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: var(--font-body); border: none; background: none; color: inherit; }
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .7rem 2rem;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      min-height: 60px;
+    }
+    .navbar.scrolled { background: var(--nav-scrolled); }
+    .nav-brand {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .nav-actions { display: flex; align-items: center; gap: .4rem; }
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+    .nav-links { list-style: none; display: flex; align-items: center; gap: .15rem; }
+    .nav-links a {
+      display: block;
+      padding: .4rem .9rem;
+      border-radius: var(--radius-sm);
+      color: var(--muted);
+      font-size: .85rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--accent); background: var(--accent-dim); }
+    .dropdown { position: relative; }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 220px;
+      padding: .4rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(15, 15, 25, .96);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, .45);
+    }
+    body.light-theme .dropdown-menu { background: rgba(245, 245, 250, .96); }
+    .dropdown:hover .dropdown-menu { display: block; }
+    .dropdown-menu a { white-space: nowrap; font-size: .82rem; }
+    .catalog-intro {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 3rem 1rem 1rem;
+      text-align: center;
+    }
+    .catalog-intro span {
+      display: inline-block;
+      color: var(--accent);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .catalog-intro h1 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      margin: .5rem 0;
+    }
+    .catalog-intro p { color: var(--muted); line-height: 1.7; }
+    .hub-thumb i { font-size: 2.8rem; }
+    @media (max-width: 768px) {
+      .navbar { padding: .7rem 1rem; }
+      .catalog-intro { padding-top: 2rem; }
+      .catalog-intro h1 { font-size: 1.6rem; }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/nav.css?v=3">
+  <link rel="stylesheet" href="assets/site.css?v=3">
+  <script src="assets/theme-sync.js?v=1" defer></script>
+</head>
+<body>
+  <nav class="navbar" id="navbar" aria-label="Navigasi utama">
+    <a href="index.html" class="nav-brand"><i class="fas fa-store"></i> Akino Store</a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle tema"><i class="fas fa-moon"></i></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><i class="fas fa-bars"></i></button>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="katalog.html" class="active">Katalog</a></li>
+      <li class="dropdown" id="dropdownService">
+        <a aria-expanded="false" aria-controls="serviceMenu" href="#" id="dropdownToggle">Service <i class="fas fa-chevron-down" style="font-size:.5rem;margin-left:4px;"></i></a>
+        <ul id="serviceMenu" class="dropdown-menu">
+          <li><a href="CarParkingMultiplayer.html">Car Parking Multiplayer</a></li>
+          <li><a href="SosialMedia.html">Layanan Sosial Media</a></li>
+          <li><a href="designedit.html">Design / Edit Foto</a></li>
+          <li><a href="jastip.html">Jastip</a></li>
+        </ul>
+      </li>
+      <li><a href="https://wa.me/6289687163314" target="_blank">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="catalog-intro">
+    <span>Katalog Digital</span>
+    <h1>Pilih yang mau kamu buka</h1>
+    <p>Tiga katalog, masing-masing punya halaman sendiri. Pilih wallpaper, manga, atau stok mobil.</p>
+  </header>
+
+  <section class="hub-section" aria-label="Pilih katalog">
+    <div class="hub-grid">
+      <a href="wallpaper.html" class="hub-card">
+        <div class="hub-thumb hub-thumb--katalog"><img src="assets/preview/wallpaper-1.webp?v=2" alt="Contoh wallpaper estetik" width="600" height="450" loading="lazy"><span class="hub-badge">Gratis</span><i class="fas fa-images"></i></div>
+        <div class="hub-body">
+          <h2 class="hub-title">Wallpaper</h2>
+          <p class="hub-desc">Kumpulan wallpaper estetik untuk HP dan desktop. Bisa dicari dan diunduh gratis.</p>
+          <span class="hub-cta">Buka wallpaper <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+      <a href="manga.html" class="hub-card">
+        <div class="hub-thumb hub-thumb--layanan"><img src="assets/preview/catalog-manga.webp?v=2" alt="Katalog manga dan novel" width="600" height="450" loading="lazy"><span class="hub-badge">Baca</span><i class="fas fa-book-open"></i></div>
+        <div class="hub-body">
+          <h2 class="hub-title">Manga</h2>
+          <p class="hub-desc">Baca manga dan novel favorit. Pilih judul, lalu lanjut ke halaman baca.</p>
+          <span class="hub-cta">Buka manga <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+      <a href="stockmobil.html" class="hub-card">
+        <div class="hub-thumb hub-thumb--info"><img src="assets/preview/catalog-stockmobil.webp?v=2" alt="Contoh stok mobil" width="600" height="450" loading="lazy"><span class="hub-badge">Stok</span><i class="fas fa-car"></i></div>
+        <div class="hub-body">
+          <h2 class="hub-title">Stok Mobil</h2>
+          <p class="hub-desc">Lihat stok mobil dan tanya detailnya langsung lewat WhatsApp.</p>
+          <span class="hub-cta">Buka stok mobil <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer" aria-label="Footer">
+    <div class="footer-grid">
+      <div>
+        <h4 class="brand-footer">Akino Store</h4>
+        <p>Satu tempat untuk jasa digital, katalog digital, dan informasi. Pesan mudah lewat WhatsApp.</p>
+      </div>
+      <div>
+        <h4>Layanan</h4>
+        <a href="CarParkingMultiplayer.html">Car Parking</a>
+        <a href="SosialMedia.html">Sosial Media</a>
+        <a href="designedit.html">Design / Edit</a>
+        <a href="jastip.html">Jastip</a>
+      </div>
+      <div>
+        <h4>Katalog</h4>
+        <a href="katalog.html">Semua Katalog</a>
+        <a href="wallpaper.html">Wallpaper</a>
+        <a href="manga.html">Manga</a>
+        <a href="stockmobil.html">Stock Mobil</a>
+      </div>
+      <div>
+        <h4>Informasi</h4>
+        <a href="about.html">Tentang Kami</a>
+        <a href="order.html">Cara Pesan</a>
+        <a href="https://wa.me/6289687163314" target="_blank" rel="noopener">Kontak WhatsApp</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="privacy.html">Kebijakan Privasi</a>
+        <a href="terms.html">Syarat &amp; Ketentuan</a>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <a href="https://www.tiktok.com/@akinolaset_" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.instagram.com/akinostore_" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://youtube.com/@akinolaset" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2022 Akino Store. All Rights Reserved.</div>
+  </footer>
+
+  <script src="assets/nav.js?v=2"></script>
+  <script>
+    (function () {
+      var toggle = document.getElementById('themeToggle');
+      var navbar = document.getElementById('navbar');
+      var icon = toggle.querySelector('i');
+      var saved = localStorage.getItem('theme') || 'dark';
+      if (saved === 'light') {
+        document.body.classList.add('light-theme');
+        icon.className = 'fas fa-sun';
+      }
+      toggle.addEventListener('click', function () {
+        document.body.classList.toggle('light-theme');
+        var light = document.body.classList.contains('light-theme');
+        icon.className = light ? 'fas fa-sun' : 'fas fa-moon';
+        localStorage.setItem('theme', light ? 'light' : 'dark');
+      });
+      window.addEventListener('scroll', function () {
+        navbar.classList.toggle('scrolled', window.scrollY > 20);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+
+.menu-toggle i {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.menu-toggle:hover,
+.menu-toggle.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (min-width: 769px) {
+  .menu-toggle {
+    display: none !important;
+  }
+
+  .nav-links {
+    display: flex !important;
+    position: static !important;
+    width: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    flex-direction: row !important;
+    align-items: center !important;
+  }
+
+  .dropdown:hover > .dropdown-menu {
+    display: block !important;
+  }
+
+  .dropdown.active > .dropdown-menu {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex !important;
+  }
+
+  .nav-links {
+    display: none !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: auto !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: var(--space-1, .25rem) !important;
+    margin: 0 !important;
+    padding: var(--space-2, .5rem) var(--space-3, .75rem) var(--space-4, 1rem) !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--border) !important;
+    border-radius: 0 0 12px 12px !important;
+    background: rgba(7, 7, 13, .97) !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, .45) !important;
+    max-height: calc(100vh - 72px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    z-index: 1000 !important;
+  }
+
+  body.light-theme .nav-links,
+  [data-theme="light"] .nav-links {
+    background: rgba(245, 245, 250, .98) !important;
+  }
+
+  .nav-links.active {
+    display: flex !important;
+  }
+
+  .nav-links > li,
+  .nav-links > a {
+    width: 100% !important;
+  }
+
+  .nav-links a {
+    display: block !important;
+    width: 100% !important;
+    min-height: auto !important;
+    padding: var(--space-2, .5rem) var(--space-3, .75rem) !important;
+    border-radius: 10px !important;
+    font-size: .9rem !important;
+    text-align: left !important;
+  }
+
+  .dropdown {
+    position: static !important;
+    width: 100% !important;
+  }
+
+  .dropdown > a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  .dropdown-menu {
+    display: none !important;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: var(--space-1, .25rem) 0 var(--space-1, .25rem) var(--space-4, 1rem) !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: rgba(255, 255, 255, .04) !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+
+  body.light-theme .dropdown-menu,
+  [data-theme="light"] .dropdown-menu {
+    background: rgba(0, 0, 0, .04) !important;
+  }
+
+  .dropdown.active > .dropdown-menu {
+    display: block !important;
+  }
+
+  .dropdown:not(.active):hover > .dropdown-menu {
+    display: none !important;
+  }
+
+  .dropdown-menu a {
+    white-space: normal !important;
+    padding: var(--space-2, .5rem) var(--space-3, .75rem) !important;
+    font-size: .82rem !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .dropdown.active > .dropdown-menu {
+    display: block !important;
+  }
+
+  .dropdown:not(.active):hover > .dropdown-menu {
+    display: none !important;
+  }
+}

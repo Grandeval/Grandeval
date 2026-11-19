@@ -22,13 +22,13 @@
   <title>Tentang Kami - Akino Store</title>
   <meta name="description" content="Kenali Akino Store, platform layanan digital terpercaya untuk game (CPM), sosial media, design grafis, dan baca manga/novel. 1000+ pelanggan puas, 50+ layanan, support 24/7.">
   <meta name="keywords" content="tentang kami, Akino Store, jasa digital, layanan game, sosial media, desain logo, edit foto, baca manga, novel, CPM">
-  <link rel="canonical" href="https://akinocpm.my.id/about.html">
+  <link rel="canonical" href="https://akinoch.my.id/about.html">
 
   <meta property="og:title" content="Tentang Kami - Akino Store">
   <meta property="og:description" content="Kenali Akino Store, partner digital terbaik untuk kebutuhan game, sosial media, design grafis, dan baca manga/novel. 1000+ pelanggan puas.">
   <meta property="og:image" content="https://res.cloudinary.com/d39mdjct/image/upload/v1783480029/web_tumbnail2_dkwek2.png">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://akinocpm.my.id/about.html">
+  <meta property="og:url" content="https://akinoch.my.id/about.html">
   <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
 
   <script type="application/ld+json">
@@ -41,7 +41,7 @@
         "@type": "Organization",
         "name": "Akino Store",
         "description": "Platform layanan digital terpercaya untuk kebutuhan game, sosial media, design grafis, dan baca manga/novel. Melayani jasa CPM, suntik sosial media, desain logo/edit foto, dan ribuan judul manga/novel gratis.",
-        "url": "https://akinocpm.my.id/",
+        "url": "https://akinoch.my.id/",
         "telephone": "+6289687163314",
         "sameAs": [
           "https://www.tiktok.com/@akinolaset_",
@@ -1141,6 +1141,9 @@
     }
   </style>
   <link rel="stylesheet" href="jastip-cta.css">
+  <link rel="stylesheet" href="assets/nav.css?v=3">
+  <link rel="stylesheet" href="assets/site.css?v=3">
+  <script src="assets/theme-sync.js?v=1" defer></script>
 </head>
 <body>
 
@@ -1154,19 +1157,19 @@
     <a href="index.html" class="nav-brand"><i class="fas fa-store"></i> Akino Store</a>
     <div class="nav-actions">
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle tema"><i class="fas fa-moon"></i></button>
-      <button class="menu-toggle" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><i class="fas fa-bars"></i></button>
     </div>
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html" class="active">About</a></li>
       <li class="dropdown" id="dropdownService">
-        <a href="#" id="dropdownToggle">Service <i class="fas fa-chevron-down" style="font-size:0.5rem;margin-left:3px"></i></a>
-        <ul class="dropdown-menu">
+        <a aria-expanded="false" aria-controls="serviceMenu" href="#" id="dropdownToggle">Service <i class="fas fa-chevron-down" style="font-size:0.5rem;margin-left:3px"></i></a>
+        <ul id="serviceMenu" class="dropdown-menu">
           <li><a href="CarParkingMultiplayer.html">Car Parking Multiplayer</a></li>
           <li><a href="SosialMedia.html">Layanan Sosial Media</a></li>
           <li><a href="designedit.html">Design / Edit Foto</a></li>
           <li><a href="manga.html">Manga</a></li>
-          <li><a href="wallpaper.html">Wallpaper</a></li>
+          <li><a href="katalog.html">Katalog Digital</a></li>
         </ul>
       </li>
       <li><a href="https://wa.me/6289687163314" target="_blank">Contact</a></li>
@@ -1276,23 +1279,31 @@
     <a href="https://wa.me/6289687163314" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
   </div>
 
-  <footer class="footer" aria-label="Footer">
+    <footer class="footer" aria-label="Footer">
     <div class="footer-grid">
       <div>
         <h4 class="brand-footer">Akino Store</h4>
-        <p>Jasa digital, game, dan baca manga terpercaya sejak 2022. Solusi untuk kebutuhan game, sosial media, design, dan hiburan baca Anda.</p>
+        <p>Satu tempat untuk jasa digital, katalog digital, dan informasi. Pesan mudah lewat WhatsApp.</p>
       </div>
       <div>
         <h4>Layanan</h4>
         <a href="CarParkingMultiplayer.html">Car Parking</a>
         <a href="SosialMedia.html">Sosial Media</a>
         <a href="designedit.html">Design / Edit</a>
+        <a href="jastip.html">Jastip</a>
       </div>
       <div>
-        <h4>Tentang</h4>
-        <a href="about.html">About Us</a>
-        <a href="https://wa.me/6289687163314" target="_blank" rel="noopener">Contact</a>
+        <h4>Katalog</h4>
+        <a href="katalog.html">Semua Katalog</a>
+        <a href="wallpaper.html">Wallpaper</a>
+        <a href="manga.html">Manga</a>
         <a href="stockmobil.html">Stock Mobil</a>
+      </div>
+      <div>
+        <h4>Informasi</h4>
+        <a href="about.html">Tentang Kami</a>
+        <a href="order.html">Cara Pesan</a>
+        <a href="https://wa.me/6289687163314" target="_blank" rel="noopener">Kontak WhatsApp</a>
       </div>
       <div>
         <h4>Legal</h4>
@@ -1421,6 +1432,7 @@
 </script>
 
   <script src="jastip-cta.js?v=4.7"></script>
+  <script src="assets/nav.js?v=2"></script>
 </body>
 </html>
 ```

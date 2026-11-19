@@ -4,4 +4,4 @@ Disallow: /admin.html?*
 Disallow: /stockmobil.html?*
 Allow: /
 
-Sitemap: https://akinocpm.my.id/sitemap.xml
+Sitemap: https://akinoch.my.id/sitemap.xml

@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="https://res.cloudinary.com/d39mdjct/image/upload/w_180,h_180,c_fit/v1783493763/apk_pgxcmo.png" />
   <title>MetaStock AI - Generator Metadata Microstock | Akino Store</title>
   <meta name="description" content="Generate judul, deskripsi, dan keyword microstock profesional dengan AI multi-provider gratis. Upload tanpa batas, auto-save cloud, export CSV.">
-  <link rel="canonical" href="https://akinocpm.my.id/metastock.html">
+  <link rel="canonical" href="https://akinoch.my.id/microstock.html">
   <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -352,6 +352,9 @@
       .processing-banner .pb-title{font-size:0.82rem;}
     }
   </style>
+  <link rel="stylesheet" href="assets/nav.css?v=3">
+  <link rel="stylesheet" href="assets/site.css?v=3">
+  <script src="assets/theme-sync.js?v=1" defer></script>
 </head>
 <body>
 
@@ -365,20 +368,20 @@
     <a href="index.html" class="nav-brand"><i class="fas fa-store"></i> Akino Store</a>
     <div class="nav-actions">
       <button class="icon-btn" id="themeToggle" aria-label="Tema"><i class="fas fa-moon"></i></button>
-      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><i class="fas fa-bars"></i></button>
     </div>
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
       <li class="dropdown" id="dropdownService">
-        <a href="#" class="active" id="dropdownToggle">Service <i class="fas fa-chevron-down" style="font-size:0.5rem;"></i></a>
-        <ul class="dropdown-menu">
+        <a aria-expanded="false" aria-controls="serviceMenu" href="#" class="active" id="dropdownToggle">Service <i class="fas fa-chevron-down" style="font-size:0.5rem;"></i></a>
+        <ul id="serviceMenu" class="dropdown-menu">
           <li><a href="CarParkingMultiplayer.html">Car Parking Multiplayer</a></li>
           <li><a href="SosialMedia.html">Layanan Sosial Media</a></li>
           <li><a href="designedit.html">Design / Edit Foto</a></li>
-          <li><a href="metastock.html" style="color:var(--accent)">MetaStock AI</a></li>
+          <li><a href="microstock.html" style="color:var(--accent)">MetaStock AI</a></li>
           <li><a href="manga.html">Manga</a></li>
-          <li><a href="wallpaper.html">Wallpaper</a></li>
+          <li><a href="katalog.html">Katalog Digital</a></li>
         </ul>
       </li>
       <li><a href="jastip.html">Jastip</a></li>
@@ -681,16 +684,45 @@
     <a href="https://wa.me/6289687163314" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
   </div>
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <div><span class="brand">Akino Store</span> &copy; 2022. Jasa digital & AI tools.</div>
-      <div class="links">
-        <a href="about.html">About</a>
-        <a href="privacy.html">Privasi</a>
-        <a href="terms.html">Syarat</a>
-        <a href="https://wa.me/6289687163314" target="_blank">Contact</a>
+    <footer class="footer" aria-label="Footer">
+    <div class="footer-grid">
+      <div>
+        <h4 class="brand-footer">Akino Store</h4>
+        <p>Satu tempat untuk jasa digital, katalog digital, dan informasi. Pesan mudah lewat WhatsApp.</p>
+      </div>
+      <div>
+        <h4>Layanan</h4>
+        <a href="CarParkingMultiplayer.html">Car Parking</a>
+        <a href="SosialMedia.html">Sosial Media</a>
+        <a href="designedit.html">Design / Edit</a>
+        <a href="jastip.html">Jastip</a>
+      </div>
+      <div>
+        <h4>Katalog</h4>
+        <a href="katalog.html">Semua Katalog</a>
+        <a href="wallpaper.html">Wallpaper</a>
+        <a href="manga.html">Manga</a>
+        <a href="stockmobil.html">Stock Mobil</a>
+      </div>
+      <div>
+        <h4>Informasi</h4>
+        <a href="about.html">Tentang Kami</a>
+        <a href="order.html">Cara Pesan</a>
+        <a href="https://wa.me/6289687163314" target="_blank" rel="noopener">Kontak WhatsApp</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="privacy.html">Kebijakan Privasi</a>
+        <a href="terms.html">Syarat &amp; Ketentuan</a>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <a href="https://www.tiktok.com/@akinolaset_" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.instagram.com/akinostore_" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://youtube.com/@akinolaset" target="_blank" rel="noopener">YouTube</a>
       </div>
     </div>
+    <div class="footer-bottom">&copy; 2022 Akino Store. All Rights Reserved.</div>
   </footer>
 
   <div class="chat-float">
@@ -2598,5 +2630,6 @@ CRITICAL OUTPUT RULES:
       window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{});});
     }
   </script>
+  <script src="assets/nav.js?v=2"></script>
 </body>
 </html>
