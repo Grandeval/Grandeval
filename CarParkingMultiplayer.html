@@ -998,7 +998,7 @@
       { name: "Glitch", price: 3000, image: "Error.png", desc: "Mode cepat (manual) untuk balapan. <span class='highlight'>Race 400m ±4/5 detik.</span>", note: "", kategori: "Glitch", error: true, priceLogin: 3000, priceRoom: 5000 },
       { name: "Glitch Suara Asli / ECU", price: 3000, image: "Error.png", desc: "Glitch dengan suara asli + performa maksimal. <span class='highlight'>Race 400m ±4/5 detik.</span>", note: "", kategori: "Glitch", error: true, priceLogin: 3000, priceRoom: 5000 },
 
-      // === SPEK BRAKE BOOST ===
+      // === SPEK BRAKE BOOST (TIDAK TERSEDIA) ===
       { name: "Spek Brake Boost", price: 3000, image: "20240911_122112_0000.png", desc: "Spek seperti FFA, jalan biasa D, berhenti pakai hand brake ditekan (tahan) digeser atas, pas balap geser ke P, permanen speknya semua mobil bisa. <span class='highlight'>Race 402m 4/5/6 detik (tiap mobil beda karena berat).</span>", note: "", kategori: "Glitch", priceLogin: 3000, priceRoom: 5000 },
 
       // === LAYANAN DENGAN SUB- OPSI (memiliki badge "Pilihan") ===
@@ -1012,7 +1012,7 @@
         name: "Unlock Paid / Premium Car", 
         price: 3000, 
         image: "Screenshot_20260720-131345.png", 
-        desc: "Unlock/membeli mobil cash. <span class='highlight'>Via Login: 3rb (tanpa W16 & sirine). Via Room: 5rb (dengan W16 & sirine).</span> Gratis request spek (bisa pilih brake boost atau tidak).", 
+        desc: "Unlock/membeli mobil cash. <span class='highlight'>Via Login: 3rb (tanpa W16 & sirine). Via Room: 5rb (dengan W16 & sirine).</span> Gratis request spek mesin.", 
         note: "", 
         kategori: "Premium Car", 
         priceLogin: 3000, 
@@ -1025,7 +1025,7 @@
       { name: "Isi 50.000.000 Uang", price: 4000, image: "20240911_122850_0000.png", desc: "Isi 50 juta uang", note: "", kategori: "Coin/Uang", priceLogin: 4000, priceRoom: 5000 },
       { name: "Bundle Uang + Koin (bebas req koin)", price: 8000, image: "20240911_122850_0000.png", desc: "Paket hemat uang + koin (request jumlah koin).", note: "Wajib pilih metode login akun", kategori: "Coin/Uang", priceLogin: 8000, onlyLogin: true },
 
-      // === AKUN KING – 4 VARIAN (SEMUA ONLY LOGIN) ===
+      // === AKUN KING – 4 VARIAN (TIDAK TERSEDIA) ===
       { 
         name: "Akun King (Suntik Rank)", 
         price: 10000, 
@@ -1079,6 +1079,20 @@
       { name: "Paket Lengkap rubah Spek mesin + Chrome velg atau Body + Alis + Kaliper nyala", price: 9000, image: "20240911_122112_0000.png", desc: "Rubah spek mesin + Chrome + Alis + Kaliper", note: "", kategori: "Paket", priceLogin: 9000, priceRoom: 12000 },
       { name: "Paket Custom Spoiler + Trondol", price: 5000, image: "20240911_122743_0000.png", desc: "Pasang Custom Spoiler dan Trondol", note: "", kategori: "Paket", priceLogin: 5000, priceRoom: 8000, options: { type: ['Custom Spoiler', 'Trondol'] } }
     ];
+
+    const UNAVAILABLE_SERVICES = new Set([
+      "Tune Up",
+      "Tune Up Suara Asli / ECU",
+      "FFA / Ghoib",
+      "FFA / Ghoib Suara Asli / ECU",
+      "Glitch",
+      "Glitch Suara Asli / ECU",
+      "Spek Brake Boost",
+      "Akun King (Suntik Rank)",
+      "Akun King + Coin + Uang",
+      "Akun King + Coin + Uang + Custom ID",
+      "Akun King + Coin + Uang + All Premium Car + Event Car"
+    ]);
 
     const SERVICES_COLLECTION = 'services';
     let allServices = [];
@@ -1223,7 +1237,7 @@
           promoDisplay = `<span class="discount">${formatIDR(promo.promoPrice)} <span class="price-myr">${formatMYR(promo.promoPrice)}</span></span>`;
         }
         const priceHtml = getPriceDisplay(service);
-        const isError = service.error === true;
+        const isError = service.error === true || UNAVAILABLE_SERVICES.has(service.name);
         const hasOptions = service.options && Object.keys(service.options).length > 0;
         const waMsg = `Halo admin, saya mau pesan *${service.name}*\n\n${service.desc || ''}\n${service.note || ''}`.trim();
         const waLink = `https://wa.me/6289687163314?text=${encodeURIComponent(waMsg)}`;
@@ -1233,7 +1247,7 @@
         } else if (isError) {
           btnHtml = `
             <div class="btn-order-group">
-              <button class="btn-order error" onclick="showToast('⚠️ Layanan ini sedang tidak tersedia / error.')"><i class="fas fa-exclamation-triangle"></i> Tidak Tersedia</button>
+              <button class="btn-order error" onclick="showToast('⚠️ Layanan ini sedang tidak tersedia.')"><i class="fas fa-exclamation-triangle"></i> Tidak Tersedia</button>
               <button class="btn-order" onclick="shareService('${service.name}')"><i class="fas fa-share-alt"></i> Bagikan</button>
             </div>
           `;
@@ -1251,7 +1265,7 @@
         card.style.animationDelay = (index * 0.02) + 's';
         card.innerHTML = `
           ${isPromo ? '<div class="promo-badge"><i class="fas fa-bolt"></i> PROMO</div>' : ''}
-          ${isError ? '<div class="error-badge"><i class="fas fa-times-circle"></i> Error</div>' : ''}
+          ${isError ? '<div class="error-badge"><i class="fas fa-times-circle"></i> Tidak Tersedia</div>' : ''}
           <img src="${service.image || 'placeholder.png'}" alt="${service.name}" loading="lazy" onerror="this.src='placeholder.png'">
           <div class="card-body">
             <span class="badge-category">${service.kategori || 'Lainnya'}</span>
@@ -1436,12 +1450,14 @@
             const descEl = card.querySelector('.desc');
             const imgEl = card.querySelector('img');
             const btnOrder = card.querySelector('.btn-order');
+            const isUnavailable = !!card.querySelector('.error-badge');
             serviceData = {
               name: serviceName,
               price: priceEl ? priceEl.textContent.trim() : '',
               desc: descEl ? descEl.innerHTML : '',
               image: imgEl ? imgEl.src : '',
-              orderUrl: btnOrder ? btnOrder.href : `order.html?service=${encodeURIComponent(serviceName)}`
+              unavailable: isUnavailable,
+              orderUrl: isUnavailable ? '' : (btnOrder ? btnOrder.href : `order.html?service=${encodeURIComponent(serviceName)}`)
             };
             break;
           }
@@ -1489,7 +1505,9 @@
               <div style="font-family:var(--font-display); font-size:1.1rem; font-weight:700; color:var(--accent, #FFDD57); margin-bottom:0.4rem;">${serviceData.price}</div>
               <div style="font-size:0.85rem; color:var(--muted, #a0a0b8); line-height:1.6; margin-bottom:1rem;">${serviceData.desc}</div>
               <div style="display:flex; gap:0.5rem;">
-                <a href="${serviceData.orderUrl}" class="btn-order" style="flex:1; justify-content:center;"><i class="fas fa-cart-plus"></i> Pesan</a>
+                ${serviceData.unavailable
+                  ? `<button class="btn-order error" style="flex:1; justify-content:center;" onclick="showToast('⚠️ Layanan ini sedang tidak tersedia.')"><i class="fas fa-times-circle"></i> Tidak Tersedia</button>`
+                  : `<a href="${serviceData.orderUrl}" class="btn-order" style="flex:1; justify-content:center;"><i class="fas fa-cart-plus"></i> Pesan</a>`}
                 <button onclick="document.getElementById('service-popup').remove()" style="
                   flex:0.5; padding:0.6rem 1rem; border-radius:10px;
                   background:var(--bg-card, rgba(255,255,255,0.04));

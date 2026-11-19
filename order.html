@@ -877,7 +877,7 @@
       "Isi 50.000.000 Uang": { login: 4000, room: 5000 },
       "Bundle Uang + Koin (bebas req koin)": { login: 8000, onlyLogin: true },
 
-      // 🔥 AKUN KING – 4 VARIAN (SEMUA ONLY LOGIN)
+      // 🔥 AKUN KING – 4 VARIAN (TIDAK TERSEDIA)
       "Akun King (Suntik Rank)": { login: 10000, onlyLogin: true },
       "Akun King + Coin + Uang": { login: 15000, onlyLogin: true },
       "Akun King + Coin + Uang + Custom ID": { login: 20000, onlyLogin: true },
@@ -935,7 +935,7 @@
       "Chrome / Bakar Body / Velg": "Cat chrome atau bakar pada body/velg",
       "Custom Spoiler / Trondol": "Pasang spoiler custom",
       "Alis Nyala / Kaliper": "Alis nyala atau kaliper",
-      "Unlock Paid / Premium Car": "Unlock/membeli mobil cash. Via Login: 3rb (tanpa W16 & sirine). Via Room: 5rb (dengan W16 & sirine). Gratis request spek (bisa pilih brake boost atau tidak).",
+      "Unlock Paid / Premium Car": "Unlock/membeli mobil cash. Via Login: 3rb (tanpa W16 & sirine). Via Room: 5rb (dengan W16 & sirine). Gratis request spek mesin.",
       // "Unlock Premium Car + Sirine" DIHAPUS
       "Unlock Premium Body": "Premium Body",
       "Isi Koin Bebas Request": "Isi koin sesuai request (maks 500.000).",
@@ -1231,7 +1231,7 @@
     const serviceParam = params.get('service');
 
     // Daftar layanan error (tidak tersedia)
-    const errorServices = ["Tune Up", "Tune Up Suara Asli / ECU", "FFA / Ghoib", "FFA / Ghoib Suara Asli / ECU", "Glitch", "Glitch Suara Asli / ECU"];
+    const errorServices = ["Tune Up", "Tune Up Suara Asli / ECU", "FFA / Ghoib", "FFA / Ghoib Suara Asli / ECU", "Glitch", "Glitch Suara Asli / ECU", "Spek Brake Boost", "Akun King (Suntik Rank)", "Akun King + Coin + Uang", "Akun King + Coin + Uang + Custom ID", "Akun King + Coin + Uang + All Premium Car + Event Car"];
 
     if (serviceParam) {
       // Set service
@@ -1307,6 +1307,9 @@
 
       // Error services
       if (errorServices.includes(serviceParam)) {
+        document.getElementById('serviceBadge').innerHTML = '<i class="fas fa-times-circle"></i> ' + serviceParam + ' — Tidak Tersedia';
+        document.getElementById('priceValue').textContent = 'Tidak Tersedia';
+        document.getElementById('priceMethod').textContent = '';
         showToast('⚠️ Layanan ini sedang tidak tersedia.');
         submitBtn.disabled = true;
       }
