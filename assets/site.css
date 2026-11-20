@@ -251,6 +251,55 @@ textarea:focus-visible {
   letter-spacing: .05em;
 }
 
+.service-media .code-thumb {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: linear-gradient(135deg, #ffb84d, #ff6b4a);
+}
+
+.code-thumb .ct-kicker {
+  color: rgba(255, 255, 255, .85);
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.code-thumb .ct-title {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.15;
+}
+
+.code-thumb .ct-row { display: flex; gap: var(--space-2); }
+
+.code-thumb .ct-row i {
+  display: grid;
+  width: 2.3rem;
+  height: 2.3rem;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .22);
+  color: #fff;
+  font-size: .8rem;
+}
+
+.code-thumb .ct-btn {
+  align-self: flex-start;
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  background: #fff;
+  color: #171219;
+  font-size: .65rem;
+  font-weight: 700;
+}
+
 .service-card h3,
 .service-card p {
   padding-left: var(--space-4);
