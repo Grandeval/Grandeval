@@ -3,7 +3,7 @@
 // ============================================================
 
 // 🔥 VERSI - Ganti angka ini setiap kali update
-const APP_VERSION = 'v4.5';
+const APP_VERSION = 'v4.6';
 const CACHE_NAME = `akino-store-${APP_VERSION}`;
 
 // 🔥 File yang di-cache (strategi Cache First)
@@ -20,8 +20,13 @@ const STATIC_URLS = [
   '/privacy.html',
   '/terms.html',
   '/CarParkingMultiplayer.html',
+  '/TOE3.html',
   '/SosialMedia.html',
   '/designedit.html',
+  '/katalog.html',
+  '/mini-landing.html',
+  '/template-digital.html',
+  '/jastip.html',
   '/stockmobil.html',
   '/admin.html',
   '/manifest.json',

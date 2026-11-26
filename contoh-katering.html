@@ -3,101 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Katering Bu Rina — Contoh Mini Landing Page</title>
-  <meta name="description" content="Contoh mini landing page jasa katering dengan paket menu, harga per orang, dan pemesanan lewat WhatsApp. Dibuat oleh Akino Store.">
+  <title>Katering Bu Rina — Katalog Digital</title>
+  <meta name="description" content="Paket nasi, lauk, dan sayur dengan pilihan jam kirim untuk acara dan harian.">
   <link rel="canonical" href="https://akinoch.my.id/contoh-katering.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/mini-landing.css?v=1">
-  <style>
-    :root {
-      --ml-brand: #86efac;
-      --ml-brand-2: #16a34a;
-      --ml-glow: rgba(134, 239, 172, .2);
-    }
-  </style>
+  <link rel="stylesheet" href="assets/pro.css?v=4">
+  
 </head>
-<body>
-  <div class="ml-wrap">
-    <header class="ml-topbar">
-      <a class="ml-logo" href="index.html"><i class="fas fa-utensils"></i> Katering Bu Rina</a>
-      <a class="ml-back" href="mini-landing.html"><i class="fas fa-arrow-left"></i> Contoh lain</a>
-    </header>
+<body class="biz biz--katering">
+  <div class="biz-strip"><div class="p-wrap biz-strip-inner"><span class="biz-strip-brand"><i class="fas fa-bell-concierge"></i> Katering Bu Rina</span><a href="mini-landing.html"><i class="fas fa-arrow-left"></i> Kembali ke katalog</a></div></div>
+  <main class="p-wrap">
+    <section class="biz-hero">
+      <div>
+        <span class="p-eyebrow">Pilihan menu</span>
+        <h1>Makan enak, <em>datang tepat waktu.</em></h1>
+        <p>Menu harian dan paket keluarga disiapkan segar. Pilih menu, tentukan jumlah porsi, lalu kirim jadwal kirim lewat WhatsApp.</p>
+        <div class="biz-tags"><span><i class="fas fa-check"></i> Dimasak segar</span><span><i class="fas fa-check"></i> Minimal 10 porsi</span><span><i class="fas fa-check"></i> Kirim sesuai jadwal</span></div>
+        <div class="p-actions"><a class="p-btn p-btn--solid" href="https://wa.me/6289687163314?text=Halo%20Katering%20Bu%20Rina%2C%20saya%20mau%20lihat%20menu%20dan%20harga."><i class="fab fa-whatsapp"></i> Pesan via WhatsApp</a><a class="p-btn p-btn--outline" href="#menu">Lihat menu <i class="fas fa-arrow-down"></i></a></div>
+      </div>
+      <div class="biz-hero-art"><img src="assets/preview/biz-katering-hero.svg" alt="Ilustrasi hidangan Katering Bu Rina"><div class="biz-hero-note"><strong>11.00</strong>jam kirim harian</div></div>
+    </section>
 
-    <main>
-      <section class="ml-hero">
-        <div>
-          <span class="ml-tag">Katering &amp; Jasa Lokal</span>
-          <h1>Makan enak, <span>datang tepat waktu.</span></h1>
-          <p>Menu rumahan untuk rapat, acara keluarga, dan program diet. Pilih paket, kirim tanggal acara, lalu kami bantu siapkan semuanya.</p>
-          <div class="ml-actions">
-            <a class="ml-btn ml-btn--primary" href="https://wa.me/6289687163314?text=Halo%20Akino%2C%20saya%20ingin%20mini%20landing%20page%20seperti%20Katering%20Bu%20Rina." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Pesan lewat WhatsApp</a>
-            <a class="ml-btn ml-btn--ghost" href="#paket">Lihat paket</a>
-          </div>
-        </div>
-        <div class="ml-hero-art" data-emoji="🍱">
-          <div class="ml-art-card">
-            <span>Untuk acara kecil</span>
-            <strong>Nasi kotak mulai Rp 25.000</strong>
-            <small>Minimal 20 porsi, sudah termasuk air minum.</small>
-          </div>
-        </div>
-      </section>
+    <section class="biz-section" id="menu">
+      <div class="biz-section-head"><div><span class="biz-kicker">Pilihan menu</span><h2>Menu yang paling sering dipesan.</h2></div><p>Harga per porsi. Untuk acara, sertakan tanggal, jumlah tamu, dan jam pengiriman saat memesan.</p></div>
+      <div class="biz-menu-grid"><article class="biz-item"><img src="assets/preview/biz-katering-1.svg" alt="Ilustrasi Paket Nasi" loading="lazy"><div><h3>Paket Nasi</h3><p>Nasi putih, lauk pilihan, sayur, dan sambal.</p><div class="biz-item-foot"><span class="biz-item-price">Rp35.000</span><a class="biz-item-link" href="https://wa.me/6289687163314?text=Halo%20Katering%20Bu%20Rina%2C%20saya%20mau%20pesan%20Paket%20Nasi%20%28Rp35.000%29." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Pesan</a></div></div></article><article class="biz-item"><img src="assets/preview/biz-katering-2.svg" alt="Ilustrasi Ayam Bakar" loading="lazy"><div><h3>Ayam Bakar</h3><p>Ayam bakar bumbu kecap dengan rasa manis gurih.</p><div class="biz-item-foot"><span class="biz-item-price">Rp45.000</span><a class="biz-item-link" href="https://wa.me/6289687163314?text=Halo%20Katering%20Bu%20Rina%2C%20saya%20mau%20pesan%20Ayam%20Bakar%20%28Rp45.000%29." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Pesan</a></div></div></article><article class="biz-item"><img src="assets/preview/biz-katering-3.svg" alt="Ilustrasi Sayur Hijau" loading="lazy"><div><h3>Sayur Hijau</h3><p>Sayur segar sebagai tambahan paket.</p><div class="biz-item-foot"><span class="biz-item-price">Rp15.000</span><a class="biz-item-link" href="https://wa.me/6289687163314?text=Halo%20Katering%20Bu%20Rina%2C%20saya%20mau%20pesan%20Sayur%20Hijau%20%28Rp15.000%29." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Pesan</a></div></div></article><article class="biz-item"><img src="assets/preview/biz-katering-4.svg" alt="Ilustrasi Paket Keluarga" loading="lazy"><div><h3>Paket Keluarga</h3><p>Kombinasi nasi, dua lauk, sayur, dan sambal.</p><div class="biz-item-foot"><span class="biz-item-price">Rp120.000</span><a class="biz-item-link" href="https://wa.me/6289687163314?text=Halo%20Katering%20Bu%20Rina%2C%20saya%20mau%20pesan%20Paket%20Keluarga%20%28Rp120.000%29." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Pesan</a></div></div></article></div>
+    </section>
 
-      <section class="ml-section" id="paket">
-        <div class="ml-section-head">
-          <h2>Pilihan paket</h2>
-          <p>Bisa disesuaikan dengan budget.</p>
-        </div>
-        <div class="ml-grid">
-          <article class="ml-item">
-            <i class="fas fa-box ml-icon"></i>
-            <h3>Nasi Kotak</h3>
-            <p>Ayam, ikan, atau vegetarian avec sayur dan sambal di kotak rapi.</p>
-            <strong>Rp 25.000 / porsi</strong>
-          </article>
-          <article class="ml-item">
-            <i class="fas fa-utensils ml-icon"></i>
-            <h3>Prasmanan</h3>
-            <p>Tiga lauk, sayur, nasi, buah, dan minuman untuk acara.</p>
-            <strong>Rp 45.000 / orang</strong>
-          </article>
-          <article class="ml-item">
-            <i class="fas fa-leaf ml-icon"></i>
-            <h3>Paket Diet</h3>
-            <p>Menu rendah kalori dengan protein dan serat seimbang per hari.</p>
-            <strong>Rp 38.000 / hari</strong>
-          </article>
-        </div>
-      </section>
+    <section class="biz-section">
+      <div class="biz-section-head"><div><span class="biz-kicker">Cara pesan</span><h2>Tiga langkah, selesai.</h2></div><p>Alurnya sengaja dibuat singkat supaya lebih cepat dibalas.</p></div>
+      <div class="biz-steps"><article class="biz-step"><b>1</b><h3>Pilih menu</h3><p>Tentukan paket dan jumlah porsi.</p></article><article class="biz-step"><b>2</b><h3>Kirim jadwal</h3><p>Sertakan tanggal, alamat, dan jam kirim.</p></article><article class="biz-step"><b>3</b><h3>Terima pesanan</h3><p>Makanan sampai dengan kemasan rapi.</p></article></div>
+    </section>
 
-      <section class="ml-section">
-        <div class="ml-section-head">
-          <h2>Cara pesannya</h2>
-          <p>Diskusikan menu lewat chat.</p>
-        </div>
-        <div class="ml-steps">
-          <article class="ml-step">
-            <h3>Pilih paket</h3>
-            <p>Tentukan jumlah porsi dan tanggal acara.</p>
-          </article>
-          <article class="ml-step">
-            <h3>Kirim detail</h3>
-            <p>Sampaikan lokasi dan menu yang diinginkan.</p>
-          </article>
-          <article class="ml-step">
-            <h3>Diantar tepat waktu</h3>
-            <p>Makanan sampai segar sesuai jadwal kamu.</p>
-          </article>
-        </div>
-      </section>
-    </main>
+    <section class="biz-section">
+      <div class="biz-section-head"><div><span class="biz-kicker">Informasi</span><h2>Yang perlu kamu tahu.</h2></div></div>
+      <div class="biz-info-grid"><article class="biz-info-card"><i class="fas fa-clock"></i><h3>Batas pesan</h3><p>Pesanan harian masuk maksimal pukul 09.00 untuk kirim siang.</p></article><article class="biz-info-card"><i class="fas fa-location-dot"></i><h3>Area kirim</h3><p>Melayani area kota dan kecamatan sekitar.</p></article><article class="biz-info-card"><i class="fas fa-users"></i><h3>Jumlah porsi</h3><p>Minimal 10 porsi untuk pengiriman acara.</p></article></div>
+    </section>
 
-    <footer class="ml-footer">
-      <span>© 2026 Katering Bu Rina · Contoh mini landing page oleh Akino Store</span>
-      <a href="https://wa.me/6289687163314?text=Halo%20Akino%2C%20saya%20ingin%20mini%20landing%20page%20seperti%20Katering%20Bu%20Rina." target="_blank" rel="noopener">Pesan versi kamu</a>
-    </footer>
-  </div>
+    <section class="biz-cta"><div><h2>Butuh menu untuk acara?</h2><p>Kirim tanggal dan perkiraan tamu. Kami bantu susun paket yang paling pas.</p></div><a class="p-btn p-btn--solid" href="https://wa.me/6289687163314?text=Halo%20Katering%20Bu%20Rina%2C%20saya%20mau%20tanya%20pesanan%20khusus."><i class="fab fa-whatsapp"></i> Chat kami</a></section>
+
+    <div class="biz-footer"><span>Dibuat oleh Akino Store · Katering Bu Rina</span><a href="mini-landing.html">Lihat katalog digital &amp; QR menu</a></div>
+  </main>
 </body>
 </html>

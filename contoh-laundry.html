@@ -3,101 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Laundry Kilat — Contoh Mini Landing Page</title>
-  <meta name="description" content="Contoh mini landing page laundry dengan daftar harga, layanan antar-jemput, dan pemesanan lewat WhatsApp. Dibuat oleh Akino Store.">
+  <title>Laundry Kilat — Katalog Digital</title>
+  <meta name="description" content="Daftar layanan laundry, estimasi selesai, dan cara pesan lewat WhatsApp.">
   <link rel="canonical" href="https://akinoch.my.id/contoh-laundry.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/mini-landing.css?v=1">
-  <style>
-    :root {
-      --ml-brand: #5ad1c6;
-      --ml-brand-2: #3b82f6;
-      --ml-glow: rgba(90, 209, 198, .2);
-    }
-  </style>
+  <link rel="stylesheet" href="assets/pro.css?v=4">
+  
 </head>
-<body>
-  <div class="ml-wrap">
-    <header class="ml-topbar">
-      <a class="ml-logo" href="index.html"><i class="fas fa-shirt"></i> Laundry Kilat</a>
-      <a class="ml-back" href="mini-landing.html"><i class="fas fa-arrow-left"></i> Contoh lain</a>
-    </header>
+<body class="biz biz--laundry">
+  <div class="biz-strip"><div class="p-wrap biz-strip-inner"><span class="biz-strip-brand"><i class="fas fa-shirt"></i> Laundry Kilat</span><a href="mini-landing.html"><i class="fas fa-arrow-left"></i> Kembali ke katalog</a></div></div>
+  <main class="p-wrap">
+    <section class="biz-hero">
+      <div>
+        <span class="p-eyebrow">Daftar layanan</span>
+        <h1>Baju bersih, <em>tanpa repot.</em></h1>
+        <p>Cuci, setrika, sampai antar-jemput dalam satu halaman. Pilih layanan yang paling pas, lalu kirim detail pakaianmu lewat WhatsApp.</p>
+        <div class="biz-tags"><span><i class="fas fa-check"></i> Cuci &amp; setrika</span><span><i class="fas fa-check"></i> Antar-jemput tersedia</span><span><i class="fas fa-check"></i> Estimasi jelas</span></div>
+        <div class="p-actions"><a class="p-btn p-btn--solid" href="https://wa.me/6289687163314?text=Halo%20Laundry%20Kilat%2C%20saya%20mau%20lihat%20menu%20dan%20harga."><i class="fab fa-whatsapp"></i> Pesan via WhatsApp</a><a class="p-btn p-btn--outline" href="#menu">Lihat menu <i class="fas fa-arrow-down"></i></a></div>
+      </div>
+      <div class="biz-hero-art"><img src="assets/preview/biz-laundry-hero.svg" alt="Ilustrasi pakaian bersih Laundry Kilat"><div class="biz-hero-note"><strong>3 jam</strong>layanan express</div></div>
+    </section>
 
-    <main>
-      <section class="ml-hero">
-        <div>
-          <span class="ml-tag">Laundry &amp; Dry Cleaning</span>
-          <h1>Baju bersih, <span>tanpa repot.</span></h1>
-          <p>Antar-jemput area sekitar, harga jelas per kilo, dan estimasi selesai yang bisa dicek lewat WhatsApp. Cocok untuk kos, kantor, dan keluarga.</p>
-          <div class="ml-actions">
-            <a class="ml-btn ml-btn--primary" href="https://wa.me/6289687163314?text=Halo%20Akino%2C%20saya%20ingin%20mini%20landing%20page%20seperti%20Laundry%20Kilat." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Pesan lewat WhatsApp</a>
-            <a class="ml-btn ml-btn--ghost" href="#harga">Lihat harga</a>
-          </div>
-        </div>
-        <div class="ml-hero-art" data-emoji="🧺">
-          <div class="ml-art-card">
-            <span>Promo antar-jemput</span>
-            <strong>Gratis ongkir untuk 5 kg pertama</strong>
-            <small>Khusus pesanan hari Senin sampai Jumat.</small>
-          </div>
-        </div>
-      </section>
+    <section class="biz-section" id="menu">
+      <div class="biz-section-head"><div><span class="biz-kicker">Daftar layanan</span><h2>Pilih cuci yang paling pas.</h2></div><p>Setiap layanan punya estimasi selesai. Berat minimum 3 kg untuk paket reguler.</p></div>
+      <div class="biz-menu-grid"><article class="biz-item"><img src="assets/preview/biz-laundry-1.svg" alt="Ilustrasi Cuci Kering" loading="lazy"><div><h3>Cuci Kering</h3><p>Pakaian bersih, dilipat rapi, siap disetrika sendiri.</p><div class="biz-item-foot"><span class="biz-item-price">Rp7.000</span><a class="biz-item-link" href="https://wa.me/6289687163314?text=Halo%20Laundry%20Kilat%2C%20saya%20mau%20pesan%20Cuci%20Kering%20%28Rp7.000%29." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Pesan</a></div></div></article><article class="biz-item"><img src="assets/preview/biz-laundry-2.svg" alt="Ilustrasi Cuci Setrika" loading="lazy"><div><h3>Cuci Setrika</h3><p>Bersih, kering, dan rapi. Paling sering dipilih.</p><div class="biz-item-foot"><span class="biz-item-price">Rp10.000</span><a class="biz-item-link" href="https://wa.me/6289687163314?text=Halo%20Laundry%20Kilat%2C%20saya%20mau%20pesan%20Cuci%20Setrika%20%28Rp10.000%29." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Pesan</a></div></div></article><article class="biz-item"><img src="assets/preview/biz-laundry-3.svg" alt="Ilustrasi Express 3 Jam" loading="lazy"><div><h3>Express 3 Jam</h3><p>Untuk pakaian yang dibutuhkan hari ini juga.</p><div class="biz-item-foot"><span class="biz-item-price">Rp15.000</span><a class="biz-item-link" href="https://wa.me/6289687163314?text=Halo%20Laundry%20Kilat%2C%20saya%20mau%20pesan%20Express%203%20Jam%20%28Rp15.000%29." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Pesan</a></div></div></article><article class="biz-item"><img src="assets/preview/biz-laundry-4.svg" alt="Ilustrasi Bed Cover" loading="lazy"><div><h3>Bed Cover</h3><p>Penanganan khusus untuk selimut dan sprei besar.</p><div class="biz-item-foot"><span class="biz-item-price">Rp25.000</span><a class="biz-item-link" href="https://wa.me/6289687163314?text=Halo%20Laundry%20Kilat%2C%20saya%20mau%20pesan%20Bed%20Cover%20%28Rp25.000%29." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Pesan</a></div></div></article></div>
+    </section>
 
-      <section class="ml-section" id="harga">
-        <div class="ml-section-head">
-          <h2>Daftar harga</h2>
-          <p>Berbobot minimal 3 kg.</p>
-        </div>
-        <div class="ml-grid">
-          <article class="ml-item">
-            <i class="fas fa-wind ml-icon"></i>
-            <h3>Cuci Kering</h3>
-            <p>Bersih, wangi, dan dilipat rapi. Cocok untuk pakaian harian.</p>
-            <strong>Rp 7.000 / kg</strong>
-          </article>
-          <article class="ml-item">
-            <i class="fas fa-iron ml-icon"></i>
-            <h3>Cuci Setrika</h3>
-            <p>Selesai rapi dan siap pakai, termasuk setrika setiap helai.</p>
-            <strong>Rp 10.000 / kg</strong>
-          </article>
-          <article class="ml-item">
-            <i class="fas fa-bolt ml-icon"></i>
-            <h3>Express 3 Jam</h3>
-            <p>Prioritas cepat untuk baju yang harus dipakai hari ini.</p>
-            <strong>Rp 15.000 / kg</strong>
-          </article>
-        </div>
-      </section>
+    <section class="biz-section">
+      <div class="biz-section-head"><div><span class="biz-kicker">Cara pesan</span><h2>Tiga langkah, selesai.</h2></div><p>Alurnya sengaja dibuat singkat supaya lebih cepat dibalas.</p></div>
+      <div class="biz-steps"><article class="biz-step"><b>1</b><h3>Pilih layanan</h3><p>Tentukan jenis cuci dan perkiraan jumlah pakaian.</p></article><article class="biz-step"><b>2</b><h3>Kirim detail</h3><p>Sebutkan alamat dan jam penjemputan lewat WhatsApp.</p></article><article class="biz-step"><b>3</b><h3>Terima bersih</h3><p>Pakaian dikembalikan bersih, kering, dan dilipat.</p></article></div>
+    </section>
 
-      <section class="ml-section">
-        <div class="ml-section-head">
-          <h2>Cara pesannya</h2>
-          <p>Cukup kirim foto dan berat kira-kira.</p>
-        </div>
-        <div class="ml-steps">
-          <article class="ml-step">
-            <h3>Kirim detail</h3>
-            <p>Foto pakaian dan perkiraan berat lewat WhatsApp.</p>
-          </article>
-          <article class="ml-step">
-            <h3>Pilih jadwal</h3>
-            <p>Tentukan jam antar-jemput yang paling nyaman.</p>
-          </article>
-          <article class="ml-step">
-            <h3>Terima bersih</h3>
-            <p>Baju kembali wangi, dilipat, dan siap disimpan.</p>
-          </article>
-        </div>
-      </section>
-    </main>
+    <section class="biz-section">
+      <div class="biz-section-head"><div><span class="biz-kicker">Informasi</span><h2>Yang perlu kamu tahu.</h2></div></div>
+      <div class="biz-info-grid"><article class="biz-info-card"><i class="fas fa-clock"></i><h3>Jam operasional</h3><p>Senin–Sabtu 08.00–19.00. Minggu tutup kecuali layanan express.</p></article><article class="biz-info-card"><i class="fas fa-location-dot"></i><h3>Area layanan</h3><p>Melayani perumahan sekitar pasar, kampus, dan kawasan perkantoran.</p></article><article class="biz-info-card"><i class="fas fa-broom"></i><h3>Perawatan</h3><p>Pakaian dipisahkan berdasarkan warna dan jenis kain.</p></article></div>
+    </section>
 
-    <footer class="ml-footer">
-      <span>© 2026 Laundry Kilat · Contoh mini landing page oleh Akino Store</span>
-      <a href="https://wa.me/6289687163314?text=Halo%20Akino%2C%20saya%20ingin%20mini%20landing%20page%20seperti%20Laundry%20Kilat." target="_blank" rel="noopener">Pesan versi kamu</a>
-    </footer>
-  </div>
+    <section class="biz-cta"><div><h2>Langganan cuci mingguan?</h2><p>Kirim perkiraan jumlah pakaian per minggu. Kami siapkan jadwal antar-jemput tetap.</p></div><a class="p-btn p-btn--solid" href="https://wa.me/6289687163314?text=Halo%20Laundry%20Kilat%2C%20saya%20mau%20tanya%20pesanan%20khusus."><i class="fab fa-whatsapp"></i> Chat kami</a></section>
+
+    <div class="biz-footer"><span>Dibuat oleh Akino Store · Laundry Kilat</span><a href="mini-landing.html">Lihat katalog digital &amp; QR menu</a></div>
+  </main>
 </body>
 </html>

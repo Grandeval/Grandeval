@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kopi Senja — QR Menu</title>
+  <meta name="description" content="Scan QR di meja, pilih menu kopi, lalu kirim pesanan lewat WhatsApp.">
+  <link rel="canonical" href="https://akinoch.my.id/contoh-qr-kopi.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/pro.css?v=4">
+  <script src="assets/order-qr.js?v=1" defer></script>
+</head>
+<body class="biz biz--kopi">
+  <div class="biz-strip"><div class="p-wrap biz-strip-inner"><span class="biz-strip-brand"><i class="fas fa-qrcode"></i> Kopi Senja</span><a href="mini-landing.html#qr-menu"><i class="fas fa-arrow-left"></i> Kembali ke katalog</a></div></div>
+  <main class="p-wrap">
+    <section class="biz-hero">
+      <div>
+        <span class="p-eyebrow">QR menu digital</span>
+        <h1>Scan meja, <em>pesan langsung.</em></h1>
+        <p>Tidak perlu berdiri di kasir. Pilih minuman dan camilan favorit, tulis catatan, lalu pesanan masuk ke dapur lewat WhatsApp.</p>
+        <div class="biz-tags"><span><i class="fas fa-check"></i> Meja 01–08</span><span><i class="fas fa-check"></i> Tanpa install aplikasi</span><span><i class="fas fa-check"></i> Pesanan masuk dapur</span></div>
+        <div class="p-actions"><a class="p-btn p-btn--solid" href="#menu"><i class="fas fa-qrcode"></i> Lihat menu</a><a class="p-btn p-btn--outline" href="https://wa.me/6289687163314?text=Halo%2C%20saya%20mau%20pesan%20lewat%20QR%20menu."><i class="fab fa-whatsapp"></i> Butuh bantuan?</a></div>
+      </div>
+      <div class="biz-hero-art"><div class="qr-hero-card"><img src="assets/preview/qr-sample.svg" alt="Contoh kode QR Kopi Senja"><div><h2>Kopi Senja</h2><p>Pesan di meja, langsung masuk dapur. Menu bisa diubah tanpa mencetak ulang QR.</p><div class="biz-tags"><span>QR aktif</span><span>Tanpa daftar</span></div></div></div></div>
+    </section>
+
+    <section class="biz-section" id="menu">
+      <div class="biz-section-head"><div><span class="biz-kicker">Menu scan</span><h2>Pilih pesananmu.</h2></div><p>Tekan tombol tambah untuk setiap item. Total akan dihitung otomatis sebelum dikirim ke WhatsApp.</p></div>
+      <div class="qr-order" data-qr-order data-context="Meja 03 · Kopi Senja">
+        <div class="qr-menu-list"><article class="qr-item"><img src="assets/preview/biz-kopi-1.svg" alt="Ilustrasi Kopi Susu" loading="lazy"><div><h3>Kopi Susu</h3><p>Espresso dan susu segar, gula bisa disesuaikan.</p><div class="qr-item-foot"><span class="qr-item-price">Rp18.000</span><button class="qr-add" type="button" data-qr-add data-name="Kopi Susu" data-price="18000"><i class="fas fa-plus"></i> Tambah</button></div></div></article><article class="qr-item"><img src="assets/preview/biz-kopi-3.svg" alt="Ilustrasi Americano" loading="lazy"><div><h3>Americano</h3><p>Espresso dengan air panas, rasa bersih.</p><div class="qr-item-foot"><span class="qr-item-price">Rp16.000</span><button class="qr-add" type="button" data-qr-add data-name="Americano" data-price="16000"><i class="fas fa-plus"></i> Tambah</button></div></div></article><article class="qr-item"><img src="assets/preview/biz-kopi-2.svg" alt="Ilustrasi Croissant" loading="lazy"><div><h3>Croissant</h3><p>Renyah dari oven pagi hari.</p><div class="qr-item-foot"><span class="qr-item-price">Rp22.000</span><button class="qr-add" type="button" data-qr-add data-name="Croissant" data-price="22000"><i class="fas fa-plus"></i> Tambah</button></div></div></article><article class="qr-item"><img src="assets/preview/biz-kopi-4.svg" alt="Ilustrasi Paket Pagi" loading="lazy"><div><h3>Paket Pagi</h3><p>Kopi susu dan croissant dalam satu pesanan.</p><div class="qr-item-foot"><span class="qr-item-price">Rp32.000</span><button class="qr-add" type="button" data-qr-add data-name="Paket Pagi" data-price="32000"><i class="fas fa-plus"></i> Tambah</button></div></div></article></div>
+        <aside class="qr-cart">
+          <h3>Pesanan kamu</h3>
+          <label class="qr-label" for="qr-note">Catatan</label>
+          <textarea class="qr-note" id="qr-note" data-qr-note placeholder="Contoh: less sugar, tambah sambal"></textarea>
+          <div data-qr-lines style="margin-top:.9rem"><div class="qr-empty">Belum ada item dipilih.</div></div>
+          <div class="qr-total"><span>Total</span><span data-qr-total>Rp0</span></div>
+          <a class="qr-checkout" data-qr-checkout href="https://wa.me/6289687163314?text=Halo%2C%20saya%20mau%20pesan%20lewat%20QR%20menu."><i class="fab fa-whatsapp"></i> Kirim pesanan via WhatsApp</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="biz-section">
+      <div class="biz-section-head"><div><span class="biz-kicker">Cara pakai</span><h2>Dari scan sampai dapur.</h2></div></div>
+      <div class="biz-steps"><article class="biz-step"><b>1</b><h3>Scan QR di meja</h3><p>Buka kamera HP dan arahkan ke kode QR.</p></article><article class="biz-step"><b>2</b><h3>Pilih menu</h3><p>Tekan tombol tambah untuk setiap item yang diinginkan.</p></article><article class="biz-step"><b>3</b><h3>Kirim pesanan</h3><p>Total dan catatan otomatis masuk ke WhatsApp.</p></article></div>
+    </section>
+
+    <section class="biz-section">
+      <div class="biz-section-head"><div><span class="biz-kicker">Informasi</span><h2>Detail penting.</h2></div></div>
+      <div class="biz-info-grid"><article class="biz-info-card"><i class="fas fa-clock"></i><h3>Jam melayani</h3><p>Setiap hari 08.00–21.00.</p></article><article class="biz-info-card"><i class="fas fa-location-dot"></i><h3>Lokasi QR</h3><p>Kode ditempel di meja 01 sampai meja 08.</p></article><article class="biz-info-card"><i class="fas fa-mug-hot"></i><h3>Catatan minuman</h3><p>Tulis tingkat gula atau ukuran di kolom catatan.</p></article></div>
+    </section>
+
+    <div class="biz-footer"><span>Dibuat oleh Akino Store · Kopi Senja</span><a href="mini-landing.html#qr-menu">Lihat katalog digital &amp; QR menu</a></div>
+  </main>
+</body>
+</html>

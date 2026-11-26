@@ -3,438 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mini Landing Page UMKM - Akino Store</title>
-  <meta name="description" content="Jasa mini landing page UMKM dengan katalog digital dan tombol pesan WhatsApp. Lihat 4 contoh: kafe, laundry, rental, dan katering.">
+  <title>Katalog Digital &amp; QR Menu - Akino Store</title>
+  <meta name="description" content="Katalog digital UMKM dan QR menu/pre-order F&B. Tampilan profesional, Pesan lewat WhatsApp, mulai Rp99.000.">
   <link rel="canonical" href="https://akinoch.my.id/mini-landing.html">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-  <style>
-    :root {
-      --bg: #07070d;
-      --bg-card: rgba(255, 255, 255, .04);
-      --bg-card-hover: rgba(255, 255, 255, .08);
-      --fg: #f0f0f5;
-      --muted: #7a7a90;
-      --accent: #FFDD57;
-      --accent-dim: rgba(255, 221, 87, .12);
-      --border: rgba(255, 255, 255, .06);
-      --radius: 16px;
-      --radius-sm: 10px;
-      --nav-bg: rgba(7, 7, 13, .6);
-      --nav-scrolled: rgba(7, 7, 13, .92);
-      --transition: .35s cubic-bezier(.25, .46, .45, .94);
-    }
-    body.light-theme {
-      --bg: #f5f5fa;
-      --bg-card: rgba(0, 0, 0, .04);
-      --bg-card-hover: rgba(0, 0, 0, .08);
-      --fg: #1a1a24;
-      --muted: #5a5a70;
-      --border: rgba(0, 0, 0, .08);
-      --nav-bg: rgba(245, 245, 250, .7);
-      --nav-scrolled: rgba(245, 245, 250, .95);
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--fg);
-      font-family: var(--font-body);
-      padding-top: 76px;
-      min-height: 100vh;
-      transition: background var(--transition), color var(--transition);
-    }
-    a { color: inherit; text-decoration: none; }
-    button { cursor: pointer; font-family: var(--font-body); border: none; background: none; color: inherit; }
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: .7rem 2rem;
-      background: var(--nav-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      min-height: 60px;
-    }
-    .navbar.scrolled { background: var(--nav-scrolled); }
-    .nav-brand {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: .4rem;
-    }
-    .nav-actions { display: flex; align-items: center; gap: .4rem; }
-    .theme-toggle {
-      width: 36px;
-      height: 36px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--bg-card);
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
-    .nav-links { list-style: none; display: flex; align-items: center; gap: .15rem; }
-    .nav-links a {
-      display: block;
-      padding: .4rem .9rem;
-      border-radius: var(--radius-sm);
-      color: var(--muted);
-      font-size: .85rem;
-      font-weight: 500;
-    }
-    .nav-links a:hover,
-    .nav-links a.active { color: var(--accent); background: var(--accent-dim); }
-    .dropdown { position: relative; }
-    .dropdown-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 50%;
-      transform: translateX(-50%);
-      min-width: 220px;
-      padding: .4rem;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: rgba(15, 15, 25, .96);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, .45);
-    }
-    body.light-theme .dropdown-menu { background: rgba(245, 245, 250, .96); }
-    .dropdown:hover .dropdown-menu { display: block; }
-    .dropdown-menu a { white-space: nowrap; font-size: .82rem; }
-
-    .product-intro {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 3.2rem 1rem 1.4rem;
-      text-align: center;
-    }
-    .product-intro span {
-      display: inline-block;
-      color: var(--accent);
-      font-size: .75rem;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-    .product-intro h1 {
-      font-family: var(--font-display);
-      font-size: 2.1rem;
-      line-height: 1.15;
-      margin: .6rem 0;
-    }
-    .product-intro p { color: var(--muted); line-height: 1.7; }
-    .product-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: .7rem;
-      margin-top: 1.3rem;
-    }
-    .product-actions a {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      padding: .75rem 1.1rem;
-      border-radius: 999px;
-      font-size: .88rem;
-      font-weight: 700;
-    }
-    .btn-primary { background: var(--accent); color: #171219; }
-    .btn-secondary { border: 1px solid var(--border); background: var(--bg-card); }
-
-    .product-shot {
-      max-width: 940px;
-      margin: 0 auto 1rem;
-      padding: 0 1rem;
-    }
-    .shot-frame {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--bg-card);
-    }
-    .shot-frame {
-      display: flex;
-      flex-direction: column;
-      aspect-ratio: 16 / 9;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
-    }
-    .shot-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: .6rem .9rem;
-      border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, .04);
-    }
-    .shot-bar span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, .22);
-    }
-    .shot-bar b { margin-left: auto; color: var(--muted); font-size: .65rem; font-weight: 500; }
-    .shot-body {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      align-items: center;
-      gap: 1rem;
-      padding: 1.4rem;
-    }
-    .shot-copy > span {
-      color: var(--accent);
-      font-size: .62rem;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-    .shot-copy strong {
-      display: block;
-      margin: .5rem 0 .7rem;
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      line-height: 1.15;
-    }
-    .shot-line {
-      display: block;
-      height: 6px;
-      margin: .35rem 0;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, .14);
-    }
-    .shot-line.short { width: 65%; }
-    .shot-copy .shot-cta {
-      display: inline-block;
-      margin-top: .6rem;
-      padding: .45rem .8rem;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #171219;
-      font-size: .7rem;
-      font-style: normal;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .shot-tiles {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: .6rem;
-    }
-    .shot-tiles span {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: .35rem;
-      aspect-ratio: 4 / 3;
-      border-radius: 12px;
-      color: #fff;
-      font-size: .7rem;
-      font-weight: 700;
-    }
-    .shot-tiles i { font-size: 1.3rem; }
-    .tile--kopi { background: linear-gradient(135deg, #ffb84d, #ff6b4a); }
-    .tile--laundry { background: linear-gradient(135deg, #5ad1c6, #3b82f6); }
-    .tile--rental { background: linear-gradient(135deg, #c4b5fd, #6366f1); }
-    .tile--katering { background: linear-gradient(135deg, #86efac, #16a34a); }
-
-    .product-section {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 2.6rem 1rem 0;
-      scroll-margin-top: 92px;
-    }
-    .product-section h2 {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      margin-bottom: .3rem;
-    }
-    .product-section > p {
-      color: var(--muted);
-      font-size: .9rem;
-      margin-bottom: 1.3rem;
-    }
-    .feature-grid,
-    .example-grid,
-    .price-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-4, 1rem);
-    }
-    .feature-card,
-    .price-card {
-      padding: 1.2rem;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--bg-card);
-    }
-    .feature-card i { color: var(--accent); font-size: 1.4rem; }
-    .feature-card h3,
-    .price-card h3 {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      margin: .6rem 0 .4rem;
-    }
-    .feature-card p,
-    .price-card p {
-      color: var(--muted);
-      font-size: .85rem;
-      line-height: 1.6;
-    }
-    .example-grid { grid-template-columns: repeat(2, 1fr); }
-    #contoh { scroll-margin-top: 92px; }
-    .example-card {
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--bg-card);
-      transition: transform .25s ease, border-color .25s ease;
-    }
-    .example-card:hover { transform: translateY(-4px); border-color: var(--accent); }
-    .example-preview {
-      position: relative;
-      display: grid;
-      place-items: center;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-      background: radial-gradient(circle at 82% 14%, rgba(255,255,255,.24), transparent 42%), linear-gradient(135deg, var(--ep-a), var(--ep-b));
-    }
-    .example-preview::before {
-      content: '';
-      position: absolute;
-      width: 55%;
-      aspect-ratio: 1;
-      top: -28%;
-      right: -12%;
-      border: 1px solid rgba(255,255,255,.22);
-      border-radius: 50%;
-    }
-    .ep-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: .4rem;
-      width: min(76%, 240px);
-      padding: .9rem .8rem;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, .34);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, .22);
-      text-align: center;
-    }
-    .ep-icon {
-      display: grid;
-      place-items: center;
-      width: 2.4rem;
-      height: 2.4rem;
-      border-radius: 50%;
-      background: rgba(255,255,255,.94);
-      color: var(--ep-ink);
-      font-size: 1.1rem;
-    }
-    .ep-name {
-      color: #fff;
-      font-family: var(--font-display);
-      font-size: .88rem;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-    .ep-tag {
-      color: rgba(255,255,255,.82);
-      font-size: .62rem;
-      line-height: 1.35;
-    }
-    .ep-chips { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: center; }
-    .ep-chips span {
-      padding: .24rem .5rem;
-      border-radius: 999px;
-      background: rgba(255,255,255,.16);
-      color: #fff;
-      font-size: .55rem;
-      font-weight: 600;
-    }
-    .ep-wa {
-      display: inline-flex;
-      align-items: center;
-      gap: .3rem;
-      margin-top: .15rem;
-      padding: .34rem .7rem;
-      border-radius: 999px;
-      background: var(--ep-a);
-      color: #171219;
-      font-size: .58rem;
-      font-style: normal;
-      font-weight: 800;
-    }
-    .ep--kopi { --ep-a: #ffc266; --ep-b: #7c2d12; --ep-ink: #7c2d12; }
-    .ep--laundry { --ep-a: #5eead4; --ep-b: #0f766e; --ep-ink: #0f766e; }
-    .ep--rental { --ep-a: #c4b5fd; --ep-b: #4338ca; --ep-ink: #3730a3; }
-    .ep--katering { --ep-a: #86efac; --ep-b: #15803d; --ep-ink: #166534; }
-    .example-body { padding: 1rem 1.1rem 1.2rem; }
-    .example-body h3 { font-family: var(--font-display); font-size: 1rem; }
-    .example-body p { color: var(--muted); font-size: .85rem; line-height: 1.6; margin: .3rem 0 .7rem; }
-    .example-body span { color: var(--accent); font-size: .82rem; font-weight: 700; }
-    .price-card strong {
-      display: block;
-      margin: .7rem 0;
-      color: var(--accent);
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-    }
-    .price-card ul { list-style: none; margin: .8rem 0 0; }
-    .price-card li { color: var(--muted); font-size: .82rem; padding: .28rem 0; }
-    .price-card li::before { content: '•'; color: var(--accent); margin-right: .5rem; }
-    .final-cta {
-      max-width: 780px;
-      margin: 2.8rem auto 0;
-      padding: 1.8rem;
-      text-align: center;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--bg-card);
-    }
-    .final-cta h2 { font-family: var(--font-display); margin-bottom: .5rem; }
-    .final-cta p { color: var(--muted); font-size: .9rem; margin-bottom: 1rem; }
-
-    @media (max-width: 768px) {
-      .navbar { padding: .7rem 1rem; }
-      .product-intro { padding-top: 2.2rem; }
-      .product-intro h1 { font-size: 1.65rem; }
-      .feature-grid,
-      .price-grid,
-      .example-grid { grid-template-columns: 1fr; }
-      .shot-frame,
-      .example-preview { aspect-ratio: 4 / 5; }
-      .shot-body { grid-template-columns: 1fr; gap: .8rem; padding: 1rem; }
-      .shot-copy strong { font-size: 1.05rem; }
-      .ep-card { width: min(82%, 230px); padding: .8rem .7rem; }
-      .ep-tag { font-size: .65rem; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/pro.css?v=4">
   <link rel="stylesheet" href="assets/nav.css?v=3">
   <link rel="stylesheet" href="assets/site.css?v=3">
   <script src="assets/theme-sync.js?v=1" defer></script>
 </head>
-<body>
-  <nav class="navbar" id="navbar" aria-label="Navigasi utama">
+<body class="landing">
+<nav class="navbar" id="navbar" aria-label="Navigasi utama">
     <a href="index.html" class="nav-brand"><i class="fas fa-store"></i> Akino Store</a>
     <div class="nav-actions">
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle tema"><i class="fas fa-moon"></i></button>
@@ -448,9 +29,11 @@
         <a aria-expanded="false" aria-controls="serviceMenu" href="#" id="dropdownToggle">Service <i class="fas fa-chevron-down" style="font-size:.5rem;margin-left:4px;"></i></a>
         <ul id="serviceMenu" class="dropdown-menu">
           <li><a href="CarParkingMultiplayer.html">Car Parking Multiplayer</a></li>
+          <li><a href="TOE3.html">Truckers of Europe 3</a></li>
           <li><a href="SosialMedia.html">Layanan Sosial Media</a></li>
           <li><a href="designedit.html">Design / Edit Foto</a></li>
-          <li><a href="mini-landing.html" class="active">Mini Landing Page</a></li>
+          <li><a href="mini-landing.html" class="active">Katalog Digital &amp; QR Menu</a></li>
+          <li><a href="template-digital.html">Template Digital</a></li>
           <li><a href="jastip.html">Jastip</a></li>
         </ul>
       </li>
@@ -458,189 +41,158 @@
     </ul>
   </nav>
 
-  <header class="product-intro">
-    <span>Layanan Baru</span>
-    <h1>Mini landing page UMKM yang bikin pelanggan langsung klik WhatsApp</h1>
-    <p>Satu halaman ringkas untuk kafe, laundry, rental, atau jasa lokal. Menu dan harga tampil jelas, tombol pesan langsung ke WhatsApp, dan bisnismu terlihat lebih profesional tanpa perlu aplikasi ribet.</p>
-    <div class="product-actions">
-      <a class="btn-primary" href="https://wa.me/6289687163314?text=Halo%20Akino%2C%20saya%20mau%20pesan%20mini%20landing%20page%20UMKM." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Pesan sekarang</a>
-      <a class="btn-secondary" href="#contoh">Lihat 4 contoh</a>
-    </div>
-  </header>
+  <div class="land-announce">
+    <div class="land-announce-inner"><b>Paket QR + reservasi meja</b> sudah tersedia — mulai Rp99.000. <a href="#qr-menu">Lihat alurnya</a></div>
+  </div>
 
-  <div class="product-shot">
-    <div class="shot-frame">
-      <div class="shot-bar"><span></span><span></span><span></span><b>akinoch.my.id/mini-landing</b></div>
-      <div class="shot-body">
-        <div class="shot-copy">
-          <span>Mini Landing Page UMKM</span>
-          <strong>Halaman bisnis yang bikin pelanggan langsung klik WhatsApp.</strong>
-          <i class="shot-line"></i><i class="shot-line short"></i>
-          <a class="shot-cta" href="#contoh">Lihat 4 contoh <i class="fas fa-arrow-down"></i></a>
+  <main class="p-wrap">
+    <section class="land-hero">
+      <div class="land-hero-grid">
+        <div>
+          <span class="p-eyebrow"><i class="fas fa-store"></i> Katalog digital &amp; QR menu</span>
+          <h1>Biar usaha kamu <em>kelihatan serius</em> di layar.</h1>
+          <p class="p-lead">Satu halaman untuk produk, harga, jam buka, dan tombol WhatsApp. Untuk F&amp;B, tambahkan QR menu yang langsung membawa tamu ke pesanan.</p>
+          <div class="p-actions">
+            <a class="p-btn p-btn--solid" href="https://wa.me/6289687163314?text=Halo%20Akino%2C%20saya%20mau%20pesan%20katalog%20digital." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Pesan katalog</a>
+            <a class="p-btn p-btn--outline" href="#contoh">Lihat contoh <i class="fas fa-arrow-down"></i></a>
+          </div>
+          <div class="land-proof">
+            <span><i class="fas fa-check"></i> Mobile-first</span>
+            <span><i class="fas fa-check"></i> Tanpa install aplikasi</span>
+            <span><i class="fas fa-check"></i> Bisa direvisi</span>
+          </div>
         </div>
-        <div class="shot-tiles">
-          <span class="tile--kopi"><i class="fas fa-mug-hot"></i>Kopi</span>
-          <span class="tile--laundry"><i class="fas fa-shirt"></i>Laundry</span>
-          <span class="tile--rental"><i class="fas fa-camera"></i>Rental</span>
-          <span class="tile--katering"><i class="fas fa-utensils"></i>Katering</span>
+        <div class="land-panel" aria-hidden="true">
+          <div class="land-panel-bar"><i></i><i></i><i></i><span>akinoch.my.id/kopi-senja</span></div>
+          <div class="land-panel-body">
+            <div class="land-panel-side"><b>Kopi Senja</b><span class="on">Ringkasan</span><span>Menu</span><span>Pesanan</span><span>QR Meja</span><span>Pengaturan</span></div>
+            <div class="land-panel-main">
+              <div class="land-panel-head"><strong>Pesanan hari ini</strong><span>12–14 Nov</span></div>
+              <div class="land-chart"><i style="height:38%"></i><i style="height:55%"></i><i style="height:44%"></i><i style="height:72%"></i><i style="height:60%"></i><i style="height:88%"></i><i style="height:76%"></i><i style="height:96%"></i></div>
+              <div class="land-orders">
+                <div class="land-order"><div><b>#014 · Meja 3</b><small>Kopi Susu, Croissant</small></div><strong>Rp40.000</strong></div>
+                <div class="land-order"><div><b>#013 · Meja 1</b><small>Americano</small></div><strong>Rp16.000</strong></div>
+                <div class="land-order"><div><b>#012 · Ambil</b><small>Paket Pagi</small></div><strong>Rp32.000</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="land-logo-cloud">
+      <p>Dibuat untuk jenis usaha seperti</p>
+      <div class="land-logos">
+        <span><i class="fas fa-mug-hot"></i> Kafe &amp; kopi</span>
+        <span><i class="fas fa-utensils"></i> Warung makan</span>
+        <span><i class="fas fa-shirt"></i> Laundry</span>
+        <span><i class="fas fa-camera"></i> Rental gear</span>
+        <span><i class="fas fa-bell-concierge"></i> Katering</span>
+        <span><i class="fas fa-bag-shopping"></i> Toko ritel</span>
+      </div>
+    </section>
+
+    <section class="land-solutions" id="contoh">
+      <div class="p-section-head"><div><span class="p-section-tag">Kenapa ini works</span><h2>Semua yang pembeli butuhkan, di satu halaman.</h2></div><p>Tidak perlu menyatukan link dari tiga aplikasi. Katalog, jam buka, dan pesanan tinggal di satu tempat yang mudah dibagikan.</p></div>
+      <div class="land-tabs"><a class="on" href="#contoh">Semua fitur</a><a href="#qr-menu">QR menu</a><a href="#harga">Harga</a><a href="#faq">Pertanyaan</a></div>
+      <div class="land-feature-grid">
+        <article class="land-feature"><span class="land-feature-tag">Katalog</span><h3>Produk terlihat jelas</h3><p>Foto, harga, dan deskripsi disusun rapi. Pembeli tidak perlu bertanya satu per satu.</p><div class="land-mini"><i class="fas fa-list"></i><i class="fas fa-image"></i><i class="fas fa-tag"></i></div></article>
+        <article class="land-feature"><span class="land-feature-tag">Pemesanan</span><h3>Satu tombol ke WhatsApp</h3><p>Setiap pesanan masuk dengan format yang sama, jadi lebih mudah dibaca dan dibalas.</p><div class="land-mini"><i class="fab fa-whatsapp"></i><i class="fas fa-pen"></i><i class="fas fa-paper-plane"></i></div></article>
+        <article class="land-feature"><span class="land-feature-tag">F&amp;B</span><h3>QR langsung ke menu</h3><p>Tamu scan di meja, pilih item, lalu kirim pesanan tanpa perlu mengunduh aplikasi.</p><div class="land-mini"><i class="fas fa-qrcode"></i><i class="fas fa-mobile-screen"></i><i class="fas fa-utensils"></i></div></article>
+        <article class="land-feature"><span class="land-feature-tag">Perawatan</span><h3>Isi bisa diubah</h3><p>Harga berubah atau menu harian baru? Kirim datanya, kami perbarui tanpa cetak ulang QR.</p><div class="land-mini"><i class="fas fa-pen-to-square"></i><i class="fas fa-arrows-rotate"></i><i class="fas fa-check"></i></div></article>
+      </div>
+    </section>
+  </main>
+
+  <section class="land-stats">
+    <div class="p-wrap">
+      <div class="p-section-head"><div><span class="p-section-tag">Angka yang jelas</span><h2>Hasilnya dari hal sederhana.</h2></div><p>Bukan janji besar. Cukup lihat apa yang kamu dapat di satu halaman ini.</p></div>
+      <div class="land-stats-grid">
+        <div class="land-stat"><strong>7</strong><span>contoh siap pakai untuk katalog dan QR</span></div>
+        <div class="land-stat"><strong>3</strong><span>alur QR untuk kafe, warung, dan katering</span></div>
+        <div class="land-stat"><strong>1 link</strong><span>untuk produk, jam buka, dan WhatsApp</span></div>
+        <div class="land-stat"><strong>Rp99rb</strong><span>mulai QR menu, tanpa biaya bulanan wajib</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="p-wrap">
+    <section class="land-qr-section" id="qr-menu">
+      <div class="p-section-head"><div><span class="p-section-tag">QR menu F&amp;B</span><h2>Scan. Pilih. Pesan. Selesai.</h2></div><p>QR mengarah ke menu yang rapi di HP. Tamu memilih item, menulis catatan, lalu pesanan masuk ke WhatsApp.</p></div>
+      <div class="land-split">
+        <div class="land-qr-demo">
+          <img src="assets/preview/qr-sample.svg" alt="Contoh kode QR untuk menu">
+          <div><h3>Kopi Senja</h3><p>Pesan di meja, langsung masuk dapur.</p><div class="land-qr-lines"><div><span>Kopi Susu</span><strong>Rp18.000</strong></div><div><span>Americano</span><strong>Rp16.000</strong></div><div><span>Croissant</span><strong>Rp22.000</strong></div></div></div>
+        </div>
+        <div class="land-steps-list">
+          <div class="land-step-row"><b>1</b><div><strong>Tempel QR di meja</strong><span>Satu kode untuk meja atau etalase. Isi halaman bisa diubah tanpa cetak ulang.</span></div></div>
+          <div class="land-step-row"><b>2</b><div><strong>Tamu memilih menu</strong><span>Mereka menentukan item, catatan, dan jam pengambilan.</span></div></div>
+          <div class="land-step-row"><b>3</b><div><strong>Pesanan masuk WhatsApp</strong><span>Formatnya sudah rapi, termasuk nomor meja dan total.</span></div></div>
+          <div class="land-step-row"><b>4</b><div><strong>Dapur tinggal eksekusi</strong><span>Tidak perlu menanyakan ulang pesanan yang terpotong di chat.</span></div></div>
+          <div class="p-actions"><a class="p-btn p-btn--outline" href="contoh-qr-kopi.html">Lihat contoh QR kafe <i class="fas fa-arrow-right"></i></a><a class="p-btn p-btn--outline" href="contoh-qr-warung.html">Contoh warung</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="land-proof-section">
+      <div class="land-order-sample">
+        <div class="land-wa"><b><i class="fab fa-whatsapp"></i> Contoh pesanan masuk</b><pre>Pesanan baru - Meja 3
+1x Kopi Susu ........ Rp18.000
+1x Croissant ........ Rp22.000
+Catatan: less sugar
+
+Total ................ Rp40.000</pre></div>
+        <div class="land-metric"><strong>1 format</strong><p>Setiap pesanan tampil sama: item, jumlah, catatan, meja, dan total. Lebih mudah dibaca saat dapur sedang ramai.</p><a class="p-btn p-btn--solid" href="https://wa.me/6289687163314?text=Halo%20Akino%2C%20saya%20mau%20QR%20menu." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Pesan QR menu</a></div>
+      </div>
+    </section>
+
+    <section class="p-section" id="contoh-katalog">
+      <div class="p-section-head"><div><span class="p-section-tag">Contoh katalog</span><h2>Usaha kecil, tampilan besar.</h2></div><p>Setiap contoh punya warna dan susunan yang mengikuti jenis usahanya.</p></div>
+      <div class="kat-cases">
+        <article class="kat-case" style="--case:#8a5a3b"><span>Kopi &amp; minuman</span><h3>Kopi Senja</h3><p>Menu harian dengan harga jelas dan tombol pesan di tiap item.</p><a href="contoh-kopi.html">Buka contoh <i class="fas fa-arrow-right"></i></a></article>
+        <article class="kat-case" style="--case:#3f8f76"><span>Laundry</span><h3>Laundry Kilat</h3><p>Daftar layanan, estimasi selesai, dan alur antar-jemput.</p><a href="contoh-laundry.html">Buka contoh <i class="fas fa-arrow-right"></i></a></article>
+        <article class="kat-case" style="--case:#4663b8"><span>Rental</span><h3>Rental Sinar</h3><p>Katalog peralatan dengan harga sewa harian dan cara booking.</p><a href="contoh-rental.html">Buka contoh <i class="fas fa-arrow-right"></i></a></article>
+        <article class="kat-case" style="--case:#c46a2e"><span>Katering</span><h3>Katering Bu Rina</h3><p>Paket menu, pilihan tanggal kirim, dan konfirmasi langsung.</p><a href="contoh-katering.html">Buka contoh <i class="fas fa-arrow-right"></i></a></article>
+      </div>
+      <div class="p-actions"><a class="p-btn p-btn--outline" href="contoh-qr-katering.html">Lihat contoh QR pre-order <i class="fas fa-arrow-right"></i></a></div>
+    </section>
+  </div>
+
+  <section class="land-pricing" id="harga">
+    <div class="p-wrap">
+      <div class="p-section-head"><div><span class="p-section-tag">Harga</span><h2>Pilih yang paling dekat dengan kebutuhan.</h2></div><p>Katalog digital dibayar sekali. QR F&amp;B bisa paket awal saja atau dengan perawatan bulanan.</p></div>
+      <div class="land-price-group">
+        <div class="land-price-head"><h3>Katalog digital UMKM</h3><span>Dibayar sekali</span></div>
+        <div class="land-pricing-row">
+          <article class="land-price"><span class="land-plan">Starter</span><h4>Untuk mulai</h4><strong class="land-amount">Rp150rb</strong><ul><li>Halaman katalog 1 tab</li><li>Hingga 12 produk</li><li>Tombol WhatsApp</li><li>Revisi 1x</li></ul></article>
+          <article class="land-price hot"><span class="land-plan">Paling sering</span><h4>Bisnis</h4><strong class="land-amount">Rp350rb</strong><ul><li>Hingga 30 produk</li><li>Halaman info &amp; promo</li><li>Galeri foto rapi</li><li>Revisi 2x</li></ul></article>
+          <article class="land-price"><span class="land-plan">Lengkap</span><h4>Pro</h4><strong class="land-amount">Rp750rb</strong><ul><li>Produk tidak terbatas</li><li>Struktur multi-halaman</li><li>Panduan pengelolaan</li><li>Revisi 3x</li></ul></article>
+        </div>
+      </div>
+      <div class="land-price-group">
+        <div class="land-price-head"><h3>QR menu &amp; reservasi F&amp;B</h3><span>Setup + opsional bulanan</span></div>
+        <div class="land-pricing-row">
+          <article class="land-price"><span class="land-plan">QR menu</span><h4>Setup</h4><strong class="land-amount">Rp99rb</strong><ul><li>Satu QR aktif</li><li>Menu hingga 20 item</li><li>Order via WhatsApp</li></ul></article>
+          <article class="land-price hot"><span class="land-plan">QR + reservasi</span><h4>Setup plus</h4><strong class="land-amount">Rp199rb</strong><ul><li>3 QR berbeda</li><li>Reservasi meja / jam</li><li>Catatan pesanan rapi</li></ul></article>
+          <article class="land-price"><span class="land-plan">Perawatan</span><h4>Bulanan</h4><strong class="land-amount">Rp29rb</strong><ul><li>Update menu harian</li><li>Perubahan harga</li><li>Cek tautan QR</li></ul></article>
         </div>
       </div>
     </div>
+  </section>
+
+  <div class="p-wrap">
+    <section class="p-section" id="faq">
+      <div class="p-section-head"><div><span class="p-section-tag">Pertanyaan umum</span><h2>Sebelum kamu pesan.</h2></div><p>Jawaban singkat supaya tidak perlu bolak-balik bertanya.</p></div>
+      <div class="p-faq">
+        <details><summary>Apakah perlu membeli domain sendiri?</summary><p>Bisa mulai dengan link yang kami berikan. Jika sudah punya domain, link bisa disesuaikan kemudian.</p></details>
+        <details><summary>Bisa update produk sendiri?</summary><p>Bisa. Untuk perubahan kecil, kirim datanya lewat WhatsApp dan kami bantu perbarui. Paket Pro sudah termasuk panduan pengelolaan.</p></details>
+        <details><summary>QR-nya bisa dicetak?</summary><p>Ya. File QR dikirim dalam format siap cetak. Karena isi halaman bisa diubah, QR tidak perlu dicetak ulang saat menu berubah.</p></details>
+        <details><summary>Katalog dan QR bisa digabung?</summary><p>Bisa. Satu halaman bisa memuat katalog usaha sekaligus bagian QR menu untuk F&amp;B.</p></details>
+      </div>
+    </section>
+
+    <section class="p-cta"><div><h2>Mau contoh yang paling dekat dengan usaha kamu?</h2><p>Kirim jenis usaha dan perkiraan jumlah produk. Kami sarankan paket yang paling pas.</p></div><a class="p-btn" href="https://wa.me/6289687163314?text=Halo%20Akino%2C%20saya%20mau%20katalog%20digital%20atau%20QR%20menu." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Chat Akino Store</a></section>
   </div>
-
-  <section class="product-section" aria-label="Yang kamu dapat">
-    <h2>Yang kamu dapat</h2>
-    <p>Semua contoh di bawah memakai pola yang sama, tinggal diganti identitas bisnismu.</p>
-    <div class="feature-grid">
-      <article class="feature-card">
-        <i class="fas fa-mobile-screen-button"></i>
-        <h3>Tampil rapi di HP</h3>
-        <p>Layout responsif, teks mudah dibaca, dan tombol WhatsApp selalu terlihat.</p>
-      </article>
-      <article class="feature-card">
-        <i class="fab fa-whatsapp"></i>
-        <h3>Order langsung ke WA</h3>
-        <p>Pesan otomatis terisi, jadi pelanggan tinggal kirim dan kamu langsung balas.</p>
-      </article>
-      <article class="feature-card">
-        <i class="fas fa-list-check"></i>
-        <h3>Menu &amp; harga jelas</h3>
-        <p>Daftar layanan, harga, dan langkah pemesanan disusun supaya tidak membingungkan.</p>
-      </article>
-      <article class="feature-card">
-        <i class="fas fa-palette"></i>
-        <h3>Warna sesuai brand</h3>
-        <p>Pilih warna hangat untuk kafe, segar untuk laundry, atau elegan untuk rental.</p>
-      </article>
-      <article class="feature-card">
-        <i class="fas fa-link"></i>
-        <h3>Mudah dibagikan</h3>
-        <p>Satu tautan bisa dipasang di bio Instagram, TikTok, Google Maps, atau kartu nama.</p>
-      </article>
-      <article class="feature-card">
-        <i class="fas fa-rotate"></i>
-        <h3>Revisi termasuk</h3>
-        <p>Teks, harga, dan warna bisa diperbaiki sesuai paket yang kamu pilih.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="product-section" aria-label="Empat contoh mini landing page">
-    <h2>4 contoh yang sudah jadi</h2>
-    <p>Klik salah satu untuk melihat tampilan lengkapnya.</p>
-    <div class="example-grid" id="contoh">
-      <a href="contoh-kopi.html" class="example-card">
-        <div class="example-preview ep--kopi" aria-hidden="true">
-          <div class="ep-card">
-            <span class="ep-icon"><i class="fas fa-mug-hot"></i></span>
-            <strong class="ep-name">Kopi Senja</strong>
-            <span class="ep-tag">Ngopi enak, tinggal klik.</span>
-            <div class="ep-chips"><span>Menu favorit</span><span>Promo hari ini</span></div>
-            <em class="ep-wa"><i class="fab fa-whatsapp"></i> Pesan via WA</em>
-          </div>
-        </div>
-        <div class="example-body">
-          <h3>Kopi Senja — Kafe</h3>
-          <p>Menu kopi, promo harian, dan pesanan ambil atau diantar.</p>
-          <span>Buka contoh <i class="fas fa-arrow-right"></i></span>
-        </div>
-      </a>
-      <a href="contoh-laundry.html" class="example-card">
-        <div class="example-preview ep--laundry" aria-hidden="true">
-          <div class="ep-card">
-            <span class="ep-icon"><i class="fas fa-shirt"></i></span>
-            <strong class="ep-name">Laundry Kilat</strong>
-            <span class="ep-tag">Baju bersih, tanpa repot.</span>
-            <div class="ep-chips"><span>Harga per kilo</span><span>Antar-jemput</span></div>
-            <em class="ep-wa"><i class="fab fa-whatsapp"></i> Pesan via WA</em>
-          </div>
-        </div>
-        <div class="example-body">
-          <h3>Laundry Kilat — Laundry</h3>
-          <p>Daftar harga per kilo, promo antar-jemput, dan jadwal penjemputan.</p>
-          <span>Buka contoh <i class="fas fa-arrow-right"></i></span>
-        </div>
-      </a>
-      <a href="contoh-rental.html" class="example-card">
-        <div class="example-preview ep--rental" aria-hidden="true">
-          <div class="ep-card">
-            <span class="ep-icon"><i class="fas fa-camera"></i></span>
-            <strong class="ep-name">Rental Sinar</strong>
-            <span class="ep-tag">Gear keren, sewa harian.</span>
-            <div class="ep-chips"><span>Kamera &amp; lensa</span><span>Paket minggu ini</span></div>
-            <em class="ep-wa"><i class="fab fa-whatsapp"></i> Pesan via WA</em>
-          </div>
-        </div>
-        <div class="example-body">
-          <h3>Rental Sinar — Rental Gear</h3>
-          <p>Harga sewa harian, paket hemat, dan pengecekan tanggal lewat WhatsApp.</p>
-          <span>Buka contoh <i class="fas fa-arrow-right"></i></span>
-        </div>
-      </a>
-      <a href="contoh-katering.html" class="example-card">
-        <div class="example-preview ep--katering" aria-hidden="true">
-          <div class="ep-card">
-            <span class="ep-icon"><i class="fas fa-utensils"></i></span>
-            <strong class="ep-name">Katering Bu Rina</strong>
-            <span class="ep-tag">Makan enak, datang tepat waktu.</span>
-            <div class="ep-chips"><span>Nasi kotak</span><span>Prasmanan</span><span>Paket diet</span></div>
-            <em class="ep-wa"><i class="fab fa-whatsapp"></i> Pesan via WA</em>
-          </div>
-        </div>
-        <div class="example-body">
-          <h3>Katering Bu Rina — Jasa Lokal</h3>
-          <p>Paket nasi kotak, prasmanan, dan diet dengan tombol pesan cepat.</p>
-          <span>Buka contoh <i class="fas fa-arrow-right"></i></span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <section class="product-section" aria-label="Paket dan harga">
-    <h2>Paket &amp; harga</h2>
-    <p>Mulai Rp 150.000, sesuai kebutuhan bisnismu.</p>
-    <div class="price-grid">
-      <article class="price-card">
-        <h3>Starter</h3>
-        <strong>Rp 150.000</strong>
-        <p>Untuk UMKM yang baru mulai.</p>
-        <ul>
-          <li>1 halaman mini landing</li>
-          <li>3 menu atau layanan</li>
-          <li>Tombol pesan WhatsApp</li>
-          <li>Revisi 1x</li>
-        </ul>
-      </article>
-      <article class="price-card">
-        <h3>Bisnis</h3>
-        <strong>Rp 350.000</strong>
-        <p>Paling cocok untuk usaha yang sudah ramai.</p>
-        <ul>
-          <li>5 menu atau layanan</li>
-          <li>Jam buka &amp; lokasi</li>
-          <li>Warna sesuai brand</li>
-          <li>Revisi 2x</li>
-        </ul>
-      </article>
-      <article class="price-card">
-        <h3>Pro</h3>
-        <strong>Rp 750.000</strong>
-        <p>Untuk bisnis dengan banyak layanan.</p>
-        <ul>
-          <li>Hingga 10 menu atau layanan</li>
-          <li>Beberapa seksi tambahan</li>
-          <li>Bantuan host &amp; domain</li>
-          <li>Revisi 3x</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <section class="final-cta" aria-label="Pesan mini landing page">
-    <h2>Mau bisnismu punya halaman seperti ini?</h2>
-    <p>Kirim nama usaha dan jenis layananmu. Kami bantu pilih contoh yang paling pas.</p>
-    <a class="btn-primary" href="https://wa.me/6289687163314?text=Halo%20Akino%2C%20saya%20mau%20pesan%20mini%20landing%20page%20UMKM." target="_blank" rel="noopener" style="display:inline-flex;padding:.75rem 1.1rem;border-radius:999px;font-weight:700;color:#171219;"><i class="fab fa-whatsapp"></i> Chat Akino Store</a>
-  </section>
 
   <footer class="footer" aria-label="Footer">
     <div class="footer-grid">
@@ -651,9 +203,11 @@
       <div>
         <h4>Layanan</h4>
         <a href="CarParkingMultiplayer.html">Car Parking</a>
+        <a href="TOE3.html">Truckers of Europe 3</a>
         <a href="SosialMedia.html">Sosial Media</a>
         <a href="designedit.html">Design / Edit</a>
-        <a href="mini-landing.html">Mini Landing Page</a>
+        <a href="mini-landing.html">Katalog Digital &amp; QR Menu</a>
+        <a href="template-digital.html">Template Digital</a>
         <a href="jastip.html">Jastip</a>
       </div>
       <div>
@@ -684,7 +238,7 @@
     <div class="footer-bottom">&copy; 2022 Akino Store. All Rights Reserved.</div>
   </footer>
 
-  <script src="assets/nav.js?v=2"></script>
+<script src="assets/nav.js?v=2"></script>
   <script>
     (function () {
       var toggle = document.getElementById('themeToggle');

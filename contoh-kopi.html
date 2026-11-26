@@ -3,101 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kopi Senja — Contoh Mini Landing Page</title>
-  <meta name="description" content="Contoh mini landing page kafe dengan menu, promo, dan tombol pesan lewat WhatsApp. Dibuat oleh Akino Store.">
+  <title>Kopi Senja — Katalog Digital</title>
+  <meta name="description" content="Menu kopi dan camilan Kopi Senja. Pilih item, lalu kirim pesanan lewat WhatsApp.">
   <link rel="canonical" href="https://akinoch.my.id/contoh-kopi.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/mini-landing.css?v=1">
-  <style>
-    :root {
-      --ml-brand: #ffb84d;
-      --ml-brand-2: #ff6b4a;
-      --ml-glow: rgba(255, 184, 77, .22);
-    }
-  </style>
+  <link rel="stylesheet" href="assets/pro.css?v=4">
+  
 </head>
-<body>
-  <div class="ml-wrap">
-    <header class="ml-topbar">
-      <a class="ml-logo" href="index.html"><i class="fas fa-mug-hot"></i> Kopi Senja</a>
-      <a class="ml-back" href="mini-landing.html"><i class="fas fa-arrow-left"></i> Contoh lain</a>
-    </header>
+<body class="biz biz--kopi">
+  <div class="biz-strip"><div class="p-wrap biz-strip-inner"><span class="biz-strip-brand"><i class="fas fa-mug-hot"></i> Kopi Senja</span><a href="mini-landing.html"><i class="fas fa-arrow-left"></i> Kembali ke katalog</a></div></div>
+  <main class="p-wrap">
+    <section class="biz-hero">
+      <div>
+        <span class="p-eyebrow">Menu hari ini</span>
+        <h1>Kopi enak, <em>tinggal pesan.</em></h1>
+        <p>Kami menyeduh kopi segar setiap pagi. Menu, harga, dan cara pesan ada di satu halaman supaya kamu bisa memilih tanpa bertanya panjang.</p>
+        <div class="biz-tags"><span><i class="fas fa-check"></i> Buka 08.00–21.00</span><span><i class="fas fa-check"></i> Ambil atau dikirim</span><span><i class="fas fa-check"></i> Pesan via WhatsApp</span></div>
+        <div class="p-actions"><a class="p-btn p-btn--solid" href="https://wa.me/6289687163314?text=Halo%20Kopi%20Senja%2C%20saya%20mau%20lihat%20menu%20dan%20harga."><i class="fab fa-whatsapp"></i> Pesan via WhatsApp</a><a class="p-btn p-btn--outline" href="#menu">Lihat menu <i class="fas fa-arrow-down"></i></a></div>
+      </div>
+      <div class="biz-hero-art"><img src="assets/preview/biz-kopi-hero.svg" alt="Ilustrasi secangkir kopi Kopi Senja"><div class="biz-hero-note"><strong>10 menit</strong>rata-rata siap</div></div>
+    </section>
 
-    <main>
-      <section class="ml-hero">
-        <div>
-          <span class="ml-tag">Kafe &amp; Coffee Shop</span>
-          <h1>Ngopi enak, <span>tinggal klik.</span></h1>
-          <p>Pilih menu favoritmu, kirim pesanan lewat WhatsApp, lalu ambil di kedai atau minta diantar. Simpel, cepat, dan tetap hangat.</p>
-          <div class="ml-actions">
-            <a class="ml-btn ml-btn--primary" href="https://wa.me/6289687163314?text=Halo%20Akino%2C%20saya%20ingin%20mini%20landing%20page%20seperti%20Kopi%20Senja." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Pesan lewat WhatsApp</a>
-            <a class="ml-btn ml-btn--ghost" href="#menu">Lihat menu</a>
-          </div>
-        </div>
-        <div class="ml-hero-art" data-emoji="☕">
-          <div class="ml-art-card">
-            <span>Promo hari ini</span>
-            <strong>Kopi Susu Gula Aren diskon 20%</strong>
-            <small>Berlaku sampai pukul 17.00, pesan via WhatsApp.</small>
-          </div>
-        </div>
-      </section>
+    <section class="biz-section" id="menu">
+      <div class="biz-section-head"><div><span class="biz-kicker">Menu hari ini</span><h2>Pilihan yang paling sering dipesan.</h2></div><p>Harga sudah jelas. Jika ingin gula atau ukuran berbeda, tuliskan di pesanan WhatsApp.</p></div>
+      <div class="biz-menu-grid"><article class="biz-item"><img src="assets/preview/biz-kopi-1.svg" alt="Ilustrasi Kopi Susu" loading="lazy"><div><h3>Kopi Susu</h3><p>Espresso, susu segar, dan gula bisa disesuaikan.</p><div class="biz-item-foot"><span class="biz-item-price">Rp18.000</span><a class="biz-item-link" href="https://wa.me/6289687163314?text=Halo%20Kopi%20Senja%2C%20saya%20mau%20pesan%20Kopi%20Susu%20%28Rp18.000%29." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Pesan</a></div></div></article><article class="biz-item"><img src="assets/preview/biz-kopi-2.svg" alt="Ilustrasi Croissant" loading="lazy"><div><h3>Croissant</h3><p>Renyah dari oven pagi hari, cocok menemani kopi.</p><div class="biz-item-foot"><span class="biz-item-price">Rp22.000</span><a class="biz-item-link" href="https://wa.me/6289687163314?text=Halo%20Kopi%20Senja%2C%20saya%20mau%20pesan%20Croissant%20%28Rp22.000%29." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Pesan</a></div></div></article><article class="biz-item"><img src="assets/preview/biz-kopi-3.svg" alt="Ilustrasi Americano" loading="lazy"><div><h3>Americano</h3><p>Espresso dengan air panas, rasa bersih dan kuat.</p><div class="biz-item-foot"><span class="biz-item-price">Rp16.000</span><a class="biz-item-link" href="https://wa.me/6289687163314?text=Halo%20Kopi%20Senja%2C%20saya%20mau%20pesan%20Americano%20%28Rp16.000%29." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Pesan</a></div></div></article><article class="biz-item"><img src="assets/preview/biz-kopi-4.svg" alt="Ilustrasi Paket Pagi" loading="lazy"><div><h3>Paket Pagi</h3><p>Kopi susu dan croissant untuk mulai hari lebih cepat.</p><div class="biz-item-foot"><span class="biz-item-price">Rp32.000</span><a class="biz-item-link" href="https://wa.me/6289687163314?text=Halo%20Kopi%20Senja%2C%20saya%20mau%20pesan%20Paket%20Pagi%20%28Rp32.000%29." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Pesan</a></div></div></article></div>
+    </section>
 
-      <section class="ml-section" id="menu">
-        <div class="ml-section-head">
-          <h2>Menu favorit</h2>
-          <p>Dibuat baru setiap hari.</p>
-        </div>
-        <div class="ml-grid">
-          <article class="ml-item">
-            <i class="fas fa-mug-hot ml-icon"></i>
-            <h3>Kopi Susu Gula Aren</h3>
-            <p>Espresso, susu segar, dan gula aren asli. Manisnya pas.</p>
-            <strong>Rp 18.000</strong>
-          </article>
-          <article class="ml-item">
-            <i class="fas fa-glass-water ml-icon"></i>
-            <h3>Americano Dingin</h3>
-            <p>Rasa kopi murni, diseduh dingin selama 12 jam.</p>
-            <strong>Rp 16.000</strong>
-          </article>
-          <article class="ml-item">
-            <i class="fas fa-cookie-bite ml-icon"></i>
-            <h3>Latte Karamel</h3>
-            <p>Latte lembut dengan karamel buatan sendiri.</p>
-            <strong>Rp 22.000</strong>
-          </article>
-        </div>
-      </section>
+    <section class="biz-section">
+      <div class="biz-section-head"><div><span class="biz-kicker">Cara pesan</span><h2>Tiga langkah, selesai.</h2></div><p>Alurnya sengaja dibuat singkat supaya lebih cepat dibalas.</p></div>
+      <div class="biz-steps"><article class="biz-step"><b>1</b><h3>Pilih menu</h3><p>Tentukan item dan jumlah yang kamu mau.</p></article><article class="biz-step"><b>2</b><h3>Kirim WhatsApp</h3><p>Pesanan terkirim dengan format yang sudah rapi.</p></article><article class="biz-step"><b>3</b><h3>Ambil atau dikirim</h3><p>Datang ke kedai atau tunggu kurir area terdekat.</p></article></div>
+    </section>
 
-      <section class="ml-section">
-        <div class="ml-section-head">
-          <h2>Cara pesannya</h2>
-          <p>Tiga langkah, tanpa aplikasi ribet.</p>
-        </div>
-        <div class="ml-steps">
-          <article class="ml-step">
-            <h3>Pilih menu</h3>
-            <p>Tentukan kopi dan jumlah yang kamu mau.</p>
-          </article>
-          <article class="ml-step">
-            <h3>Kirim via WhatsApp</h3>
-            <p>Tombol di atas otomatis menyiapkan pesan.</p>
-          </article>
-          <article class="ml-step">
-            <h3>Ambil atau diantar</h3>
-            <p>Pilih ambil di kedai atau pengiriman sekitar.</p>
-          </article>
-        </div>
-      </section>
-    </main>
+    <section class="biz-section">
+      <div class="biz-section-head"><div><span class="biz-kicker">Informasi</span><h2>Yang perlu kamu tahu.</h2></div></div>
+      <div class="biz-info-grid"><article class="biz-info-card"><i class="fas fa-clock"></i><h3>Jam buka</h3><p>Setiap hari, 08.00–21.00. Paket pagi tersedia sampai pukul 11.00.</p></article><article class="biz-info-card"><i class="fas fa-location-dot"></i><h3>Lokasi</h3><p>Jl. Mawar No. 12, area perumahan dekat pasar tradisional.</p></article><article class="biz-info-card"><i class="fas fa-shuttle-van"></i><h3>Pengiriman</h3><p>Tersedia untuk Area 1 dan Area 2 dengan biaya sesuai jarak.</p></article></div>
+    </section>
 
-    <footer class="ml-footer">
-      <span>© 2026 Kopi Senja · Contoh mini landing page oleh Akino Store</span>
-      <a href="https://wa.me/6289687163314?text=Halo%20Akino%2C%20saya%20ingin%20mini%20landing%20page%20seperti%20Kopi%20Senja." target="_blank" rel="noopener">Pesan versi kamu</a>
-    </footer>
-  </div>
+    <section class="biz-cta"><div><h2>Pesan untuk rapat atau acara?</h2><p>Kirim jumlah cup dan jam pengambilan. Kami bantu siapkan pesanan besar.</p></div><a class="p-btn p-btn--solid" href="https://wa.me/6289687163314?text=Halo%20Kopi%20Senja%2C%20saya%20mau%20tanya%20pesanan%20khusus."><i class="fab fa-whatsapp"></i> Chat kami</a></section>
+
+    <div class="biz-footer"><span>Dibuat oleh Akino Store · Kopi Senja</span><a href="mini-landing.html">Lihat katalog digital &amp; QR menu</a></div>
+  </main>
 </body>
 </html>

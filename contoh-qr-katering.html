@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katering Bu Rina — QR Pre-order</title>
+  <meta name="description" content="Scan QR untuk pre-order menu harian katering dengan pilihan jam kirim.">
+  <link rel="canonical" href="https://akinoch.my.id/contoh-qr-katering.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/pro.css?v=4">
+  <script src="assets/order-qr.js?v=1" defer></script>
+</head>
+<body class="biz biz--katering">
+  <div class="biz-strip"><div class="p-wrap biz-strip-inner"><span class="biz-strip-brand"><i class="fas fa-qrcode"></i> Katering Bu Rina</span><a href="mini-landing.html#qr-menu"><i class="fas fa-arrow-left"></i> Kembali ke katalog</a></div></div>
+  <main class="p-wrap">
+    <section class="biz-hero">
+      <div>
+        <span class="p-eyebrow">QR menu digital</span>
+        <h1>Pesan pagi, <em>siang sampai.</em></h1>
+        <p>Pilih menu untuk besok, tentukan jumlah porsi, lalu kirim jam pengiriman. Pesanan masuk dengan format yang mudah dibaca.</p>
+        <div class="biz-tags"><span><i class="fas fa-check"></i> Pre-order harian</span><span><i class="fas fa-check"></i> Minimal 10 porsi</span><span><i class="fas fa-check"></i> Jam kirim jelas</span></div>
+        <div class="p-actions"><a class="p-btn p-btn--solid" href="#menu"><i class="fas fa-qrcode"></i> Lihat menu</a><a class="p-btn p-btn--outline" href="https://wa.me/6289687163314?text=Halo%2C%20saya%20mau%20pesan%20lewat%20QR%20menu."><i class="fab fa-whatsapp"></i> Butuh bantuan?</a></div>
+      </div>
+      <div class="biz-hero-art"><div class="qr-hero-card"><img src="assets/preview/qr-sample.svg" alt="Contoh kode QR Katering Bu Rina"><div><h2>Katering Bu Rina</h2><p>Pilih menu harian, tulis jumlah porsi dan jam kirim di catatan.</p><div class="biz-tags"><span>QR aktif</span><span>Tanpa daftar</span></div></div></div></div>
+    </section>
+
+    <section class="biz-section" id="menu">
+      <div class="biz-section-head"><div><span class="biz-kicker">Menu scan</span><h2>Pilih pesananmu.</h2></div><p>Tekan tombol tambah untuk setiap item. Total akan dihitung otomatis sebelum dikirim ke WhatsApp.</p></div>
+      <div class="qr-order" data-qr-order data-context="Pre-order · Katering Bu Rina">
+        <div class="qr-menu-list"><article class="qr-item"><img src="assets/preview/biz-katering-1.svg" alt="Ilustrasi Paket Harian" loading="lazy"><div><h3>Paket Harian</h3><p>Nasi, lauk, sayur, dan sambal per porsi.</p><div class="qr-item-foot"><span class="qr-item-price">Rp35.000</span><button class="qr-add" type="button" data-qr-add data-name="Paket Harian" data-price="35000"><i class="fas fa-plus"></i> Tambah</button></div></div></article><article class="qr-item"><img src="assets/preview/biz-katering-2.svg" alt="Ilustrasi Ayam Bakar" loading="lazy"><div><h3>Ayam Bakar</h3><p>Lauk ayam bakar bumbu kecap.</p><div class="qr-item-foot"><span class="qr-item-price">Rp45.000</span><button class="qr-add" type="button" data-qr-add data-name="Ayam Bakar" data-price="45000"><i class="fas fa-plus"></i> Tambah</button></div></div></article><article class="qr-item"><img src="assets/preview/biz-katering-3.svg" alt="Ilustrasi Sayur Hijau" loading="lazy"><div><h3>Sayur Hijau</h3><p>Tambahan sayur segar per porsi.</p><div class="qr-item-foot"><span class="qr-item-price">Rp15.000</span><button class="qr-add" type="button" data-qr-add data-name="Sayur Hijau" data-price="15000"><i class="fas fa-plus"></i> Tambah</button></div></div></article><article class="qr-item"><img src="assets/preview/biz-katering-4.svg" alt="Ilustrasi Paket Keluarga" loading="lazy"><div><h3>Paket Keluarga</h3><p>Nasi, dua lauk, sayur, dan sambal.</p><div class="qr-item-foot"><span class="qr-item-price">Rp120.000</span><button class="qr-add" type="button" data-qr-add data-name="Paket Keluarga" data-price="120000"><i class="fas fa-plus"></i> Tambah</button></div></div></article></div>
+        <aside class="qr-cart">
+          <h3>Pesanan kamu</h3>
+          <label class="qr-label" for="qr-note">Catatan</label>
+          <textarea class="qr-note" id="qr-note" data-qr-note placeholder="Contoh: less sugar, tambah sambal"></textarea>
+          <div data-qr-lines style="margin-top:.9rem"><div class="qr-empty">Belum ada item dipilih.</div></div>
+          <div class="qr-total"><span>Total</span><span data-qr-total>Rp0</span></div>
+          <a class="qr-checkout" data-qr-checkout href="https://wa.me/6289687163314?text=Halo%2C%20saya%20mau%20pesan%20lewat%20QR%20menu."><i class="fab fa-whatsapp"></i> Kirim pesanan via WhatsApp</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="biz-section">
+      <div class="biz-section-head"><div><span class="biz-kicker">Cara pakai</span><h2>Dari scan sampai dapur.</h2></div></div>
+      <div class="biz-steps"><article class="biz-step"><b>1</b><h3>Scan QR</h3><p>Menu harian langsung terbuka di HP.</p></article><article class="biz-step"><b>2</b><h3>Pilih menu</h3><p>Tambahkan paket dan jumlah porsi yang dibutuhkan.</p></article><article class="biz-step"><b>3</b><h3>Kirim jadwal</h3><p>Tulis alamat dan jam kirim, lalu pesanan masuk WhatsApp.</p></article></div>
+    </section>
+
+    <section class="biz-section">
+      <div class="biz-section-head"><div><span class="biz-kicker">Informasi</span><h2>Detail penting.</h2></div></div>
+      <div class="biz-info-grid"><article class="biz-info-card"><i class="fas fa-clock"></i><h3>Batas pesan</h3><p>Pesanan masuk maksimal pukul 09.00 untuk kirim siang.</p></article><article class="biz-info-card"><i class="fas fa-truck"></i><h3>Jam kirim</h3><p>Pengiriman tersedia 11.00–13.00.</p></article><article class="biz-info-card"><i class="fas fa-users"></i><h3>Minimal order</h3><p>Minimal 10 porsi untuk pengiriman.</p></article></div>
+    </section>
+
+    <div class="biz-footer"><span>Dibuat oleh Akino Store · Katering Bu Rina</span><a href="mini-landing.html#qr-menu">Lihat katalog digital &amp; QR menu</a></div>
+  </main>
+</body>
+</html>

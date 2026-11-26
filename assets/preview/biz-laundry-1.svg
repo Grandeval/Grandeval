@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Ilustrasi biz-laundry-1.svg">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8f0e8"/><stop offset="1" stop-color="#6fb8a2"/></linearGradient>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#000" flood-opacity=".16"/></filter>
+  </defs>
+  <rect width="400" height="300" rx="24" fill="url(#g)"/>
+  <circle cx="338" cy="48" r="92" fill="#fff" opacity=".16"/>
+  <circle cx="64" cy="268" r="70" fill="#000" opacity=".05"/>
+  
+  <path d="M126 96l-34 24 26 38 24-14v94h116v-94l24 14 26-38-34-24-36-18c-8 22-52 22-60 0z" fill="#fff" filter="url(#s)"/>
+  <path d="M142 104c10 16 106 16 116 0" fill="none" stroke="#0f766e" stroke-width="8" stroke-linecap="round"/>
+
+</svg>

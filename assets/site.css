@@ -262,6 +262,26 @@ textarea:focus-visible {
   background: linear-gradient(135deg, #ffb84d, #ff6b4a);
 }
 
+.service-media .code-thumb--template {
+  background: #111217;
+  border: 1px solid rgba(201, 248, 74, .35);
+}
+
+.service-media .code-thumb--template .ct-kicker { color: #c9f84a; }
+.service-media .code-thumb--template .ct-title { color: #f4f1e9; }
+.service-media .code-thumb--template .ct-row i { background: rgba(201, 248, 74, .16); color: #c9f84a; }
+.service-media .code-thumb--template .ct-btn { background: #c9f84a; color: #111; }
+
+.service-media .code-thumb--katalog {
+  background: linear-gradient(135deg, #fffdf9, #ffe9df);
+  border: 1px solid rgba(255, 106, 72, .35);
+}
+
+.service-media .code-thumb--katalog .ct-kicker { color: #d64825; }
+.service-media .code-thumb--katalog .ct-title { color: #151922; }
+.service-media .code-thumb--katalog .ct-row i { background: rgba(255, 106, 72, .14); color: #d64825; }
+.service-media .code-thumb--katalog .ct-btn { background: #ff6a48; color: #fff; }
+
 .code-thumb .ct-kicker {
   color: rgba(255, 255, 255, .85);
   font-size: .62rem;

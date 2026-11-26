@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warung Bu Tini — QR Menu</title>
+  <meta name="description" content="Scan QR untuk melihat menu, memesan makanan, dan mengatur meja di Warung Bu Tini.">
+  <link rel="canonical" href="https://akinoch.my.id/contoh-qr-warung.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/pro.css?v=4">
+  <script src="assets/order-qr.js?v=1" defer></script>
+</head>
+<body class="biz biz--warung">
+  <div class="biz-strip"><div class="p-wrap biz-strip-inner"><span class="biz-strip-brand"><i class="fas fa-qrcode"></i> Warung Bu Tini</span><a href="mini-landing.html#qr-menu"><i class="fas fa-arrow-left"></i> Kembali ke katalog</a></div></div>
+  <main class="p-wrap">
+    <section class="biz-hero">
+      <div>
+        <span class="p-eyebrow">QR menu digital</span>
+        <h1>Meja siap, <em>tinggal scan.</em></h1>
+        <p>Pilih makanan dan minuman favorit langsung dari meja. Untuk rombongan, pesanan bisa digabung dalam satu kiriman.</p>
+        <div class="biz-tags"><span><i class="fas fa-check"></i> Reservasi meja</span><span><i class="fas fa-check"></i> Pesanan gabungan</span><span><i class="fas fa-check"></i> Tanpa install aplikasi</span></div>
+        <div class="p-actions"><a class="p-btn p-btn--solid" href="#menu"><i class="fas fa-qrcode"></i> Lihat menu</a><a class="p-btn p-btn--outline" href="https://wa.me/6289687163314?text=Halo%2C%20saya%20mau%20pesan%20lewat%20QR%20menu."><i class="fab fa-whatsapp"></i> Butuh bantuan?</a></div>
+      </div>
+      <div class="biz-hero-art"><div class="qr-hero-card"><img src="assets/preview/qr-sample.svg" alt="Contoh kode QR Warung Bu Tini"><div><h2>Warung Bu Tini</h2><p>Scan di meja, pilih menu, lalu kirim. Cocok untuk makan sendiri atau rombongan.</p><div class="biz-tags"><span>QR aktif</span><span>Tanpa daftar</span></div></div></div></div>
+    </section>
+
+    <section class="biz-section" id="menu">
+      <div class="biz-section-head"><div><span class="biz-kicker">Menu scan</span><h2>Pilih pesananmu.</h2></div><p>Tekan tombol tambah untuk setiap item. Total akan dihitung otomatis sebelum dikirim ke WhatsApp.</p></div>
+      <div class="qr-order" data-qr-order data-context="Meja 02 · Warung Bu Tini">
+        <div class="qr-menu-list"><article class="qr-item"><img src="assets/preview/biz-warung-1.svg" alt="Ilustrasi Nasi Campur" loading="lazy"><div><h3>Nasi Campur</h3><p>Nasi dengan lauk dan sayur pilihan harian.</p><div class="qr-item-foot"><span class="qr-item-price">Rp20.000</span><button class="qr-add" type="button" data-qr-add data-name="Nasi Campur" data-price="20000"><i class="fas fa-plus"></i> Tambah</button></div></div></article><article class="qr-item"><img src="assets/preview/biz-warung-2.svg" alt="Ilustrasi Ayam Goreng" loading="lazy"><div><h3>Ayam Goreng</h3><p>Ayam goreng renyah dengan sambal.</p><div class="qr-item-foot"><span class="qr-item-price">Rp24.000</span><button class="qr-add" type="button" data-qr-add data-name="Ayam Goreng" data-price="24000"><i class="fas fa-plus"></i> Tambah</button></div></div></article><article class="qr-item"><img src="assets/preview/biz-warung-3.svg" alt="Ilustrasi Es Teh" loading="lazy"><div><h3>Es Teh</h3><p>Minuman dingin, manis bisa disesuaikan.</p><div class="qr-item-foot"><span class="qr-item-price">Rp5.000</span><button class="qr-add" type="button" data-qr-add data-name="Es Teh" data-price="5000"><i class="fas fa-plus"></i> Tambah</button></div></div></article><article class="qr-item"><img src="assets/preview/biz-warung-hero.svg" alt="Ilustrasi Paket Berdua" loading="lazy"><div><h3>Paket Berdua</h3><p>Dua nasi campur dan dua es teh.</p><div class="qr-item-foot"><span class="qr-item-price">Rp40.000</span><button class="qr-add" type="button" data-qr-add data-name="Paket Berdua" data-price="40000"><i class="fas fa-plus"></i> Tambah</button></div></div></article></div>
+        <aside class="qr-cart">
+          <h3>Pesanan kamu</h3>
+          <label class="qr-label" for="qr-note">Catatan</label>
+          <textarea class="qr-note" id="qr-note" data-qr-note placeholder="Contoh: less sugar, tambah sambal"></textarea>
+          <div data-qr-lines style="margin-top:.9rem"><div class="qr-empty">Belum ada item dipilih.</div></div>
+          <div class="qr-total"><span>Total</span><span data-qr-total>Rp0</span></div>
+          <a class="qr-checkout" data-qr-checkout href="https://wa.me/6289687163314?text=Halo%2C%20saya%20mau%20pesan%20lewat%20QR%20menu."><i class="fab fa-whatsapp"></i> Kirim pesanan via WhatsApp</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="biz-section">
+      <div class="biz-section-head"><div><span class="biz-kicker">Cara pakai</span><h2>Dari scan sampai dapur.</h2></div></div>
+      <div class="biz-steps"><article class="biz-step"><b>1</b><h3>Scan QR</h3><p>Buka menu langsung di browser HP.</p></article><article class="biz-step"><b>2</b><h3>Tambah pesanan</h3><p>Pilih beberapa item sekaligus untuk satu meja.</p></article><article class="biz-step"><b>3</b><h3>Kirim ke dapur</h3><p>Pesanan masuk WhatsApp dengan nomor meja.</p></article></div>
+    </section>
+
+    <section class="biz-section">
+      <div class="biz-section-head"><div><span class="biz-kicker">Informasi</span><h2>Detail penting.</h2></div></div>
+      <div class="biz-info-grid"><article class="biz-info-card"><i class="fas fa-clock"></i><h3>Jam buka</h3><p>Setiap hari 10.00–21.00.</p></article><article class="biz-info-card"><i class="fas fa-users"></i><h3>Reservasi</h3><p>Sertakan jumlah kursi di kolom catatan.</p></article><article class="biz-info-card"><i class="fas fa-location-dot"></i><h3>Lokasi</h3><p>Warung depan pasar, tersedia area meja dan lesehan.</p></article></div>
+    </section>
+
+    <div class="biz-footer"><span>Dibuat oleh Akino Store · Warung Bu Tini</span><a href="mini-landing.html#qr-menu">Lihat katalog digital &amp; QR menu</a></div>
+  </main>
+</body>
+</html>

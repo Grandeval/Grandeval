@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
     <title>Wallpaper - Akino Store</title>
     <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
-    <link rel="manifest" href="/manifest.json?v=4.5" />
+    <link rel="manifest" href="/manifest.json?v=4.6" />
     <meta name="theme-color" content="#3B82F6" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1352,12 +1352,12 @@
     <!-- ===== NAVBAR ===== -->
     <nav class="navbar" id="navbar">
         <div class="navbar-inner">
-            <a href="index.html?v=4.5" class="logo"><i class="fas fa-store"></i> Akino<span>Store</span></a>
+            <a href="index.html?v=4.6" class="logo"><i class="fas fa-store"></i> Akino<span>Store</span></a>
             <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html?v=4.5">Home</a></li>
-                <li><a href="manga.html?v=4.5">Manga</a></li>
-                <li><a href="wallpaper.html?v=4.5" class="active">Wallpaper</a></li>
-                <li><a href="about.html?v=4.5">About</a></li>
+                <li><a href="index.html?v=4.6">Home</a></li>
+                <li><a href="manga.html?v=4.6">Manga</a></li>
+                <li><a href="wallpaper.html?v=4.6" class="active">Wallpaper</a></li>
+                <li><a href="about.html?v=4.6">About</a></li>
                 <li><a href="https://wa.me/6289687163314" target="_blank">Contact</a></li>
             </ul>
             <div class="nav-actions">
@@ -1368,10 +1368,10 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-        <a href="index.html?v=4.5">Home</a>
-        <a href="manga.html?v=4.5">Manga</a>
-        <a href="wallpaper.html?v=4.5" class="active">Wallpaper</a>
-        <a href="about.html?v=4.5">About</a>
+        <a href="index.html?v=4.6">Home</a>
+        <a href="manga.html?v=4.6">Manga</a>
+        <a href="wallpaper.html?v=4.6" class="active">Wallpaper</a>
+        <a href="about.html?v=4.6">About</a>
         <a href="https://wa.me/6289687163314" target="_blank">Contact</a>
     </div>
 
@@ -1466,10 +1466,12 @@
       <div>
         <h4>Layanan</h4>
         <a href="CarParkingMultiplayer.html">Car Parking</a>
+        <a href="TOE3.html">Truckers of Europe 3</a>
         <a href="SosialMedia.html">Sosial Media</a>
         <a href="designedit.html">Design / Edit</a>
         <a href="jastip.html">Jastip</a>
-        <a href="mini-landing.html">Mini Landing Page</a>
+        <a href="mini-landing.html">Katalog Digital &amp; QR Menu</a>
+        <a href="template-digital.html">Template Digital</a>
       </div>
       <div>
         <h4>Katalog</h4>
@@ -1933,7 +1935,7 @@
                     sessionStorage.removeItem('sw_reloaded');
                 }, 10000);
             } else {
-                navigator.serviceWorker.register('/sw.js?v=4.5')
+                navigator.serviceWorker.register('/sw.js?v=4.6')
                     .then(function(reg) {
                         console.log('✅ SW registered');
                         reg.update();
