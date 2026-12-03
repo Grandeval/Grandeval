@@ -16,7 +16,7 @@
     if (!titleBlock || document.querySelector('.stock-promo') || (existingPromo && getComputedStyle(existingPromo).display !== 'none')) return !!titleBlock;
     var promo = document.createElement('div');
     promo.className = 'stock-promo';
-    promo.innerHTML = '<a href="stockmobil.html" aria-label="Lihat Stock Mobil Murah"><i class="fas fa-car stock-promo-icon"></i><div class="stock-promo-copy"><strong>Stock Mobil Murah</strong> mulai <span>2rb</span> untuk Car Parking Multiplayer</div><i class="fas fa-arrow-right stock-promo-arrow"></i></a>';
+    promo.innerHTML = '<a href="stockmobil.html" aria-label="Lihat Stock Mobil Murah"><i class="fas fa-car stock-promo-icon"></i><div class="stock-promo-copy"><strong>Stock Mobil Murah</strong> mulai <span>Rp3rb</span> untuk Car Parking Multiplayer</div><i class="fas fa-arrow-right stock-promo-arrow"></i></a>';
     titleBlock.after(promo);
     return true;
   }
