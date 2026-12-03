@@ -700,7 +700,6 @@
                 <div class="fr">
                     <label>Harga</label>
                     <select id="addPriceSelect" onchange="updatePriceInput()">
-                        <option value="Rp 2.000">Rp 2.000</option>
                         <option value="Rp 3.000" selected>Rp 3.000</option>
                         <option value="Rp 4.000">Rp 4.000</option>
                         <option value="Rp 5.000">Rp 5.000</option>
@@ -927,7 +926,6 @@
                 <div style="flex:1;min-width:120px">
                     <label style="font-size:.7rem;color:var(--muted)">Default Harga</label>
                     <select id="batchDefaultPrice" onchange="updateBatchPreview()" style="width:100%;padding:.3rem;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:6px;color:var(--fg);font-size:.75rem;min-height:32px">
-                        <option value="Rp 2.000">Rp 2.000</option>
                         <option value="Rp 3.000" selected>Rp 3.000</option>
                         <option value="Rp 4.000">Rp 4.000</option>
                         <option value="Rp 5.000">Rp 5.000</option>
@@ -1992,7 +1990,7 @@
                 var tdPrice = document.createElement('td');
                 tdPrice.className = 'batch-price';
                 var selPrice = document.createElement('select');
-                var priceOptions = ['Rp 2.000', 'Rp 3.000', 'Rp 4.000', 'Rp 5.000', 'Rp 10.000', 'Rp 15.000', 'Rp 20.000',
+                var priceOptions = ['Rp 3.000', 'Rp 4.000', 'Rp 5.000', 'Rp 10.000', 'Rp 15.000', 'Rp 20.000',
                     'custom'
                 ];
                 priceOptions.forEach(function(val) {
