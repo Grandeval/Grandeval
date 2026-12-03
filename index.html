@@ -9,7 +9,7 @@
   <meta name="keywords" content="jasa digital, game, CPM, sosial media, design, Car Parking Multiplayer, jastip, titip jual, baca manga, novel, Akino Store, akinoch">
   <link rel="canonical" href="https://akinoch.my.id/">
 
-  <link rel="manifest" href="/manifest.json?v=4.6">
+  <link rel="manifest" href="/manifest.json?v=4.7">
   <meta name="theme-color" content="#3B82F6">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -115,6 +115,7 @@
     ::selection { background:var(--accent); color:#000; }
     a { text-decoration:none; color:inherit; }
     button { cursor:pointer; font-family:var(--font-body); border:none; background:none; color:inherit; }
+    section[id] { scroll-margin-top:76px; }
 
     .navbar {
       position:fixed; top:0; left:0; right:0; z-index:100;
@@ -201,9 +202,20 @@
     .hero {
       position:relative; display:flex; flex-direction:column;
       justify-content:center; align-items:center;
-      min-height:100vh; text-align:center;
-      padding:6rem 1.5rem 3rem;
+      min-height:100vh; min-height:100svh; text-align:center;
+      padding:6.5rem 1.5rem 2.5rem;
       overflow:hidden;
+    }
+    .hero::before {
+      content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+      background:
+        radial-gradient(640px 320px at 50% -8%, rgba(255,221,87,0.10), transparent 70%),
+        radial-gradient(480px 300px at 85% 30%, rgba(124,58,237,0.08), transparent 70%);
+    }
+    body.light-theme .hero::before {
+      background:
+        radial-gradient(640px 320px at 50% -8%, rgba(154,103,0,0.10), transparent 70%),
+        radial-gradient(480px 300px at 85% 30%, rgba(124,58,237,0.06), transparent 70%);
     }
     .hero-canvas {
       position:absolute; inset:0; z-index:0;
@@ -367,6 +379,12 @@
       font-size:clamp(1.4rem, 3vw, 2rem);
       font-weight:700; letter-spacing:-0.3px;
       margin-top:0.4rem;
+    }
+    .section-label h2::after {
+      content:''; display:block; width:48px; height:3px;
+      margin:0.7rem auto 0;
+      background:linear-gradient(135deg, #FFDD57, #FFA726);
+      border-radius:3px;
     }
     /* ⭐ Services grid responsive — auto-fit, biar tidak cramped di tablet */
     .services-grid {
@@ -979,6 +997,77 @@
       font-weight:800; padding:0.2rem 0.5rem; border-radius:6px;
     }
 
+    /* ============================================
+       STRIP JASA WEBSITE (pengganti kartu + demo)
+       ============================================ */
+    .web-strip {
+      max-width:1100px; margin:2.5rem auto 3rem;
+      padding:0 1.5rem; position:relative; z-index:2;
+    }
+    .web-strip-card {
+      background:linear-gradient(145deg, rgba(255,221,87,0.07), rgba(124,58,237,0.05));
+      border:1px solid rgba(255,221,87,0.20);
+      border-radius:var(--radius-lg);
+      padding:1.8rem 1.75rem;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:1.5rem; flex-wrap:wrap;
+      box-shadow:0 8px 40px rgba(255,221,87,0.05);
+    }
+    .web-strip-text { flex:1 1 320px; min-width:260px; }
+    .web-strip-text .ws-kicker {
+      display:inline-flex; align-items:center; gap:0.45rem;
+      font-size:0.68rem; font-weight:700; letter-spacing:1.5px;
+      text-transform:uppercase; color:var(--accent);
+      margin-bottom:0.45rem;
+    }
+    .web-strip-text h2 {
+      font-family:var(--font-display);
+      font-size:clamp(1.15rem, 2.6vw, 1.5rem);
+      font-weight:700; letter-spacing:-0.3px; margin-bottom:0.35rem;
+    }
+    .web-strip-text p {
+      font-size:0.88rem; color:var(--muted-light); line-height:1.65;
+    }
+    .web-strip-links {
+      display:flex; gap:0.6rem; flex-wrap:wrap;
+      align-items:center; justify-content:flex-end;
+    }
+    .web-btn {
+      display:inline-flex; align-items:center; gap:0.45rem;
+      padding:0.65rem 1.15rem; border-radius:var(--radius-sm);
+      font-family:var(--font-body); font-size:0.83rem; font-weight:600;
+      text-decoration:none; cursor:pointer; border:1px solid var(--border);
+      background:var(--bg-card); color:var(--fg);
+      transition:all var(--transition); white-space:nowrap;
+    }
+    .web-btn:hover {
+      border-color:var(--accent); color:var(--accent);
+      background:var(--accent-dim); transform:translateY(-2px);
+    }
+    .web-btn.web-btn--primary {
+      background:linear-gradient(145deg, #FFDD57, #f5c842);
+      color:#0a0a0f; border:none;
+      box-shadow:0 4px 20px rgba(255,221,87,0.22);
+    }
+    .web-btn.web-btn--primary:hover {
+      transform:translateY(-3px); color:#0a0a0f;
+      box-shadow:0 8px 32px rgba(255,221,87,0.35);
+    }
+    .web-btn i { font-size:0.8rem; }
+
+    /* Ritme vertikal section diseragamkan */
+    .services-section, .portfolio-section, .jastip-section,
+    .apk-section, .testimonials-section {
+      margin-top:2.5rem; margin-bottom:2.5rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration:0.01ms !important; animation-iteration-count:1 !important;
+        transition-duration:0.01ms !important; scroll-behavior:auto !important;
+      }
+    }
+
     @media (max-width:900px) {
       .jastip-benefits { grid-template-columns:repeat(2, 1fr); }
     }
@@ -1023,6 +1112,13 @@
       .chat-float-btn { width:48px; height:48px; border-radius:14px; font-size:1.3rem; }
       .back-to-top { bottom:1rem; left:1rem; width:40px; height:40px; }
       .apk-card { padding:2rem 1.25rem; }
+      .web-strip-card { flex-direction:column; align-items:stretch; padding:1.5rem 1.25rem; }
+      .web-strip-links { justify-content:flex-start; }
+      .web-btn { flex:1 1 auto; justify-content:center; }
+      .services-section, .portfolio-section, .jastip-section,
+      .apk-section, .testimonials-section {
+        margin-top:2rem; margin-bottom:2rem;
+      }
       .apk-card h3 { font-size:1.2rem; }
       .apk-features { gap:1rem; }
 
@@ -1038,6 +1134,7 @@
       .jastip-actions-row .btn-jastip-secondary { justify-content:center; width:100%; }
     }
     @media (max-width:480px) {
+      .hero { min-height:92svh; padding-top:5rem; }
       .hero h1 { font-size:clamp(1.8rem, 5vw, 2.6rem); }
       .hero-buttons { flex-direction:column; align-items:center; }
       .hero-buttons .btn { width:100%; max-width:280px; justify-content:center; }
@@ -1254,19 +1351,22 @@
         <h3>Template Digital</h3>
         <p>Template Canva, Notion, dan Excel mulai Rp 15.000. Cocok untuk CV, konten, invoice, planner, dan RAB.</p>
       </a>
-<a href="https://www.fiverr.com/tesalonikabagas" target="_blank" rel="noopener" class="service-card">
-        <div class="service-media" aria-hidden="true">
-          <div class="code-thumb code-thumb--template">
-            <span class="ct-kicker">Jasa Website &amp; Web App</span>
-            <strong class="ct-title">Website, landing page, dan web app custom untuk usahamu.</strong>
-            <div class="ct-row"><i class="fas fa-globe"></i><i class="fas fa-laptop-code"></i><i class="fas fa-calculator"></i><i class="fas fa-chart-line"></i></div>
-            <span class="ct-btn">Lihat di Fiverr</span>
-          </div>
-          <span class="service-media-tag">WEBSITE</span>
-        </div>
-        <h3>Jasa Website &amp; Web App</h3>
-        <p>Website, landing page, kalkulator harga, dan dashboard custom. Lihat demo langsung, pesan lewat Fiverr mulai $80.</p>
-      </a>
+    </div>
+  </section>
+
+  <section class="web-strip" id="jasa-website" aria-label="Jasa Website dan Web App">
+    <div class="web-strip-card reveal">
+      <div class="web-strip-text">
+        <span class="ws-kicker"><i class="fas fa-laptop-code"></i> Jasa Website</span>
+        <h2>Jasa Website &amp; Web App</h2>
+        <p>Website, landing page, dan web app custom untuk usahamu — dibuat rapi, cepat, dan responsif. Pesan lewat platform di bawah ini, atau lihat contoh hasil kerja kami di portfolio.</p>
+      </div>
+      <div class="web-strip-links">
+        <a href="https://www.fiverr.com/tesalonikabagas/build-a-modern-responsive-website-or-landing-page-for-your-business" target="_blank" rel="noopener" class="web-btn web-btn--primary"><i class="fas fa-briefcase"></i> Pesan di Fiverr</a>
+        <a href="https://fastwork.id/user/akinolaset" target="_blank" rel="noopener" class="web-btn"><i class="fas fa-bolt"></i> Fastwork</a>
+        <a href="https://www.freelancer.com/u/tsalonikabagas" target="_blank" rel="noopener" class="web-btn"><i class="fas fa-user-tie"></i> Freelancer.com</a>
+        <a href="https://akino-store-portfolio.pages.dev" target="_blank" rel="noopener" class="web-btn"><i class="fas fa-globe"></i> Portfolio</a>
+      </div>
     </div>
   </section>
 
@@ -1344,36 +1444,6 @@
           <img src="assets/preview/wallpaper-3.webp?v=2" alt="Wallpaper Midnight Glow" width="600" height="450" loading="lazy">
           <span class="wp-free">GRATIS</span>
           <span class="wp-label">Minimalis</span>
-        </a>
-      </div>
-    </div>
-<div class="wallpaper-proof reveal">
-      <div class="wallpaper-proof-head">
-        <div>
-          <span class="wp-kicker">Jasa Website</span>
-          <h3>Demo Website — Klik &amp; Coba Langsung</h3>
-          <p>Contoh website, landing page, dan web app yang kami buat. Semuanya demo nyata yang bisa dibuka dan dicoba, bukan sekadar gambar.</p>
-        </div>
-        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
-          <a href="https://akino-store-portfolio.pages.dev" target="_blank" rel="noopener" class="btn btn-outline"><i class="fas fa-globe"></i> Lihat Semua Portfolio</a>
-          <a href="https://www.fiverr.com/tesalonikabagas" target="_blank" rel="noopener" class="btn btn-outline"><i class="fas fa-external-link-alt"></i> Pesan di Fiverr</a>
-        </div>
-      </div>
-      <div class="wallpaper-proof-grid">
-        <a href="https://akino-store-portfolio.pages.dev/demo-landing.html" target="_blank" rel="noopener" class="wp-tile">
-          <img src="https://akino-store-portfolio.pages.dev/demo-landing.png" alt="Demo landing page Senja Coffee" width="600" height="450" loading="lazy">
-          <span class="portfolio-tag">LANDING PAGE</span>
-          <span class="wp-label">Senja Coffee — Landing Page</span>
-        </a>
-        <a href="https://akino-store-portfolio.pages.dev/demo-tool.html" target="_blank" rel="noopener" class="wp-tile">
-          <img src="https://akino-store-portfolio.pages.dev/demo-tool.png" alt="Demo kalkulator harga kaos" width="600" height="450" loading="lazy">
-          <span class="portfolio-tag">WEB TOOL</span>
-          <span class="wp-label">Kalkulator Harga Kaos</span>
-        </a>
-        <a href="https://akino-store-portfolio.pages.dev/demo-dashboard.html" target="_blank" rel="noopener" class="wp-tile">
-          <img src="https://akino-store-portfolio.pages.dev/demo-dashboard.png" alt="Demo dashboard toko" width="600" height="450" loading="lazy">
-          <span class="portfolio-tag">DASHBOARD</span>
-          <span class="wp-label">Dashboard Toko</span>
         </a>
       </div>
     </div>
