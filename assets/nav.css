@@ -20,8 +20,8 @@
 
 .menu-toggle:hover,
 .menu-toggle.active {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-text, var(--accent));
+  color: var(--accent-text, var(--accent));
 }
 
 @media (min-width: 769px) {
@@ -57,6 +57,8 @@
 @media (max-width: 768px) {
   .menu-toggle {
     display: flex !important;
+    width: 44px !important;
+    height: 44px !important;
   }
 
   .nav-links {
@@ -97,9 +99,10 @@
   }
 
   .nav-links a {
-    display: block !important;
+    display: flex !important;
+    align-items: center !important;
     width: 100% !important;
-    min-height: auto !important;
+    min-height: 44px !important;
     padding: var(--space-2, .5rem) var(--space-3, .75rem) !important;
     border-radius: 10px !important;
     font-size: .9rem !important;
@@ -163,5 +166,14 @@
 
   .dropdown:not(.active):hover > .dropdown-menu {
     display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
