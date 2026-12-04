@@ -291,6 +291,65 @@ textarea:focus-visible {
 .service-media .code-thumb--katalog .ct-title { color: #151922; }
 .service-media .code-thumb--katalog .ct-row i { background: rgba(255, 106, 72, .14); color: #d64825; }
 .service-media .code-thumb--katalog .ct-btn { background: #ff6a48; color: #fff; }
+.service-media .code-thumb--carpark {
+  background: linear-gradient(135deg, #1a1a2e, #111217);
+  border: 1px solid rgba(255, 221, 87, .35);
+}
+
+.service-media .code-thumb--carpark .ct-kicker { color: #ffdd57; }
+.service-media .code-thumb--carpark .ct-title { color: #f4f1e9; }
+.service-media .code-thumb--carpark .ct-row i { background: rgba(255, 221, 87, .16); color: #ffdd57; }
+.service-media .code-thumb--carpark .ct-btn { background: #ffdd57; color: #111; }
+
+.service-media .code-thumb--toe3 {
+  background: linear-gradient(135deg, #0c2d48, #0a1f33);
+  border: 1px solid rgba(56, 189, 248, .35);
+}
+
+.service-media .code-thumb--toe3 .ct-kicker { color: #7dd3fc; }
+.service-media .code-thumb--toe3 .ct-title { color: #f4f1e9; }
+.service-media .code-thumb--toe3 .ct-row i { background: rgba(56, 189, 248, .16); color: #38bdf8; }
+.service-media .code-thumb--toe3 .ct-btn { background: #38bdf8; color: #06202f; }
+
+.service-media .code-thumb--sosmed {
+  background: linear-gradient(135deg, #3b0a2a, #1f0a1e);
+  border: 1px solid rgba(236, 72, 153, .35);
+}
+
+.service-media .code-thumb--sosmed .ct-kicker { color: #f9a8d4; }
+.service-media .code-thumb--sosmed .ct-title { color: #f4f1e9; }
+.service-media .code-thumb--sosmed .ct-row i { background: rgba(236, 72, 153, .16); color: #ec4899; }
+.service-media .code-thumb--sosmed .ct-btn { background: #ec4899; color: #fff; }
+
+.service-media .code-thumb--design {
+  background: linear-gradient(135deg, #2e1065, #1e1b4b);
+  border: 1px solid rgba(139, 92, 246, .35);
+}
+
+.service-media .code-thumb--design .ct-kicker { color: #c4b5fd; }
+.service-media .code-thumb--design .ct-title { color: #f4f1e9; }
+.service-media .code-thumb--design .ct-row i { background: rgba(139, 92, 246, .16); color: #8b5cf6; }
+.service-media .code-thumb--design .ct-btn { background: #8b5cf6; color: #fff; }
+
+.service-media .code-thumb--wallpaper {
+  background: linear-gradient(135deg, #042f2e, #0f172a);
+  border: 1px solid rgba(20, 184, 166, .35);
+}
+
+.service-media .code-thumb--wallpaper .ct-kicker { color: #5eead4; }
+.service-media .code-thumb--wallpaper .ct-title { color: #f4f1e9; }
+.service-media .code-thumb--wallpaper .ct-row i { background: rgba(20, 184, 166, .16); color: #14b8a6; }
+.service-media .code-thumb--wallpaper .ct-btn { background: #14b8a6; color: #fff; }
+
+.service-media .code-thumb--jastip {
+  background: linear-gradient(135deg, #052e16, #111827);
+  border: 1px solid rgba(34, 197, 94, .35);
+}
+
+.service-media .code-thumb--jastip .ct-kicker { color: #86efac; }
+.service-media .code-thumb--jastip .ct-title { color: #f4f1e9; }
+.service-media .code-thumb--jastip .ct-row i { background: rgba(34, 197, 94, .16); color: #22c55e; }
+.service-media .code-thumb--jastip .ct-btn { background: #22c55e; color: #fff; }
 
 .code-thumb .ct-kicker {
   color: rgba(255, 255, 255, .85);
