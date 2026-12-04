@@ -1832,6 +1832,70 @@
       return arr;
     }
 
+    // Latest Update berdasarkan chapter Indonesia terbaru (readableAt),
+    // bukan manga.updatedAt. Mengembalikan 15 manga berbeda dengan chapter
+    // terbaru masing-masing; tiap manga ditempeli _latestChapter
+    // { chapter, readableAt, groupName }. Gagal -> fallback ke items lama.
+    async function fetchLatestByChapter(contentRating, fallbackItems) {
+      try {
+        let chapters;
+        try {
+          const chapterData = await apiFetch('/chapter', {
+            limit: 50,
+            'translatedLanguage[]': ['id'],
+            'includes[]': ['manga', 'scanlation_group'],
+            order: { readableAt: 'desc' },
+            'contentRating[]': contentRating,
+          });
+          chapters = chapterData.data || [];
+        } catch (e) {
+          // contentRating[] mungkin ditolak — coba tanpa filter, saring belakangan.
+          console.warn('Latest chapter fetch with contentRating failed, retrying without:', e);
+          const chapterData = await apiFetch('/chapter', {
+            limit: 50,
+            'translatedLanguage[]': ['id'],
+            'includes[]': ['manga', 'scanlation_group'],
+            order: { readableAt: 'desc' },
+          });
+          chapters = chapterData.data || [];
+        }
+
+        const latestByManga = new Map();
+        for (const ch of chapters) {
+          const mangaRel = (ch.relationships || []).find(r => r.type === 'manga');
+          const mangaId = mangaRel && mangaRel.id;
+          if (!mangaId || latestByManga.has(mangaId)) continue;
+          const groupRel = (ch.relationships || []).find(r => r.type === 'scanlation_group');
+          latestByManga.set(mangaId, {
+            chapter: ch.attributes ? ch.attributes.chapter : null,
+            readableAt: ch.attributes ? ch.attributes.readableAt : null,
+            groupName: groupRel && groupRel.attributes ? groupRel.attributes.name : null,
+          });
+          if (latestByManga.size >= 15) break;
+        }
+        if (latestByManga.size === 0) return fallbackItems;
+
+        const ids = [...latestByManga.keys()];
+        const detailData = await apiFetch('/manga', {
+          'ids[]': ids,
+          limit: 15,
+          'includes[]': ['cover_art', 'artist', 'author', 'scanlation_group'],
+          'contentRating[]': contentRating,
+        });
+        const allowed = new Set(contentRating);
+        let mangas = (detailData.data || []).filter(m => allowed.has(m.attributes && m.attributes.contentRating));
+        if (mangas.length === 0) return fallbackItems;
+
+        mangas.forEach(m => { m._latestChapter = latestByManga.get(m.id); });
+        const orderIndex = new Map(ids.map((id, i) => [id, i]));
+        mangas.sort((a, b) => (orderIndex.has(a.id) ? orderIndex.get(a.id) : 99) - (orderIndex.has(b.id) ? orderIndex.get(b.id) : 99));
+        return mangas;
+      } catch (err) {
+        console.error('fetchLatestByChapter error, fallback to updatedAt:', err);
+        return fallbackItems;
+      }
+    }
+
     async function fetchAllSections() {
       const startTime = performance.now();
       console.log('🔄 Fetching all sections...');
@@ -1860,7 +1924,10 @@
         const trendingRaw = allItems.slice(0, 12);
         sectionData.trending = shuffleArray([...trendingRaw]);
 
-        sectionData.latest = allItems.slice(0, 15);
+        // Latest Update digerakkan oleh chapter terbaru (readableAt), bukan
+        // manga.updatedAt — updatedAt manga di MangaDex tidak bergerak saat
+        // chapter baru di-upload, sehingga daftar terlihat beku.
+        sectionData.latest = await fetchLatestByChapter(contentRating, allItems.slice(0, 15));
 
         const popularParams = {
           limit: 10,
@@ -2099,13 +2166,14 @@
         const cover = getCoverUrl(manga);
         const coverSrc = cover || 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Crect width="200" height="300" fill="%23222"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" fill="%23555" font-size="14"%3ENo%20Cover%3C/text%3E%3C/svg%3E';
         const isMature = isMatureContent(getContentRating(manga));
-        const latestChapter = getLastChapter(manga);
-        const updatedAt = manga.attributes?.updatedAt || manga.attributes?.createdAt;
+        const latestInfo = manga._latestChapter || null;
+        const latestChapter = (latestInfo && latestInfo.chapter) ? latestInfo.chapter : getLastChapter(manga);
+        const updatedAt = (latestInfo && latestInfo.readableAt) ? latestInfo.readableAt : (manga.attributes?.updatedAt || manga.attributes?.createdAt);
         const origin = manga.attributes.originalLanguage || '';
         const originLabel = origin === 'ja' ? '🇯🇵' : origin === 'ko' ? '🇰🇷' : origin === 'zh' ? '🇨🇳' : '';
 
         const groupRel = manga.relationships?.find(r => r.type === 'scanlation_group');
-        const groupName = groupRel?.attributes?.name || 'No Group';
+        const groupName = (latestInfo && latestInfo.groupName) ? latestInfo.groupName : (groupRel?.attributes?.name || 'No Group');
 
         const item = document.createElement('div');
         item.className = 'latest-item';
@@ -2523,6 +2591,6 @@
     });
   }
 </script>
-  <script src="jastip-cta.js?v=4.8.1"></script>
+  <script src="jastip-cta.js?v=4.8.2"></script>
 </body>
 </html>
