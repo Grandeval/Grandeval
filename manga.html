@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Manga – Akino Store</title>
   <meta name="description" content="Baca manga, manhwa, dan manhua terjemahan Indonesia. Ribuan judul gratis dengan bookmark dan komentar." />
-  <link rel="manifest" href="/manifest.json?v=4.8.4" />
+  <link rel="manifest" href="/manifest.json?v=4.8.5" />
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -33,7 +33,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.8.4"></script>
+  <script src="firebase-init.js?v=4.8.5"></script>
   <style>
     :root {
       --bg-primary: #0f0f0f;
@@ -362,64 +362,6 @@
       background:var(--accent); width:20px; border-radius:4px;
     }
 
-    .ad-banner {
-      background:var(--bg-card);
-      border:2px dashed var(--border-color);
-      border-radius:var(--radius);
-      padding:1.2rem 1.5rem;
-      margin-bottom:1.5rem;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      flex-wrap:wrap;
-      gap:0.8rem;
-      transition:all var(--transition);
-    }
-    .ad-banner:hover {
-      border-color:var(--accent);
-      background:var(--bg-card-hover);
-    }
-    .ad-banner .ad-content {
-      display:flex;
-      align-items:center;
-      gap:0.8rem;
-    }
-    .ad-banner .ad-content i {
-      font-size:2rem;
-      color:var(--accent);
-      opacity:0.6;
-    }
-    .ad-banner .ad-content .ad-text {
-      font-size:0.85rem;
-      color:var(--fg-secondary);
-    }
-    .ad-banner .ad-content .ad-text strong {
-      color:var(--fg-primary);
-      display:block;
-      font-size:1rem;
-    }
-    .ad-banner .ad-btn {
-      padding:0.4rem 1.2rem;
-      border-radius:var(--radius-sm);
-      background:var(--accent);
-      color:#fff;
-      font-weight:600;
-      font-size:0.8rem;
-      transition:all var(--transition);
-      white-space:nowrap;
-      border:none;
-      cursor:pointer;
-      text-decoration:none;
-      display:inline-flex;
-      align-items:center;
-      gap:0.4rem;
-      box-shadow:0 2px 8px rgba(59,130,246,0.2);
-    }
-    .ad-banner .ad-btn:hover {
-      background:var(--accent-hover);
-      transform:scale(1.02);
-    }
-
     .section-header {
       display:flex;
       align-items:center;
@@ -722,47 +664,6 @@
       font-size:0.6rem;
       color:var(--fg-secondary);
     }
-    .sidebar .widget-ad {
-      background:var(--bg-card);
-      border:2px dashed var(--border-color);
-      border-radius:var(--radius);
-      padding:1.2rem 1rem;
-      text-align:center;
-      transition:all var(--transition);
-    }
-    .sidebar .widget-ad:hover {
-      border-color:var(--accent);
-      background:var(--bg-card-hover);
-    }
-    .sidebar .widget-ad i {
-      font-size:2rem;
-      color:var(--accent);
-      opacity:0.5;
-      display:block;
-      margin-bottom:0.3rem;
-    }
-    .sidebar .widget-ad p {
-      font-size:0.7rem;
-      color:var(--fg-secondary);
-      margin:0.3rem 0;
-    }
-    .sidebar .widget-ad .ad-btn-small {
-      display:inline-block;
-      padding:0.3rem 1rem;
-      border-radius:var(--radius-sm);
-      background:var(--accent);
-      color:#fff;
-      font-weight:600;
-      font-size:0.7rem;
-      transition:all var(--transition);
-      text-decoration:none;
-      margin-top:0.3rem;
-    }
-    .sidebar .widget-ad .ad-btn-small:hover {
-      background:var(--accent-hover);
-      transform:scale(1.02);
-    }
-
     .toast-container {
       position:fixed;
       bottom:20px;
@@ -1132,16 +1033,6 @@
       .hero-slider .dots span { width:6px; height:6px; }
       .hero-slider .dots span.active { width:14px; }
 
-      .ad-banner {
-        flex-direction:column;
-        text-align:center;
-        padding:1rem;
-      }
-      .ad-banner .ad-content {
-        flex-direction:column;
-        text-align:center;
-      }
-
       .section-header h2 { font-size:0.9rem; }
 
       .manga-grid {
@@ -1197,10 +1088,9 @@
       .latest-item .detail h4 { font-size:0.65rem; }
     }
   </style>
-  <link rel="stylesheet" href="jastip-cta.css">
-  <link rel="stylesheet" href="assets/site.css?v=4.8.4">
-  <script src="assets/theme-sync.js?v=4.8.4" defer></script>
-  <!-- v4.8.4 overrides: blok ini SETELAH semua <link> CSS agar menang atas assets/site.css -->
+  <link rel="stylesheet" href="assets/site.css?v=4.8.5">
+  <script src="assets/theme-sync.js?v=4.8.5" defer></script>
+  <!-- v4.8.5 overrides: blok ini SETELAH semua <link> CSS agar menang atas assets/site.css -->
   <style>
     :root { --fg: var(--fg-primary); --muted: var(--fg-secondary); }
     body.light-theme { --fg: #121212; --muted: #555555; }
@@ -1213,8 +1103,6 @@
     body:not(.light-theme) .manga-card .rank,
     body:not(.light-theme) .hero-slider .slide .content .badge,
     body:not(.light-theme) .nav-actions .auth-btn,
-    body:not(.light-theme) .ad-banner .ad-btn,
-    body:not(.light-theme) .sidebar .widget-ad .ad-btn-small,
     body:not(.light-theme) .hero-slider .actions .btn-read,
     body:not(.light-theme) .scroll-top-btn { color: #111 !important; }
     /* P1-4: sidebar tampil di HP, di bawah konten utama */
@@ -1343,19 +1231,6 @@
       <div class="slides" id="heroSlides"></div>
       <div class="dots" id="heroDots"></div>
     </section>
-
-    <div class="ad-banner">
-      <div class="ad-content">
-        <i class="fas fa-ad"></i>
-        <div class="ad-text">
-          <strong>Pasang Iklan di sini</strong>
-          <span>Jangkau ribuan pembaca manga setiap hari. Hubungi kami untuk harga sewa.</span>
-        </div>
-      </div>
-      <a href="https://wa.me/6289687163314" target="_blank" class="ad-btn">
-        <i class="fab fa-whatsapp"></i> Hubungi Kami
-      </a>
-    </div>
 
     <div class="layout-two-col">
 
@@ -1488,14 +1363,6 @@
           <h4><i class="fas fa-random"></i> Random</h4>
           <div id="randomList"></div>
         </div>
-        <div class="widget-ad">
-          <i class="fas fa-box-open"></i>
-          <p><strong>Titip Jualan (Jastip)</strong></p>
-          <p style="font-size:0.65rem;color:var(--fg-muted);">Punya koleksi manga atau barang unik? Jual lewat Jastip Akino Store — tampil sampai laku, transaksi lebih aman.</p>
-          <a href="jastip.html" class="ad-btn-small">
-            Lihat Jastip <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
       </aside>
 
     </div>
@@ -1526,7 +1393,6 @@
     </button>
   </nav>
 
-  <section class="jastip-cta" aria-label="Layanan Jastip"><div class="jastip-cta-inner"><div class="jastip-cta-copy"><span class="jastip-cta-kicker"><i class="fas fa-box-open"></i> Layanan baru Akino Store</span><h2>Punya koleksi manga atau barang unik?</h2><p>Jual dengan jangkauan lebih luas melalui Jastip Akino Store.</p><div class="jastip-cta-points"><span><i class="fas fa-check-circle"></i> Tampil sampai laku</span><span><i class="fas fa-shield-halved"></i> Transaksi lebih aman</span></div></div><a class="jastip-cta-link" href="jastip.html">Lihat Jastip <i class="fas fa-arrow-right"></i></a></div></section>
 
     <footer class="footer" aria-label="Footer">
     <div class="footer-grid">
@@ -1549,7 +1415,6 @@
         <a href="katalog.html">Semua Katalog</a>
         <a href="wallpaper.html">Wallpaper</a>
         <a href="manga.html">Manga</a>
-        <a href="stockmobil.html">Stock Mobil</a>
       </div>
       <div>
         <h4>Informasi</h4>
@@ -3054,7 +2919,7 @@
     const footerYear = document.getElementById('footerYear');
     if (footerYear) footerYear.textContent = String(new Date().getFullYear());
 
-    console.log('📚 Manga App Ready v4.8.4 — auto-update 5 mnt (skip bila hidden)');
+    console.log('📚 Manga App Ready v4.8.5 — auto-update 5 mnt (skip bila hidden)');
   </script>
 
   <script>
@@ -3101,6 +2966,5 @@
     });
   }
 </script>
-  <script src="jastip-cta.js?v=4.8.4"></script>
 </body>
 </html>
