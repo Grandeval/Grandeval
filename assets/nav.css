@@ -20,8 +20,8 @@
 
 .menu-toggle:hover,
 .menu-toggle.active {
-  border-color: var(--accent-text, var(--accent));
-  color: var(--accent-text, var(--accent));
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 @media (min-width: 769px) {
