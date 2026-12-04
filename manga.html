@@ -1659,10 +1659,19 @@
     }
 
     function getLastChapter(manga) {
+      // _latestChapter.chapter (dari endpoint /chapter) adalah nomor chapter asli.
+      const attached = manga._latestChapter && manga._latestChapter.chapter;
+      if (attached !== undefined && attached !== null && String(attached).trim() !== '') return String(attached);
+      // attributes.latestUploadedChapter di MangaDex adalah UUID chapter,
+      // BUKAN nomor — jangan pernah tampilkan UUID. Pakai hanya bila berupa
+      // nomor chapter biasa (angka, boleh desimal seperti 12.5).
       const ch = manga.attributes?.latestUploadedChapter;
-      if (ch && ch !== 'null' && ch !== 'undefined' && ch.trim() !== '') return ch;
+      if (ch !== undefined && ch !== null) {
+        const s = String(ch).trim();
+        if (s !== '' && s !== 'null' && s !== 'undefined' && /^[0-9]+(\.[0-9]+)?$/.test(s)) return s;
+      }
       const last = manga.attributes?.lastChapter;
-      if (last) return last;
+      if (last) return String(last);
       return 'N/A';
     }
 
@@ -1896,6 +1905,73 @@
       }
     }
 
+    // Peta chapter Indonesia terbaru per manga (dari chapter terbaru global).
+    // Dipakai untuk mengurutkan section lain berdasarkan tanggal chapter yang
+    // sebenarnya terbit, bukan manga.updatedAt. Manga yang tidak ada di peta
+    // (chapter Indonesianya lebih lama dari 100 chapter terbaru global)
+    // jatuh ke sorting updatedAt seperti dulu.
+    // Catatan: endpoint /chapter MangaDex hanya menerima SATU id manga per
+    // panggilan (param `manga` string; `manga[]` array ditolak 400), jadi
+    // batch per-manga tidak dimungkinkan — dipakai satu fetch global.
+    async function fetchFreshnessMap(contentRating) {
+      const map = new Map();
+      try {
+        let chapters;
+        try {
+          const chapterData = await apiFetch('/chapter', {
+            limit: 100,
+            'translatedLanguage[]': ['id'],
+            'includes[]': ['manga', 'scanlation_group'],
+            order: { readableAt: 'desc' },
+            'contentRating[]': contentRating,
+          });
+          chapters = chapterData.data || [];
+        } catch (e) {
+          // contentRating[] mungkin ditolak — coba tanpa filter.
+          console.warn('Freshness fetch with contentRating failed, retrying without:', e);
+          const chapterData = await apiFetch('/chapter', {
+            limit: 100,
+            'translatedLanguage[]': ['id'],
+            'includes[]': ['manga', 'scanlation_group'],
+            order: { readableAt: 'desc' },
+          });
+          chapters = chapterData.data || [];
+        }
+        for (const ch of chapters) {
+          const mangaRel = (ch.relationships || []).find(r => r.type === 'manga');
+          const mangaId = mangaRel && mangaRel.id;
+          if (!mangaId || map.has(mangaId)) continue;
+          const groupRel = (ch.relationships || []).find(r => r.type === 'scanlation_group');
+          map.set(mangaId, {
+            chapter: ch.attributes ? ch.attributes.chapter : null,
+            readableAt: ch.attributes ? ch.attributes.readableAt : null,
+            groupName: groupRel && groupRel.attributes ? groupRel.attributes.name : null,
+          });
+        }
+      } catch (err) {
+        console.warn('fetchFreshnessMap failed, fallback to updatedAt:', err);
+      }
+      return map;
+    }
+
+    // Tempelkan _latestChapter dari peta ke tiap manga yang ada di peta.
+    function attachFreshness(items, freshnessMap) {
+      items.forEach(m => {
+        const info = freshnessMap.get(m.id);
+        if (info) m._latestChapter = info;
+      });
+    }
+
+    // Urutkan berdasarkan chapter Indonesia terbaru (readableAt);
+    // manga tanpa chapter Indonesia di peta jatuh ke updatedAt/createdAt.
+    function sortByFreshness(items) {
+      const stamp = (m) => {
+        if (m._latestChapter && m._latestChapter.readableAt) return new Date(m._latestChapter.readableAt).getTime();
+        return new Date(m.attributes?.updatedAt || m.attributes?.createdAt || 0).getTime();
+      };
+      return [...items].sort((a, b) => stamp(b) - stamp(a));
+    }
+
     async function fetchAllSections() {
       const startTime = performance.now();
       console.log('🔄 Fetching all sections...');
@@ -1950,12 +2026,8 @@
           'contentRating[]': contentRating,
         };
         const completedData = await apiFetch('/manga', completedParams);
-        let completedItems = completedData.data || [];
-        completedItems = completedItems.sort((a, b) => {
-          const da = new Date(a.attributes?.updatedAt || a.attributes?.createdAt || 0);
-          const db = new Date(b.attributes?.updatedAt || b.attributes?.createdAt || 0);
-          return db - da;
-        });
+        const completedItems = completedData.data || [];
+        // Diurutkan di akhir (sortByFreshness) setelah chapter terbaru ditempel.
         sectionData.completed = completedItems;
 
         const ongoingParams = {
@@ -1968,12 +2040,8 @@
           'contentRating[]': contentRating,
         };
         const ongoingData = await apiFetch('/manga', ongoingParams);
-        let ongoingItems = ongoingData.data || [];
-        ongoingItems = ongoingItems.sort((a, b) => {
-          const da = new Date(a.attributes?.updatedAt || a.attributes?.createdAt || 0);
-          const db = new Date(b.attributes?.updatedAt || b.attributes?.createdAt || 0);
-          return db - da;
-        });
+        const ongoingItems = ongoingData.data || [];
+        // Diurutkan di akhir (sortByFreshness) setelah chapter terbaru ditempel.
         sectionData.ongoing = ongoingItems;
 
         const originPromises = ['ja', 'ko', 'zh'].map(lang => {
@@ -1988,21 +2056,13 @@
           });
         });
         const originResults = await Promise.all(originPromises);
-        sectionData.mangaOrigin = (originResults[0].data || []).sort((a,b) => {
-          const da = new Date(a.attributes?.updatedAt || a.attributes?.createdAt || 0);
-          const db = new Date(b.attributes?.updatedAt || b.attributes?.createdAt || 0);
-          return db - da;
-        });
-        sectionData.manhwaOrigin = (originResults[1].data || []).sort((a,b) => {
-          const da = new Date(a.attributes?.updatedAt || a.attributes?.createdAt || 0);
-          const db = new Date(b.attributes?.updatedAt || b.attributes?.createdAt || 0);
-          return db - da;
-        });
-        sectionData.manhuaOrigin = (originResults[2].data || []).sort((a,b) => {
-          const da = new Date(a.attributes?.updatedAt || a.attributes?.createdAt || 0);
-          const db = new Date(b.attributes?.updatedAt || b.attributes?.createdAt || 0);
-          return db - da;
-        });
+        const mangaOriginItems = originResults[0].data || [];
+        const manhwaOriginItems = originResults[1].data || [];
+        const manhuaOriginItems = originResults[2].data || [];
+        // Diurutkan di akhir (sortByFreshness) setelah chapter terbaru ditempel.
+        sectionData.mangaOrigin = mangaOriginItems;
+        sectionData.manhwaOrigin = manhwaOriginItems;
+        sectionData.manhuaOrigin = manhuaOriginItems;
 
         const ratingParams = {
           limit: 5,
@@ -2018,6 +2078,23 @@
         sectionData.mostViewed = allItems.slice(0, 5);
         sectionData.newest = allItems.slice(0, 5);
         sectionData.random = shuffleArray([...allItems]).slice(0, 5);
+
+        // Tempelkan chapter Indonesia terbaru ke semua manga di section lain,
+        // lalu urutkan section berbasis tanggal berdasarkan chapter terbaru.
+        // Popular TIDAK diubah: diurutkan dari followedCount, bukan tanggal.
+        const freshnessMap = await fetchFreshnessMap(contentRating);
+        attachFreshness(allItems, freshnessMap);
+        attachFreshness(completedItems, freshnessMap);
+        attachFreshness(ongoingItems, freshnessMap);
+        attachFreshness(mangaOriginItems, freshnessMap);
+        attachFreshness(manhwaOriginItems, freshnessMap);
+        attachFreshness(manhuaOriginItems, freshnessMap);
+        sectionData.trending = shuffleArray([...sortByFreshness(allItems).slice(0, 12)]);
+        sectionData.completed = sortByFreshness(completedItems);
+        sectionData.ongoing = sortByFreshness(ongoingItems);
+        sectionData.mangaOrigin = sortByFreshness(mangaOriginItems);
+        sectionData.manhwaOrigin = sortByFreshness(manhwaOriginItems);
+        sectionData.manhuaOrigin = sortByFreshness(manhuaOriginItems);
 
         renderAllSections();
 
@@ -2591,6 +2668,6 @@
     });
   }
 </script>
-  <script src="jastip-cta.js?v=4.8.2"></script>
+  <script src="jastip-cta.js?v=4.8.3"></script>
 </body>
 </html>
