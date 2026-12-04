@@ -3,8 +3,21 @@
 // ============================================================
 
 // 🔥 VERSI - Ganti angka ini setiap kali update
-const APP_VERSION = 'v4.8.3';
+const APP_VERSION = 'v4.8.4';
 const CACHE_NAME = `akino-store-${APP_VERSION}`;
+
+// 🖼️ Cache terpisah untuk gambar cover (stale-while-revalidate, maks ~100 entri)
+const COVERS_CACHE_NAME = 'akino-covers-v4.8.4';
+const COVERS_CACHE_MAX = 100;
+
+// Hapus entri terlama (cache.keys() urut dari yang paling lama dimasukkan)
+async function trimCache(cache, maxEntries) {
+  const keys = await cache.keys();
+  if (keys.length > maxEntries) {
+    const excess = keys.slice(0, keys.length - maxEntries);
+    await Promise.all(excess.map(key => cache.delete(key)));
+  }
+}
 
 // 🔥 File yang di-cache (strategi Cache First)
 const STATIC_URLS = [
@@ -91,9 +104,38 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // 🖼️ COVER: stale-while-revalidate di cache terpisah (maks ~100 entri)
+  // Menangkap cover manga via /proxy-image & uploads.mangadex.org.
+  // (Ditempatkan SEBELUM blok LEWATI di bawah agar tidak lolos ke fetch langsung.)
+  if (request.method === 'GET' &&
+      (url.pathname.includes('/proxy-image') ||
+       url.hostname.includes('uploads.mangadex.org'))) {
+    event.respondWith(
+      caches.open(COVERS_CACHE_NAME).then(cache => {
+        return cache.match(request).then(cached => {
+          const networkPromise = fetch(request).then(networkResponse => {
+            if (networkResponse && networkResponse.ok) {
+              const copy = networkResponse.clone();
+              return cache.put(request, copy)
+                .then(() => trimCache(cache, COVERS_CACHE_MAX))
+                .then(() => networkResponse);
+            }
+            return networkResponse;
+          });
+          if (cached) {
+            // Sajikan cache, refresh di background
+            networkPromise.catch(() => {});
+            return cached;
+          }
+          return networkPromise;
+        });
+      })
+    );
+    return;
+  }
+
   // 🔥 LEWATI: file yang TIDAK perlu di-cache (API, gambar, dll)
-  if (url.pathname.includes('/proxy-image') ||
-      url.pathname.includes('firestore') ||
+  if (url.pathname.includes('firestore') ||
       url.pathname.includes('firebase') ||
       url.pathname.includes('cloudinary') ||
       url.pathname.includes('turnstile') ||

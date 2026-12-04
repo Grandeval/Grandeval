@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
   <title>Baca Chapter – Akino Store</title>
   <meta name="description" content="Baca chapter manga dengan nyaman." />
-  <link rel="manifest" href="/manifest.json?v=4.6" />
+  <link rel="manifest" href="/manifest.json?v=4.8.4" />
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -20,7 +20,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.6"></script>
+  <script src="firebase-init.js?v=4.8.4"></script>
   <style>
     :root {
       --bg-primary: #0a0a0f;
@@ -854,6 +854,57 @@
       font-size: 0.85rem;
     }
 
+    .modal-18plus {
+      position:fixed; inset:0; z-index:9999;
+      background:rgba(0,0,0,0.85);
+      backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+      display:none; align-items:center; justify-content:center;
+      padding:1.5rem; animation:fadeIn 0.3s ease;
+    }
+    .modal-18plus.active { display:flex; }
+    .modal-18plus .modal-box {
+      max-width:480px; width:100%;
+      background:var(--bg-secondary);
+      border:1px solid var(--border-color);
+      border-radius:var(--radius-lg);
+      padding:2rem 1.8rem; text-align:center;
+      box-shadow:var(--shadow);
+      animation:scaleIn 0.35s cubic-bezier(0.32,0.72,0,1);
+    }
+    @keyframes scaleIn {
+      from { opacity:0; transform:scale(0.92) translateY(20px); }
+      to { opacity:1; transform:scale(1) translateY(0); }
+    }
+    .modal-18plus .modal-icon { font-size:3rem; color:#ef4444; margin-bottom:0.5rem; }
+    .modal-18plus .modal-title { font-family:var(--font); font-size:1.3rem; font-weight:700; margin-bottom:0.3rem; color:var(--fg-primary); }
+    .modal-18plus .modal-desc { font-size:0.9rem; color:var(--fg-secondary); line-height:1.6; margin-bottom:0.5rem; }
+    .modal-18plus .modal-warning {
+      background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.15);
+      border-radius:var(--radius-sm); padding:0.6rem 1rem;
+      font-size:0.78rem; color:#f87171; margin-bottom:1.2rem;
+    }
+    .modal-18plus .modal-actions { display:flex; gap:0.6rem; flex-wrap:wrap; }
+    .modal-18plus .modal-actions .btn-confirm {
+      flex:1; padding:0.7rem 1.5rem; border-radius:var(--radius-sm);
+      background:#ef4444; color:#fff; font-weight:600; font-size:0.9rem;
+      border:none; cursor:pointer; transition:all var(--transition); min-width:120px;
+    }
+    .modal-18plus .modal-actions .btn-confirm:hover { background:#dc2626; transform:scale(1.02); }
+    .modal-18plus .modal-actions .btn-cancel {
+      padding:0.7rem 1.5rem; border-radius:var(--radius-sm);
+      background:var(--bg-card); border:1px solid var(--border-color);
+      color:var(--fg-secondary); font-weight:600; font-size:0.9rem;
+      cursor:pointer; transition:all var(--transition); min-width:100px;
+    }
+    .modal-18plus .modal-actions .btn-cancel:hover { border-color:var(--accent); color:var(--fg-primary); }
+    @media (max-width:768px) {
+      .modal-18plus .modal-box { padding:1.5rem 1.2rem; }
+      .modal-18plus .modal-title { font-size:1.1rem; }
+      .modal-18plus .modal-actions { flex-direction:column; }
+      .modal-18plus .modal-actions .btn-confirm,
+      .modal-18plus .modal-actions .btn-cancel { width:100%; }
+    }
+
     .toast-container {
       position:fixed; bottom:24px; right:24px; z-index:9999;
       display:flex; flex-direction:column; gap:0.5rem;
@@ -928,8 +979,8 @@
     }
   </style>
   <link rel="stylesheet" href="jastip-cta.css">
-  <link rel="stylesheet" href="assets/site.css?v=3">
-  <script src="assets/theme-sync.js?v=1" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=4.8.4">
+  <script src="assets/theme-sync.js?v=4.8.4" defer></script>
 </head>
 <body>
 
@@ -1062,6 +1113,24 @@
     <div class="footer-bottom">&copy; 2022 Akino Store. All Rights Reserved.</div>
   </footer>
 
+  <div class="modal-18plus" id="modal18plus">
+    <div class="modal-box">
+      <div class="modal-icon"><i class="fas fa-triangle-exclamation"></i></div>
+      <div class="modal-title">⚠️ Konten Dewasa (18+)</div>
+      <div class="modal-desc">
+        Manga ini mengandung materi dewasa yang hanya boleh diakses oleh pengguna berusia <strong>18 tahun ke atas</strong>.
+      </div>
+      <div class="modal-warning">
+        <i class="fas fa-shield-halved" style="margin-right:0.3rem;"></i>
+        Dengan melanjutkan, Anda menyatakan bahwa Anda berusia 18 tahun atau lebih.
+      </div>
+      <div class="modal-actions">
+        <button class="btn-confirm" id="modal18ConfirmBtn">Saya sudah 18+</button>
+        <button class="btn-cancel" id="modal18BackBtn">Kembali</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-container" id="toastContainer"></div>
 
   <script>
@@ -1138,6 +1207,16 @@
       return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
     }
 
+    // Escape data user sebelum disisipkan ke innerHTML (cegah XSS via komentar/balasan).
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     async function loadComments(mangaId, chapterId) {
       try {
         const snapshot = await db.collection('comments')
@@ -1187,16 +1266,16 @@
         div.className = 'comment-item';
         const isOwner = user && comment.uid === user.uid;
         const time = comment.createdAt?.toDate ? formatDate(comment.createdAt.toDate()) : 'Baru saja';
-        let avatarHtml = comment.photoURL ? `<img src="${comment.photoURL}" alt="Avatar" class="avatar" />` : `<div class="avatar-placeholder"><i class="fas fa-user"></i></div>`;
+        let avatarHtml = comment.photoURL ? `<img src="${escapeHtml(comment.photoURL)}" alt="Avatar" class="avatar" />` : `<div class="avatar-placeholder"><i class="fas fa-user"></i></div>`;
         div.innerHTML = `
           <div class="comment-header">
-            <span class="comment-name">${avatarHtml}<span>${comment.name || 'Anonymous'}</span></span>
+            <span class="comment-name">${avatarHtml}<span>${escapeHtml(comment.name || 'Anonymous')}</span></span>
             <div style="display:flex;align-items:center;gap:0.5rem;">
               <span class="comment-time">${time}</span>
               ${isOwner ? `<button class="delete-btn" data-id="${comment.id}" style="background:none;border:none;color:var(--fg-muted);cursor:pointer;font-size:0.7rem;"><i class="fas fa-trash-alt"></i></button>` : ''}
             </div>
           </div>
-          <div class="comment-text">${comment.text}</div>
+          <div class="comment-text">${escapeHtml(comment.text)}</div>
           <div class="comment-actions"><button class="reply-toggle" data-id="${comment.id}"><i class="fas fa-reply"></i> Balas</button></div>
           <div class="reply-form" id="replyForm_${comment.id}">
             <input type="text" placeholder="Tulis balasan..." maxlength="500" />
@@ -1207,16 +1286,16 @@
             ${comment.replies.map(reply => {
               const isReplyOwner = user && reply.uid === user.uid;
               const replyTime = reply.createdAt?.toDate ? formatDate(reply.createdAt.toDate()) : 'Baru saja';
-              let replyAvatar = reply.photoURL ? `<img src="${reply.photoURL}" alt="Avatar" class="avatar" />` : `<div class="avatar-placeholder"><i class="fas fa-user"></i></div>`;
+              let replyAvatar = reply.photoURL ? `<img src="${escapeHtml(reply.photoURL)}" alt="Avatar" class="avatar" />` : `<div class="avatar-placeholder"><i class="fas fa-user"></i></div>`;
               return `<div class="reply-item" data-id="${reply.id}">
                 <div class="reply-header">
-                  <span class="reply-name">${replyAvatar}<span>${reply.name || 'Anonymous'}</span></span>
+                  <span class="reply-name">${replyAvatar}<span>${escapeHtml(reply.name || 'Anonymous')}</span></span>
                   <div style="display:flex;align-items:center;gap:0.5rem;">
                     <span class="reply-time">${replyTime}</span>
                     ${isReplyOwner ? `<button class="delete-btn" data-id="${reply.id}" style="background:none;border:none;color:var(--fg-muted);cursor:pointer;font-size:0.6rem;"><i class="fas fa-trash-alt"></i></button>` : ''}
                   </div>
                 </div>
-                <div class="reply-text">${reply.text}</div>
+                <div class="reply-text">${escapeHtml(reply.text)}</div>
               </div>`;
             }).join('')}
           </div>
@@ -1572,10 +1651,121 @@
       }
     }
 
+    // ============================================================
+    // GATE DEWASA (18+) — menutup bypass direct URL reader.html?chapter=<id>.
+    // Dijalankan di awal loadChapter, SEBELUM halaman chapter diambil/di-render.
+    // ============================================================
+    let pendingChapterId = null;
+    let pendingMangaId = null;
+
+    function isMatureContent(contentRating) {
+      return contentRating === 'erotica' || contentRating === 'pornographic';
+    }
+
+    function getCurrentUserSafe() {
+      try {
+        if (typeof firebase === 'undefined' || !firebase.auth) return null;
+        return firebase.auth().currentUser;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getMangaTitleFromAttributes(attrs) {
+      if (!attrs || !attrs.title) return '';
+      const t = attrs.title;
+      return t.id || t.en || t['ja-ro'] || t.ja || Object.values(t)[0] || '';
+    }
+
+    // Ambil info manga pemilik chapter: { mangaId, contentRating, title }.
+    // contentRating diambil dari relasi manga di /chapter (includes[]=manga),
+    // bila tidak ada, fallback fetch /manga/{mangaId}.
+    async function fetchChapterMangaInfo(chapterId) {
+      try {
+        const ch = await apiFetch(`/chapter/${chapterId}`, { 'includes[]': ['manga'] });
+        const rels = (ch.data && ch.data.relationships) || [];
+        const mangaRel = rels.find(r => r.type === 'manga');
+        const mangaId = mangaRel ? mangaRel.id : null;
+        let contentRating = mangaRel && mangaRel.attributes ? mangaRel.attributes.contentRating : null;
+        let title = mangaRel && mangaRel.attributes ? getMangaTitleFromAttributes(mangaRel.attributes) : '';
+        if (!contentRating && mangaId) {
+          const m = await apiFetch(`/manga/${mangaId}`);
+          const attrs = m.data && m.data.attributes;
+          if (attrs) {
+            contentRating = attrs.contentRating || null;
+            if (!title) title = getMangaTitleFromAttributes(attrs);
+          }
+        }
+        return { mangaId, contentRating: contentRating || 'safe', title };
+      } catch (e) {
+        console.warn('Gagal memeriksa rating konten:', e);
+        return null;
+      }
+    }
+
+    function showAdultModal() {
+      $('modal18plus').classList.add('active');
+    }
+
+    function hideAdultModal() {
+      $('modal18plus').classList.remove('active');
+    }
+
+    // Return: 'ok' (lanjut muat), 'redirect-login', atau 'blocked' (modal tampil).
+    async function checkAdultGate(chapterId) {
+      const info = await fetchChapterMangaInfo(chapterId);
+      if (!info) return 'ok'; // rating tak bisa diperiksa -> lanjut; fetch chapter akan gagal sendiri bila API mati
+      if (info.mangaId && !currentMangaId) currentMangaId = info.mangaId;
+      if (info.title && (!currentMangaTitle || currentMangaTitle === 'Manga')) currentMangaTitle = info.title;
+      if (!isMatureContent(info.contentRating)) return 'ok';
+
+      const mangaId = info.mangaId || currentMangaId;
+      const gateKey = mangaId ? `confirmed18plus_${mangaId}` : `confirmed18plus_chapter-${chapterId}`;
+      const user = getCurrentUserSafe();
+      if (!user) {
+        window.location.href = 'login.html?return=' + encodeURIComponent(window.location.href);
+        return 'redirect-login';
+      }
+      if (sessionStorage.getItem(gateKey) === 'true') return 'ok';
+
+      pendingChapterId = chapterId;
+      pendingMangaId = mangaId;
+      loadingSpinner.style.display = 'none';
+      showAdultModal();
+      return 'blocked';
+    }
+
+    // Riwayat baca lokal (localStorage) untuk widget 'Lanjutkan Membaca' di manga.html.
+    // Terpisah dari saveReadingHistory Firestore yang sudah ada.
+    function saveLocalReadingHistory() {
+      try {
+        if (!currentMangaId || !currentChapterId) return;
+        const key = 'akino-reading-history';
+        const raw = JSON.parse(localStorage.getItem(key) || '[]');
+        const list = Array.isArray(raw) ? raw : [];
+        const entry = {
+          mangaId: currentMangaId,
+          title: (currentMangaTitle && currentMangaTitle !== 'Manga') ? currentMangaTitle : '',
+          chapterId: currentChapterId,
+          chapterNum: currentChapterNum || 0,
+          at: new Date().toISOString()
+        };
+        const rest = list.filter(e => e && e.mangaId !== currentMangaId);
+        rest.unshift(entry);
+        localStorage.setItem(key, JSON.stringify(rest.slice(0, 10)));
+      } catch (e) {
+        console.warn('Save local history error:', e);
+      }
+    }
+
     async function loadChapter(chapterId) {
       try {
         loadingSpinner.style.display = 'block';
         readerContent.style.display = 'none';
+
+        // Gate dewasa — SEBELUM mengambil halaman chapter apa pun.
+        const gate = await checkAdultGate(chapterId);
+        if (gate !== 'ok') return;
 
         const serverData = await apiFetch(`/at-home/server/${chapterId}`);
         const baseUrl = serverData.baseUrl;
@@ -1607,6 +1797,8 @@
           currentLang = null;
           currentChapterNum = 0;
         }
+
+        saveLocalReadingHistory();
 
         loadingSpinner.style.display = 'none';
         readerContent.style.display = 'block';
@@ -1804,6 +1996,25 @@
       }
     });
 
+    $('modal18ConfirmBtn').addEventListener('click', () => {
+      const mangaId = pendingMangaId || currentMangaId;
+      const gateKey = mangaId ? `confirmed18plus_${mangaId}` : `confirmed18plus_chapter-${pendingChapterId}`;
+      try { sessionStorage.setItem(gateKey, 'true'); } catch (e) {}
+      hideAdultModal();
+      if (pendingChapterId) {
+        const chId = pendingChapterId;
+        pendingChapterId = null;
+        pendingMangaId = null;
+        loadChapter(chId);
+      }
+    });
+
+    $('modal18BackBtn').addEventListener('click', () => {
+      hideAdultModal();
+      const mangaId = pendingMangaId || currentMangaId;
+      window.location.href = mangaId ? `detail.html?id=${mangaId}` : 'manga.html';
+    });
+
     submitCommentBtn.addEventListener('click', submitComment);
     commentInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); submitComment(); }
@@ -1893,6 +2104,6 @@
     });
   }
 </script>
-  <script src="jastip-cta.js?v=4.8.3"></script>
+  <script src="jastip-cta.js?v=4.8.4"></script>
 </body>
 </html>

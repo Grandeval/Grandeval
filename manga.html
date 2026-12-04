@@ -2,10 +2,10 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Manga – Akino Store</title>
   <meta name="description" content="Baca manga, manhwa, dan manhua terjemahan Indonesia. Ribuan judul gratis dengan bookmark dan komentar." />
-  <link rel="manifest" href="/manifest.json?v=4.6" />
+  <link rel="manifest" href="/manifest.json?v=4.8.4" />
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -33,7 +33,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.6"></script>
+  <script src="firebase-init.js?v=4.8.4"></script>
   <style>
     :root {
       --bg-primary: #0f0f0f;
@@ -43,6 +43,8 @@
       --bg-glass: rgba(24,24,24,0.85);
       --fg-primary: #f0f0f0;
       --fg-secondary: #a0a0a0;
+      --fg: var(--fg-primary);
+      --muted: var(--fg-secondary);
       --fg-muted: #6b6b6b;
       --accent: #3B82F6;
       --accent-hover: #2563eb;
@@ -64,6 +66,8 @@
       --bg-glass: rgba(255,255,255,0.85);
       --fg-primary: #121212;
       --fg-secondary: #555555;
+      --fg: var(--fg-primary);
+      --muted: var(--fg-secondary);
       --fg-muted: #888888;
       --border-color: rgba(0,0,0,0.06);
       --shadow: 0 8px 32px rgba(0,0,0,0.08);
@@ -1162,7 +1166,6 @@
       .genre-item i { font-size:0.9rem; }
       .genre-item span { font-size:0.5rem; }
 
-      .sidebar { display:none; }
 
       .footer-grid { grid-template-columns:1fr 1fr; gap:0.8rem; text-align:center; }
       .footer-grid h4 { text-align:center; }
@@ -1195,8 +1198,76 @@
     }
   </style>
   <link rel="stylesheet" href="jastip-cta.css">
-  <link rel="stylesheet" href="assets/site.css?v=3">
-  <script src="assets/theme-sync.js?v=1" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=4.8.4">
+  <script src="assets/theme-sync.js?v=4.8.4" defer></script>
+  <!-- v4.8.4 overrides: blok ini SETELAH semua <link> CSS agar menang atas assets/site.css -->
+  <style>
+    :root { --fg: var(--fg-primary); --muted: var(--fg-secondary); }
+    body.light-theme { --fg: #121212; --muted: #555555; }
+    section[id] { scroll-margin-top: 76px; }
+    /* P1-13: navbar opaque (solid, bukan rgba + blur) */
+    .navbar { background: var(--bg-secondary) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    .bottom-nav { background: var(--bg-secondary) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    /* P1-14: teks di atas aksen kuning harus GELAP di tema dark (aksen efektif #FFDD57);
+       tema light dibiarkan putih (aksen #9A6700 kontrasnya cukup) */
+    body:not(.light-theme) .manga-card .rank,
+    body:not(.light-theme) .hero-slider .slide .content .badge,
+    body:not(.light-theme) .nav-actions .auth-btn,
+    body:not(.light-theme) .ad-banner .ad-btn,
+    body:not(.light-theme) .sidebar .widget-ad .ad-btn-small,
+    body:not(.light-theme) .hero-slider .actions .btn-read,
+    body:not(.light-theme) .scroll-top-btn { color: #111 !important; }
+    /* P1-4: sidebar tampil di HP, di bawah konten utama */
+    @media (max-width: 768px) {
+      .sidebar { display: grid !important; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    }
+    @media (max-width: 480px) {
+      .sidebar { grid-template-columns: 1fr !important; }
+    }
+    /* P1-6/P1-15: placeholder gradient, bukan hitam polos */
+    .manga-card .cover, .latest-item .thumb, .sidebar .widget .item img {
+      background: linear-gradient(135deg, #3a3a46, #23232e 60%, #2e2e3a);
+    }
+    .hero-slider .slide { background-color: #23232e; }
+    body.light-theme .manga-card .cover, body.light-theme .latest-item .thumb,
+    body.light-theme .sidebar .widget .item img {
+      background: linear-gradient(135deg, #e8e8ef, #d5d5de 60%, #e2e2ea);
+    }
+    body.light-theme .hero-slider .slide { background-color: #d5d5de; }
+    /* Badge peringkat #4-#10 lebih kecil (P2) */
+    .manga-card .rank.rank-sm { width: 20px; height: 20px; font-size: 0.6rem; }
+    /* Indikator bookmark di kartu (P1-12) */
+    .manga-card .bookmark-indicator {
+      position: absolute; top: 6px; right: 6px; z-index: 3;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--accent); color: #111;
+      display: none; align-items: center; justify-content: center; font-size: 0.6rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    }
+    .manga-card.bookmarked .bookmark-indicator { display: flex; }
+    .manga-card.bookmarked .mature-badge { top: 32px; }
+    body.light-theme .manga-card .bookmark-indicator { color: #fff; }
+    .retry-btn {
+      padding: 0.35rem 1.1rem; border-radius: 8px; background: var(--accent);
+      color: #111; font-weight: 600; font-size: 0.75rem;
+    }
+    body.light-theme .retry-btn { color: #fff; }
+    .load-more-btn {
+      padding: 0.35rem 1.2rem; border-radius: 8px; background: var(--bg-card);
+      border: 1px solid var(--border-color); color: var(--fg-secondary);
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .load-more-btn:hover { border-color: var(--accent); color: var(--fg-primary); }
+    .search-see-all {
+      display: block; padding: 0.5rem; text-align: center;
+      color: var(--accent); font-size: 0.75rem; font-weight: 600;
+    }
+    .search-see-all:hover { text-decoration: underline; }
+    /* P2: tombol Baca selalu terlihat di layar sentuh */
+    @media (hover: none) {
+      .manga-card .read-btn { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
 <body>
 
@@ -1210,13 +1281,13 @@
         <li><a href="#genres">Genres</a></li>
         <li><a href="#completed">Completed</a></li>
         <li><a href="#ongoing">Ongoing</a></li>
-        <li><a href="#" id="bookmarkLink">Bookmark</a></li>
+        <li><a href="bookmarks.html" id="bookmarkLink">Bookmark</a></li>
       </ul>
       <div class="nav-actions">
         <button class="search-toggle" id="searchToggle"><i class="fas fa-search"></i><span>Search</span></button>
         <button class="theme-btn" id="themeToggle"><i class="fas fa-moon"></i></button>
-        <button class="mature-toggle-btn" id="matureToggleBtn" onclick="toggleMature()" disabled>
-          <i class="fas fa-lock"></i> <span id="matureToggleLabel">18+ </span>
+        <button class="mature-toggle-btn" id="matureToggleBtn" type="button">
+          <i class="fas fa-lock"></i> <span id="matureToggleLabel">18+ Mati</span>
         </button>
         <a href="login.html" class="auth-btn" id="authBtn">
           <i class="fas fa-user"></i> <span id="authText">Login</span>
@@ -1233,7 +1304,7 @@
     <a href="#genres">Genres</a>
     <a href="#completed">Completed</a>
     <a href="#ongoing">Ongoing</a>
-    <a href="#" id="bookmarkLinkMobile">Bookmark</a>
+    <a href="bookmarks.html" id="bookmarkLinkMobile">Bookmark</a>
   </div>
 
   <div class="search-overlay" id="searchOverlay">
@@ -1292,12 +1363,12 @@
 
         <section id="trending">
           <div class="section-header">
-            <h2>🔥 Trending Today</h2>
+            <h2>🔥 Sedang Ramai</h2>
             <span class="update-badge" id="trendingUpdate">Memuat...</span>
           </div>
           <div class="manga-grid" id="trendingGrid"></div>
           <div class="section-footer">
-            <a href="browse.html?sort=latestUploadedChapter" class="view-all">Lihat Lainnya <i class="fas fa-arrow-right"></i></a>
+            <a href="browse.html?sort=followedCount" class="view-all">Lihat Lainnya <i class="fas fa-arrow-right"></i></a>
           </div>
         </section>
 
@@ -1314,7 +1385,7 @@
 
         <section id="popular" style="margin-top:1.5rem;">
           <div class="section-header">
-            <h2>⭐ Popular This Week</h2>
+            <h2>⭐ Paling Banyak Diikuti</h2>
             <span class="update-badge" id="popularUpdate">Memuat...</span>
           </div>
           <div class="manga-grid" id="popularGrid"></div>
@@ -1385,9 +1456,17 @@
           <div class="genre-grid" id="genreGrid"></div>
         </section>
 
+        <section id="explore" style="margin-top:1.5rem;">
+          <div class="section-header">
+            <h2>🧭 Jelajahi Semua</h2>
+            <span class="update-badge" id="exploreUpdate">Muat lebih banyak untuk memulai</span>
+          </div>
+          <div class="manga-grid" id="exploreGrid"></div>
+        </section>
+
         <div class="infinite-trigger" id="infiniteTrigger">
           <div class="spinner"></div>
-          <span>Load more...</span>
+          <button type="button" class="load-more-btn" id="loadMoreBtn">Muat lebih banyak...</button>
         </div>
 
       </div>
@@ -1397,9 +1476,9 @@
           <h4><i class="fas fa-star"></i> Top Rating</h4>
           <div id="topRatingList"></div>
         </div>
-        <div class="widget">
-          <h4><i class="fas fa-eye"></i> Most Viewed</h4>
-          <div id="mostViewedList"></div>
+        <div class="widget" id="continueReadingWidget">
+          <h4><i class="fas fa-book-open"></i> Lanjutkan Membaca</h4>
+          <div id="continueReadingList"></div>
         </div>
         <div class="widget">
           <h4><i class="fas fa-clock"></i> Newest</h4>
@@ -1410,11 +1489,11 @@
           <div id="randomList"></div>
         </div>
         <div class="widget-ad">
-          <i class="fas fa-ad"></i>
-          <p><strong>Pasang Iklan Anda</strong></p>
-          <p style="font-size:0.65rem;color:var(--fg-muted);">Tampilkan iklan Anda di sini dan jangkau pembaca manga setia.</p>
-          <a href="https://wa.me/6289687163314" target="_blank" class="ad-btn-small">
-            <i class="fab fa-whatsapp"></i> Hubungi
+          <i class="fas fa-box-open"></i>
+          <p><strong>Titip Jualan (Jastip)</strong></p>
+          <p style="font-size:0.65rem;color:var(--fg-muted);">Punya koleksi manga atau barang unik? Jual lewat Jastip Akino Store — tampil sampai laku, transaksi lebih aman.</p>
+          <a href="jastip.html" class="ad-btn-small">
+            Lihat Jastip <i class="fas fa-arrow-right"></i>
           </a>
         </div>
       </aside>
@@ -1490,13 +1569,15 @@
         <a href="https://youtube.com/@akinolaset" target="_blank" rel="noopener">YouTube</a>
       </div>
     </div>
-    <div class="footer-bottom">&copy; 2022 Akino Store. All Rights Reserved.</div>
+    <div class="footer-bottom">&copy; <span id="footerYear">2026</span> Akino Store. All Rights Reserved.</div>
   </footer>
 
   <script>
     const WORKER_URL = 'https://manga-scrapper.akinostore.workers.dev';
     const COVER_BASE = 'https://uploads.mangadex.org/covers';
     const AUTO_UPDATE_INTERVAL = 300000;
+    const API_TIMEOUT_MS = 15000;
+    const API_CACHE_TTL_MS = 60000;
 
     let currentUserBookmarks = [];
     let heroInterval = null;
@@ -1504,23 +1585,19 @@
     let pendingMangaId = null;
     let showMature = false;
     let autoUpdateTimer = null;
+    let fetchInFlight = false;
+    let authBooted = false;
+    let lastAllItems = [];
+    let lastFreshnessMap = new Map();
+    let lastOriginFreshness = new Map(); // lang -> Map(mangaId -> info)
+    let lastChapterBatch = [];
 
     const sectionData = {
-      trending: [],
-      latest: [],
-      popular: [],
-      completed: [],
-      ongoing: [],
-      mangaOrigin: [],
-      manhwaOrigin: [],
-      manhuaOrigin: [],
-      topRating: [],
-      mostViewed: [],
-      newest: [],
-      random: []
+      trending: [], latest: [], popular: [], completed: [], ongoing: [],
+      mangaOrigin: [], manhwaOrigin: [], manhuaOrigin: [],
+      topRating: [], newest: [], random: []
     };
-
-    let lastUpdate = null;
+    const sectionStatus = {}; // key -> 'ok' | 'error'
 
     const $ = id => document.getElementById(id);
     const heroSlides = $('heroSlides');
@@ -1533,12 +1610,15 @@
     const mangaOriginGrid = $('mangaOriginGrid');
     const manhwaOriginGrid = $('manhwaOriginGrid');
     const manhuaOriginGrid = $('manhuaOriginGrid');
+    const exploreGrid = $('exploreGrid');
     const genreGrid = $('genreGrid');
     const topRatingList = $('topRatingList');
-    const mostViewedList = $('mostViewedList');
+    const continueReadingList = $('continueReadingList');
+    const continueReadingWidget = $('continueReadingWidget');
     const newestList = $('newestList');
     const randomList = $('randomList');
     const infiniteTrigger = $('infiniteTrigger');
+    const loadMoreBtn = $('loadMoreBtn');
     const searchOverlay = $('searchOverlay');
     const searchInput = $('searchInput');
     const searchResults = $('searchResults');
@@ -1559,43 +1639,89 @@
     const matureToggleLabel = $('matureToggleLabel');
     const scrollTopBtn = $('scrollTopBtn');
 
-    const trendingUpdate = $('trendingUpdate');
-    const latestUpdate = $('latestUpdate');
-    const popularUpdate = $('popularUpdate');
-    const completedUpdate = $('completedUpdate');
-    const ongoingUpdate = $('ongoingUpdate');
-    const mangaOriginUpdate = $('mangaOriginUpdate');
-    const manhwaOriginUpdate = $('manhwaOriginUpdate');
-    const manhuaOriginUpdate = $('manhuaOriginUpdate');
+    const BADGE_ELS = {
+      trending: $('trendingUpdate'), latest: $('latestUpdate'), popular: $('popularUpdate'),
+      completed: $('completedUpdate'), ongoing: $('ongoingUpdate'),
+      mangaOrigin: $('mangaOriginUpdate'), manhwaOrigin: $('manhwaOriginUpdate'),
+      manhuaOrigin: $('manhuaOriginUpdate'), explore: $('exploreUpdate')
+    };
 
-    firebase.auth().onAuthStateChanged(async (user) => {
-      if (user) {
-        authText.textContent = 'Profil';
-        authBtn.href = 'profile.html';
-        authBtn.querySelector('i').className = 'fas fa-user-check';
-        try {
-          const userData = await getUserProfile(user.uid);
-          currentUserBookmarks = userData?.bookmarks || [];
-        } catch (e) { currentUserBookmarks = []; }
-        matureToggleBtn.disabled = false;
-        matureToggleBtn.title = 'Klik untuk menampilkan atau menyembunyikan konten 18+';
-        if (!showMature) {
-          matureToggleBtn.classList.remove('active');
-          matureToggleLabel.textContent = '18+ ';
-        }
-        if (!lastUpdate) fetchAllSections();
-      } else {
-        authText.textContent = 'Login';
-        authBtn.href = 'login.html';
-        authBtn.querySelector('i').className = 'fas fa-user';
-        currentUserBookmarks = [];
-        showMature = false;
-        matureToggleBtn.disabled = true;
-        matureToggleBtn.classList.remove('active');
-        matureToggleLabel.textContent = '18+ ';
-        if (!lastUpdate) fetchAllSections();
+    const COVER_PLACEHOLDER = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="%233a3a46"/%3E%3Cstop offset="1" stop-color="%2322222e"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="200" height="300" fill="url(%23g)"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" fill="%23888" font-size="13"%3ENo Cover%3C/text%3E%3C/svg%3E';
+
+    // ---------- Firebase guards (P1-11): halaman tetap jalan mode tamu ----------
+    function firebaseReady() {
+      return (typeof firebase !== 'undefined') && firebase && firebase.auth;
+    }
+    function firebaseAuth() {
+      try { return firebaseReady() ? firebase.auth() : null; } catch (e) { return null; }
+    }
+    function firebaseDb() {
+      try {
+        if (typeof db !== 'undefined' && db) return db;
+        if (firebaseReady() && firebase.firestore) return firebase.firestore();
+      } catch (e) { /* abaikan */ }
+      return null;
+    }
+    function currentUser() {
+      const a = firebaseAuth();
+      try { return a ? a.currentUser : null; } catch (e) { return null; }
+    }
+
+    function bootOnce() {
+      if (authBooted) return;
+      authBooted = true;
+      fetchAllSections();
+    }
+
+    if (firebaseReady()) {
+      try {
+        firebase.auth().onAuthStateChanged(async (user) => {
+          if (user) {
+            authText.textContent = 'Profil';
+            authBtn.href = 'profile.html';
+            const ic = authBtn.querySelector('i');
+            if (ic) ic.className = 'fas fa-user-check';
+            try {
+              const userData = await getUserProfile(user.uid);
+              currentUserBookmarks = userData?.bookmarks || [];
+            } catch (e) { currentUserBookmarks = []; }
+            matureToggleBtn.title = 'Klik untuk menampilkan atau menyembunyikan konten 18+';
+            updateMatureLabel();
+            renderContinueReading();
+          } else {
+            authText.textContent = 'Login';
+            authBtn.href = 'login.html';
+            const ic = authBtn.querySelector('i');
+            if (ic) ic.className = 'fas fa-user';
+            currentUserBookmarks = [];
+            showMature = false;
+            updateMatureLabel();
+            renderContinueReading();
+          }
+          bootOnce();
+        });
+      } catch (e) {
+        console.warn('Firebase auth gagal, lanjut mode tamu:', e);
+        bootOnce();
       }
-    });
+    } else {
+      console.warn('Firebase SDK tidak tersedia, lanjut mode tamu.');
+      bootOnce();
+    }
+
+    function updateMatureLabel() {
+      if (!matureToggleLabel) return;
+      matureToggleLabel.textContent = showMature ? '18+ Aktif' : '18+ Mati';
+      if (matureToggleBtn) matureToggleBtn.classList.toggle('active', showMature);
+    }
+
+    // ---------- Util ----------
+    function escapeHtml(s) {
+      if (s === null || s === undefined) return '';
+      return String(s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
 
     function getTitle(attrs) {
       if (!attrs || !attrs.title) return 'Untitled';
@@ -1603,41 +1729,50 @@
       return t.en || t.id || t.ja || t['en-jp'] || t['ja-ro'] || Object.values(t)[0] || 'Untitled';
     }
 
-    function getCoverUrl(manga) {
+    // P1-6: varian cover MangaDex — {fileName}.512.jpg / .256.jpg (full = tanpa suffix).
+    function getCoverUrl(manga, size) {
       if (!manga || !manga.relationships) return null;
       const coverRel = manga.relationships.find(r => r.type === 'cover_art');
       if (!coverRel || !coverRel.attributes) return null;
       const fileName = coverRel.attributes.fileName;
       if (!fileName) return null;
-      return `${WORKER_URL}/proxy-image?url=${encodeURIComponent(`${COVER_BASE}/${manga.id}/${fileName}`)}`;
+      const sized = (size === '512' || size === '256') ? `${fileName}.${size}.jpg` : fileName;
+      return `${WORKER_URL}/proxy-image?url=${encodeURIComponent(`${COVER_BASE}/${manga.id}/${sized}`)}`;
     }
 
     function getStatusBadge(status) {
-      const map = { 'ongoing':'badge-ongoing', 'completed':'badge-completed', 'hiatus':'badge-hiatus', 'cancelled':'badge-hiatus' };
+      const map = { 'ongoing': 'badge-ongoing', 'completed': 'badge-completed', 'hiatus': 'badge-hiatus', 'cancelled': 'badge-hiatus' };
       return map[status] || '';
     }
-
     function getStatusLabel(status) {
-      const map = { 'ongoing':'Ongoing', 'completed':'Completed', 'hiatus':'Hiatus', 'cancelled':'Cancelled' };
+      const map = { 'ongoing': 'Ongoing', 'completed': 'Completed', 'hiatus': 'Hiatus', 'cancelled': 'Cancelled' };
       return map[status] || status || 'Unknown';
     }
 
+    // P2: timeAgo sepenuhnya Indonesia.
     function timeAgo(dateStr) {
-      if (!dateStr) return 'Unknown';
+      if (!dateStr) return 'Baru saja';
       const now = new Date();
       const past = new Date(dateStr);
+      if (isNaN(past.getTime())) return 'Baru saja';
       const diff = Math.floor((now - past) / 1000);
-      if (diff < 60) return `${diff}s ago`;
-      if (diff < 3600) return `${Math.floor(diff/60)}m ago`;
-      if (diff < 86400) return `${Math.floor(diff/3600)}h ago`;
-      if (diff < 604800) return `${Math.floor(diff/86400)}d ago`;
-      return new Date(dateStr).toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' });
+      if (diff < 60) return 'baru saja';
+      if (diff < 3600) return `${Math.floor(diff / 60)} mnt lalu`;
+      if (diff < 86400) return `${Math.floor(diff / 3600)} jam lalu`;
+      if (diff < 604800) return `${Math.floor(diff / 86400)} hari lalu`;
+      return past.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+    function formatDataDate(dateStr) {
+      if (!dateStr) return null;
+      const d = new Date(dateStr);
+      if (isNaN(d.getTime())) return null;
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
     }
 
-    function showToast(message, icon='fa-check-circle') {
+    function showToast(message, icon = 'fa-check-circle') {
       const toast = document.createElement('div');
       toast.className = 'toast';
-      toast.innerHTML = `<i class="fas ${icon}"></i> ${message}`;
+      toast.innerHTML = `<i class="fas ${escapeHtml(icon)}"></i> <span>${escapeHtml(message)}</span>`;
       toastContainer.appendChild(toast);
       setTimeout(() => {
         toast.style.opacity = '0';
@@ -1646,25 +1781,14 @@
       }, 4000);
     }
 
-    function isBookmarked(mangaId) {
-      return currentUserBookmarks.includes(mangaId);
-    }
+    function isBookmarked(mangaId) { return currentUserBookmarks.includes(mangaId); }
+    function getContentRating(manga) { return manga?.attributes?.contentRating || 'safe'; }
+    function isMatureContent(contentRating) { return contentRating === 'erotica' || contentRating === 'pornographic'; }
 
-    function getContentRating(manga) {
-      return manga?.attributes?.contentRating || 'safe';
-    }
-
-    function isMatureContent(contentRating) {
-      return contentRating === 'erotica' || contentRating === 'pornographic';
-    }
-
+    // P1-2: kembalikan nomor chapter atau null — JANGAN pernah 'N/A' / UUID.
     function getLastChapter(manga) {
-      // _latestChapter.chapter (dari endpoint /chapter) adalah nomor chapter asli.
       const attached = manga._latestChapter && manga._latestChapter.chapter;
       if (attached !== undefined && attached !== null && String(attached).trim() !== '') return String(attached);
-      // attributes.latestUploadedChapter di MangaDex adalah UUID chapter,
-      // BUKAN nomor — jangan pernah tampilkan UUID. Pakai hanya bila berupa
-      // nomor chapter biasa (angka, boleh desimal seperti 12.5).
       const ch = manga.attributes?.latestUploadedChapter;
       if (ch !== undefined && ch !== null) {
         const s = String(ch).trim();
@@ -1672,45 +1796,58 @@
       }
       const last = manga.attributes?.lastChapter;
       if (last) return String(last);
-      return 'N/A';
+      return null;
+    }
+    function chapterChip(manga) {
+      const ch = getLastChapter(manga);
+      return ch ? `<span>Ch. ${escapeHtml(ch)}</span>` : '';
+    }
+    function ratingChip(manga) {
+      const r = (typeof manga._rating === 'number') ? manga._rating : null;
+      if (r === null || r === undefined) return '';
+      return `<span class="badge badge-rating"><i class="fas fa-star rating-star"></i> ${r.toFixed(1)}</span>`;
+    }
+    // Label "EN": manga section asal tanpa chapter ID di peta per-origin dan
+    // tanpa 'id' di availableTranslatedLanguages.
+    function isEnOnly(manga) {
+      if (!manga._originLang) return false;
+      const perOrigin = lastOriginFreshness.get(manga._originLang);
+      if (perOrigin && perOrigin.has(manga.id)) return false;
+      const langs = manga.attributes?.availableTranslatedLanguages || [];
+      return !langs.includes('id');
     }
 
     function is18plusConfirmed(mangaId) {
-      const key = `confirmed18plus_${mangaId}`;
-      return sessionStorage.getItem(key) === 'true';
+      try { return sessionStorage.getItem(`confirmed18plus_${mangaId}`) === 'true'; } catch (e) { return false; }
     }
-
     function set18plusConfirmed(mangaId) {
-      const key = `confirmed18plus_${mangaId}`;
-      sessionStorage.setItem(key, 'true');
+      try { sessionStorage.setItem(`confirmed18plus_${mangaId}`, 'true'); } catch (e) { /* abaikan */ }
     }
-
     function redirectToLogin() {
       const currentUrl = encodeURIComponent(window.location.href);
       window.location.href = `login.html?return=${currentUrl}`;
     }
+    function openManga(manga) {
+      if (!manga) return;
+      if (isMatureContent(getContentRating(manga))) handleMatureClick(manga.id);
+      else window.location.href = `detail.html?id=${encodeURIComponent(manga.id)}`;
+    }
 
     function toggleMature() {
-      const user = firebase.auth().currentUser;
+      const user = currentUser();
       if (!user) {
         showToast('Silakan login terlebih dahulu untuk mengakses konten 18+!', 'fa-exclamation-circle');
-        setTimeout(() => window.location.href = 'login.html', 1500);
+        setTimeout(() => { window.location.href = 'login.html'; }, 1500);
         return;
       }
       showMature = !showMature;
-      if (showMature) {
-        matureToggleBtn.classList.add('active');
-        matureToggleLabel.textContent = '18+ ';
-      } else {
-        matureToggleBtn.classList.remove('active');
-        matureToggleLabel.textContent = '18+ ';
-      }
-      lastUpdate = null;
+      updateMatureLabel();
+      fetchInFlight = false; // P0-2: toggle boleh refetch — reset flag dulu.
       fetchAllSections();
     }
 
     function handleMatureClick(mangaId) {
-      const user = firebase.auth().currentUser;
+      const user = currentUser();
       if (!user) {
         modalLoginMsg.style.display = 'block';
         modalConfirmBtn.style.display = 'none';
@@ -1719,7 +1856,7 @@
         return;
       }
       if (is18plusConfirmed(mangaId)) {
-        window.location.href = `detail.html?id=${mangaId}`;
+        window.location.href = `detail.html?id=${encodeURIComponent(mangaId)}`;
         return;
       }
       modalLoginMsg.style.display = 'none';
@@ -1728,25 +1865,23 @@
       modal18plus.classList.add('active');
     }
 
-    modalConfirmBtn.addEventListener('click', function() {
+    modalConfirmBtn.addEventListener('click', function () {
       if (!pendingMangaId) { modal18plus.classList.remove('active'); return; }
-      const user = firebase.auth().currentUser;
+      const user = currentUser();
       if (!user) { redirectToLogin(); return; }
       set18plusConfirmed(pendingMangaId);
       const targetId = pendingMangaId;
       pendingMangaId = null;
       modal18plus.classList.remove('active');
-      window.location.href = `detail.html?id=${targetId}`;
+      window.location.href = `detail.html?id=${encodeURIComponent(targetId)}`;
     });
-
-    modalCancelBtn.addEventListener('click', function() {
+    modalCancelBtn.addEventListener('click', function () {
       pendingMangaId = null;
       modal18plus.classList.remove('active');
       modalLoginMsg.style.display = 'none';
       modalConfirmBtn.style.display = 'block';
     });
-
-    modal18plus.addEventListener('click', function(e) {
+    modal18plus.addEventListener('click', function (e) {
       if (e.target === this) {
         pendingMangaId = null;
         modal18plus.classList.remove('active');
@@ -1756,57 +1891,71 @@
     });
 
     async function getUserProfile(uid) {
+      const dbi = firebaseDb();
+      if (!dbi) return null;
       try {
-        const doc = await db.collection('users').doc(uid).get();
+        const doc = await dbi.collection('users').doc(uid).get();
         return doc.exists ? doc.data() : null;
-      } catch { return null; }
+      } catch (e) { return null; }
     }
 
-    async function addBookmark(uid, mangaId) {
-      const userData = await getUserProfile(uid) || {};
-      const bookmarks = userData.bookmarks || [];
-      if (!bookmarks.includes(mangaId)) {
-        bookmarks.push(mangaId);
-        await db.collection('users').doc(uid).set({ bookmarks }, { merge: true });
-      }
-    }
-
-    async function removeBookmark(uid, mangaId) {
-      const userData = await getUserProfile(uid) || {};
-      let bookmarks = userData.bookmarks || [];
-      bookmarks = bookmarks.filter(id => id !== mangaId);
-      await db.collection('users').doc(uid).set({ bookmarks }, { merge: true });
-    }
-
+    // P1-12: toggle atomik arrayUnion/arrayRemove — tanpa baca-lalu-tulis.
     async function toggleBookmark(mangaId) {
-      const user = firebase.auth().currentUser;
+      const user = currentUser();
       if (!user) {
         showToast('Silakan login terlebih dahulu!', 'fa-exclamation-circle');
-        setTimeout(() => window.location.href = 'login.html', 1500);
+        setTimeout(() => { window.location.href = 'login.html'; }, 1500);
+        return;
+      }
+      const dbi = firebaseDb();
+      if (!dbi || !firebaseReady() || !firebase.firestore || !firebase.firestore.FieldValue) {
+        showToast('Bookmark belum tersedia (Firebase tidak termuat).', 'fa-exclamation-triangle');
         return;
       }
       try {
-        const userData = await getUserProfile(user.uid);
-        const bookmarks = userData?.bookmarks || [];
-        const isBookmarked = bookmarks.includes(mangaId);
-        if (isBookmarked) {
-          await removeBookmark(user.uid, mangaId);
-          showToast('Bookmark dihapus!', 'fa-bookmark');
-          currentUserBookmarks = currentUserBookmarks.filter(id => id !== mangaId);
-        } else {
-          await addBookmark(user.uid, mangaId);
-          showToast('Bookmark ditambahkan!', 'fa-check-circle');
-          currentUserBookmarks.push(mangaId);
+        const wasBookmarked = isBookmarked(mangaId);
+        const ref = dbi.collection('users').doc(user.uid);
+        const op = wasBookmarked
+          ? firebase.firestore.FieldValue.arrayRemove(mangaId)
+          : firebase.firestore.FieldValue.arrayUnion(mangaId);
+        try {
+          await ref.update({ bookmarks: op });
+        } catch (e) {
+          if (e && e.code === 'not-found') {
+            await ref.set({ bookmarks: [mangaId] }, { merge: true });
+          } else throw e;
         }
-        const heroItems = sectionData.trending.slice(0, 5);
-        renderHeroSlider(heroItems);
+        if (wasBookmarked) {
+          currentUserBookmarks = currentUserBookmarks.filter(id => id !== mangaId);
+          showToast('Bookmark dihapus!', 'fa-bookmark');
+        } else {
+          currentUserBookmarks.push(mangaId);
+          showToast('Bookmark ditambahkan!', 'fa-check-circle');
+        }
+        updateBookmarkUI(mangaId);
       } catch (err) {
         console.error('Bookmark error:', err);
         showToast('Gagal update bookmark: ' + err.message, 'fa-exclamation-triangle');
       }
     }
 
-    async function apiFetch(endpoint, params = {}) {
+    // P1-12: update UI di tempat, tanpa refetch penuh.
+    function updateBookmarkUI(mangaId) {
+      const saved = isBookmarked(mangaId);
+      document.querySelectorAll(`.btn-bookmark[data-id="${CSS.escape(mangaId)}"]`).forEach(btn => {
+        const icon = btn.querySelector('i');
+        if (icon) icon.className = saved ? 'fa-solid fa-bookmark' : 'fa-regular fa-bookmark';
+        const label = btn.querySelector('.bookmark-label');
+        if (label) label.textContent = saved ? 'Saved' : 'Bookmark';
+      });
+      document.querySelectorAll(`.manga-card[data-manga-id="${CSS.escape(mangaId)}"]`).forEach(card => {
+        card.classList.toggle('bookmarked', saved);
+      });
+    }
+
+    // ---------- API (P0-4 timeout, P1-7 cache 60 dtk) ----------
+    const apiCache = new Map(); // url -> {at, data}
+    async function apiFetch(endpoint, params = {}, opts = {}) {
       const url = new URL(WORKER_URL + endpoint);
       Object.keys(params).forEach(key => {
         if (Array.isArray(params[key])) {
@@ -1821,18 +1970,35 @@
           url.searchParams.append(key, params[key]);
         }
       });
-      const resp = await fetch(url);
-      if (!resp.ok) {
-        const text = await resp.text();
-        throw new Error(`HTTP ${resp.status}: ${text.substring(0,150)}`);
+      const cacheKey = url.toString();
+      if (!opts.noCache) {
+        const hit = apiCache.get(cacheKey);
+        if (hit && (Date.now() - hit.at) < API_CACHE_TTL_MS) return hit.data;
       }
-      return resp.json();
+      const controller = new AbortController();
+      const timeoutMs = opts.timeout || API_TIMEOUT_MS;
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      const signal = opts.signal || controller.signal;
+      try {
+        const resp = await fetch(url, { signal });
+        if (!resp.ok) {
+          const text = await resp.text();
+          throw new Error(`HTTP ${resp.status}: ${text.substring(0, 150)}`);
+        }
+        const data = await resp.json();
+        if (!opts.noCache) apiCache.set(cacheKey, { at: Date.now(), data });
+        return data;
+      } catch (err) {
+        if (err && err.name === 'AbortError') throw new Error('Permintaan timeout (15 dtk)');
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
     }
 
     function getContentRatingParams() {
       return showMature ? ['safe', 'suggestive', 'erotica', 'pornographic'] : ['safe', 'suggestive'];
     }
-
     function shuffleArray(arr) {
       for (let i = arr.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -1841,129 +2007,97 @@
       return arr;
     }
 
-    // Latest Update berdasarkan chapter Indonesia terbaru (readableAt),
-    // bukan manga.updatedAt. Mengembalikan 15 manga berbeda dengan chapter
-    // terbaru masing-masing; tiap manga ditempeli _latestChapter
-    // { chapter, readableAt, groupName }. Gagal -> fallback ke items lama.
-    async function fetchLatestByChapter(contentRating, fallbackItems) {
-      try {
-        let chapters;
+    // Satu batch /chapter (limit 100, 3 halaman paralel offset 0/100/200 = ~300
+    // chapter) dipakai BERSAMA untuk Latest-15 dan peta kesegaran (P1-7).
+    async function fetchIdChapterBatch(contentRating) {
+      const offsets = [0, 100, 200];
+      const pages = await Promise.allSettled(offsets.map(async (offset) => {
+        const base = {
+          limit: 100, offset,
+          'translatedLanguage[]': ['id'],
+          'includes[]': ['manga', 'scanlation_group'],
+          order: { readableAt: 'desc' },
+        };
         try {
-          const chapterData = await apiFetch('/chapter', {
-            limit: 50,
-            'translatedLanguage[]': ['id'],
-            'includes[]': ['manga', 'scanlation_group'],
-            order: { readableAt: 'desc' },
-            'contentRating[]': contentRating,
-          });
-          chapters = chapterData.data || [];
+          const d = await apiFetch('/chapter', { ...base, 'contentRating[]': contentRating });
+          return d.data || [];
         } catch (e) {
-          // contentRating[] mungkin ditolak — coba tanpa filter, saring belakangan.
-          console.warn('Latest chapter fetch with contentRating failed, retrying without:', e);
-          const chapterData = await apiFetch('/chapter', {
-            limit: 50,
-            'translatedLanguage[]': ['id'],
-            'includes[]': ['manga', 'scanlation_group'],
-            order: { readableAt: 'desc' },
-          });
-          chapters = chapterData.data || [];
+          const d = await apiFetch('/chapter', base);
+          return d.data || [];
         }
-
-        const latestByManga = new Map();
-        for (const ch of chapters) {
-          const mangaRel = (ch.relationships || []).find(r => r.type === 'manga');
-          const mangaId = mangaRel && mangaRel.id;
-          if (!mangaId || latestByManga.has(mangaId)) continue;
-          const groupRel = (ch.relationships || []).find(r => r.type === 'scanlation_group');
-          latestByManga.set(mangaId, {
-            chapter: ch.attributes ? ch.attributes.chapter : null,
-            readableAt: ch.attributes ? ch.attributes.readableAt : null,
-            groupName: groupRel && groupRel.attributes ? groupRel.attributes.name : null,
-          });
-          if (latestByManga.size >= 15) break;
-        }
-        if (latestByManga.size === 0) return fallbackItems;
-
-        const ids = [...latestByManga.keys()];
-        const detailData = await apiFetch('/manga', {
-          'ids[]': ids,
-          limit: 15,
-          'includes[]': ['cover_art', 'artist', 'author', 'scanlation_group'],
-          'contentRating[]': contentRating,
-        });
-        const allowed = new Set(contentRating);
-        let mangas = (detailData.data || []).filter(m => allowed.has(m.attributes && m.attributes.contentRating));
-        if (mangas.length === 0) return fallbackItems;
-
-        mangas.forEach(m => { m._latestChapter = latestByManga.get(m.id); });
-        const orderIndex = new Map(ids.map((id, i) => [id, i]));
-        mangas.sort((a, b) => (orderIndex.has(a.id) ? orderIndex.get(a.id) : 99) - (orderIndex.has(b.id) ? orderIndex.get(b.id) : 99));
-        return mangas;
-      } catch (err) {
-        console.error('fetchLatestByChapter error, fallback to updatedAt:', err);
-        return fallbackItems;
-      }
+      }));
+      const chapters = [];
+      let failedPages = 0;
+      pages.forEach(p => { if (p.status === 'fulfilled') chapters.push(...p.value); else failedPages++; });
+      // Semua halaman gagal = API mati: lempar agar section 'latest' berstatus
+      // error (bukan daftar kosong yang menyesatkan). Gagal sebagian masih
+      // mengembalikan chapter yang berhasil diambil.
+      if (chapters.length === 0 && failedPages > 0) throw new Error('Gagal memuat chapter terbaru');
+      return chapters;
     }
 
-    // Peta chapter Indonesia terbaru per manga (dari chapter terbaru global).
-    // Dipakai untuk mengurutkan section lain berdasarkan tanggal chapter yang
-    // sebenarnya terbit, bukan manga.updatedAt. Manga yang tidak ada di peta
-    // (chapter Indonesianya lebih lama dari 100 chapter terbaru global)
-    // jatuh ke sorting updatedAt seperti dulu.
-    // Catatan: endpoint /chapter MangaDex hanya menerima SATU id manga per
-    // panggilan (param `manga` string; `manga[]` array ditolak 400), jadi
-    // batch per-manga tidak dimungkinkan — dipakai satu fetch global.
-    async function fetchFreshnessMap(contentRating) {
+    function chapterInfo(ch) {
+      const mangaRel = (ch.relationships || []).find(r => r.type === 'manga');
+      const groupRel = (ch.relationships || []).find(r => r.type === 'scanlation_group');
+      return {
+        mangaId: mangaRel && mangaRel.id,
+        mangaAttrs: (mangaRel && mangaRel.attributes) || null,
+        chapter: ch.attributes ? ch.attributes.chapter : null,
+        readableAt: ch.attributes ? ch.attributes.readableAt : null,
+        groupName: groupRel && groupRel.attributes ? groupRel.attributes.name : null,
+      };
+    }
+    function buildFreshnessMap(chapters) {
       const map = new Map();
-      try {
-        let chapters;
-        try {
-          const chapterData = await apiFetch('/chapter', {
-            limit: 100,
-            'translatedLanguage[]': ['id'],
-            'includes[]': ['manga', 'scanlation_group'],
-            order: { readableAt: 'desc' },
-            'contentRating[]': contentRating,
-          });
-          chapters = chapterData.data || [];
-        } catch (e) {
-          // contentRating[] mungkin ditolak — coba tanpa filter.
-          console.warn('Freshness fetch with contentRating failed, retrying without:', e);
-          const chapterData = await apiFetch('/chapter', {
-            limit: 100,
-            'translatedLanguage[]': ['id'],
-            'includes[]': ['manga', 'scanlation_group'],
-            order: { readableAt: 'desc' },
-          });
-          chapters = chapterData.data || [];
-        }
-        for (const ch of chapters) {
-          const mangaRel = (ch.relationships || []).find(r => r.type === 'manga');
-          const mangaId = mangaRel && mangaRel.id;
-          if (!mangaId || map.has(mangaId)) continue;
-          const groupRel = (ch.relationships || []).find(r => r.type === 'scanlation_group');
-          map.set(mangaId, {
-            chapter: ch.attributes ? ch.attributes.chapter : null,
-            readableAt: ch.attributes ? ch.attributes.readableAt : null,
-            groupName: groupRel && groupRel.attributes ? groupRel.attributes.name : null,
-          });
-        }
-      } catch (err) {
-        console.warn('fetchFreshnessMap failed, fallback to updatedAt:', err);
+      for (const ch of chapters) {
+        const info = chapterInfo(ch);
+        if (!info.mangaId || map.has(info.mangaId)) continue;
+        map.set(info.mangaId, { chapter: info.chapter, readableAt: info.readableAt, groupName: info.groupName });
       }
       return map;
     }
 
-    // Tempelkan _latestChapter dari peta ke tiap manga yang ada di peta.
+    // Peta kesegaran per-origin (manhwa khusus): 5 halaman paralel
+    // offset 0..400, saring per originalLanguage manga yang ter-include.
+    async function fetchOriginFreshness(contentRating) {
+      const perOrigin = new Map([['ja', new Map()], ['ko', new Map()], ['zh', new Map()]]);
+      const offsets = [0, 100, 200, 300, 400];
+      const pages = await Promise.allSettled(offsets.map(async (offset) => {
+        const base = {
+          limit: 100, offset,
+          'translatedLanguage[]': ['id'],
+          'includes[]': ['manga'],
+          order: { readableAt: 'desc' },
+        };
+        try {
+          const d = await apiFetch('/chapter', { ...base, 'contentRating[]': contentRating });
+          return d.data || [];
+        } catch (e) {
+          const d = await apiFetch('/chapter', base);
+          return d.data || [];
+        }
+      }));
+      pages.forEach(p => {
+        if (p.status !== 'fulfilled') return;
+        p.value.forEach(ch => {
+          const info = chapterInfo(ch);
+          const lang = info.mangaAttrs && info.mangaAttrs.originalLanguage;
+          if (!info.mangaId || !lang || !perOrigin.has(lang)) return;
+          const m = perOrigin.get(lang);
+          if (!m.has(info.mangaId)) {
+            m.set(info.mangaId, { chapter: info.chapter, readableAt: info.readableAt, groupName: info.groupName });
+          }
+        });
+      });
+      return perOrigin;
+    }
+
     function attachFreshness(items, freshnessMap) {
-      items.forEach(m => {
+      (items || []).forEach(m => {
         const info = freshnessMap.get(m.id);
         if (info) m._latestChapter = info;
       });
     }
-
-    // Urutkan berdasarkan chapter Indonesia terbaru (readableAt);
-    // manga tanpa chapter Indonesia di peta jatuh ke updatedAt/createdAt.
     function sortByFreshness(items) {
       const stamp = (m) => {
         if (m._latestChapter && m._latestChapter.readableAt) return new Date(m._latestChapter.readableAt).getTime();
@@ -1972,163 +2106,298 @@
       return [...items].sort((a, b) => stamp(b) - stamp(a));
     }
 
-    async function fetchAllSections() {
-      const startTime = performance.now();
-      console.log('🔄 Fetching all sections...');
-      showSkeletons();
-
-      const contentRating = getContentRatingParams();
-
-      try {
-        const mainParams = {
-          limit: 30,
-          offset: 0,
-          'availableTranslatedLanguage[]': ['id'],
-          'includes[]': ['cover_art', 'artist', 'author', 'scanlation_group'],
-          order: { latestUploadedChapter: 'desc' },
-          'contentRating[]': contentRating,
-        };
-        const mainData = await apiFetch('/manga', mainParams);
-        let allItems = mainData.data || [];
-
-        allItems = allItems.sort((a, b) => {
-          const dateA = new Date(a.attributes?.updatedAt || a.attributes?.createdAt || 0);
-          const dateB = new Date(b.attributes?.updatedAt || b.attributes?.createdAt || 0);
-          return dateB - dateA;
-        });
-
-        const trendingRaw = allItems.slice(0, 12);
-        sectionData.trending = shuffleArray([...trendingRaw]);
-
-        // Latest Update digerakkan oleh chapter terbaru (readableAt), bukan
-        // manga.updatedAt — updatedAt manga di MangaDex tidak bergerak saat
-        // chapter baru di-upload, sehingga daftar terlihat beku.
-        sectionData.latest = await fetchLatestByChapter(contentRating, allItems.slice(0, 15));
-
-        const popularParams = {
-          limit: 10,
-          offset: 0,
-          'availableTranslatedLanguage[]': ['id'],
-          'includes[]': ['cover_art', 'artist', 'author'],
-          order: { followedCount: 'desc' },
-          'contentRating[]': contentRating,
-        };
-        const popularData = await apiFetch('/manga', popularParams);
-        sectionData.popular = popularData.data || [];
-
-        const completedParams = {
-          limit: 8,
-          offset: 0,
-          'availableTranslatedLanguage[]': ['id'],
-          'includes[]': ['cover_art', 'artist', 'author'],
-          order: { latestUploadedChapter: 'desc' },
-          'status[]': ['completed'],
-          'contentRating[]': contentRating,
-        };
-        const completedData = await apiFetch('/manga', completedParams);
-        const completedItems = completedData.data || [];
-        // Diurutkan di akhir (sortByFreshness) setelah chapter terbaru ditempel.
-        sectionData.completed = completedItems;
-
-        const ongoingParams = {
-          limit: 8,
-          offset: 0,
-          'availableTranslatedLanguage[]': ['id'],
-          'includes[]': ['cover_art', 'artist', 'author'],
-          order: { latestUploadedChapter: 'desc' },
-          'status[]': ['ongoing'],
-          'contentRating[]': contentRating,
-        };
-        const ongoingData = await apiFetch('/manga', ongoingParams);
-        const ongoingItems = ongoingData.data || [];
-        // Diurutkan di akhir (sortByFreshness) setelah chapter terbaru ditempel.
-        sectionData.ongoing = ongoingItems;
-
-        const originPromises = ['ja', 'ko', 'zh'].map(lang => {
-          return apiFetch('/manga', {
-            limit: 8,
-            offset: 0,
-            'availableTranslatedLanguage[]': ['id'],
-            'includes[]': ['cover_art', 'artist', 'author'],
-            order: { latestUploadedChapter: 'desc' },
-            'originalLanguage[]': [lang],
+    // P1-17: paginasi sampai 15 manga berbeda atau 3 halaman; bila tetap
+    // <15, kembalikan apa adanya (jujur, tanpa fallback diam-diam).
+    async function fetchLatestByChapter(chapters, contentRating) {
+      const distinct = new Map();
+      (chapters || []).forEach(ch => {
+        const info = chapterInfo(ch);
+        if (!info.mangaId || distinct.has(info.mangaId)) return;
+        distinct.set(info.mangaId, { chapter: info.chapter, readableAt: info.readableAt, groupName: info.groupName });
+      });
+      let extraChapters = [];
+      if (distinct.size < 15) {
+        const more = await Promise.allSettled([300, 400].map(async (offset) => {
+          const d = await apiFetch('/chapter', {
+            limit: 100, offset,
+            'translatedLanguage[]': ['id'],
+            'includes[]': ['manga', 'scanlation_group'],
+            order: { readableAt: 'desc' },
             'contentRating[]': contentRating,
           });
+          return d.data || [];
+        }));
+        more.forEach(p => { if (p.status === 'fulfilled') extraChapters.push(...p.value); });
+        extraChapters.forEach(ch => {
+          const info = chapterInfo(ch);
+          if (!info.mangaId || distinct.has(info.mangaId)) return;
+          distinct.set(info.mangaId, { chapter: info.chapter, readableAt: info.readableAt, groupName: info.groupName });
         });
-        const originResults = await Promise.all(originPromises);
-        const mangaOriginItems = originResults[0].data || [];
-        const manhwaOriginItems = originResults[1].data || [];
-        const manhuaOriginItems = originResults[2].data || [];
-        // Diurutkan di akhir (sortByFreshness) setelah chapter terbaru ditempel.
-        sectionData.mangaOrigin = mangaOriginItems;
-        sectionData.manhwaOrigin = manhwaOriginItems;
-        sectionData.manhuaOrigin = manhuaOriginItems;
+      }
+      if (distinct.size === 0) return [];
+      const ids = [...distinct.keys()].slice(0, 15);
+      const detailData = await apiFetch('/manga', {
+        'ids[]': ids, limit: 15,
+        'includes[]': ['cover_art', 'artist', 'author', 'scanlation_group'],
+        'contentRating[]': contentRating,
+      });
+      const allowed = new Set(contentRating);
+      const mangas = (detailData.data || []).filter(m => allowed.has(m.attributes && m.attributes.contentRating));
+      mangas.forEach(m => { m._latestChapter = distinct.get(m.id); });
+      const orderIndex = new Map(ids.map((id, i) => [id, i]));
+      mangas.sort((a, b) => (orderIndex.has(a.id) ? orderIndex.get(a.id) : 99) - (orderIndex.has(b.id) ? orderIndex.get(b.id) : 99));
+      return mangas;
+    }
 
-        const ratingParams = {
-          limit: 5,
-          offset: 0,
-          'availableTranslatedLanguage[]': ['id'],
-          'includes[]': ['cover_art'],
-          order: { rating: 'desc' },
-          'contentRating[]': contentRating,
-        };
-        const ratingData = await apiFetch('/manga', ratingParams);
-        sectionData.topRating = ratingData.data || [];
-
-        sectionData.mostViewed = allItems.slice(0, 5);
-        sectionData.newest = allItems.slice(0, 5);
-        sectionData.random = shuffleArray([...allItems]).slice(0, 5);
-
-        // Tempelkan chapter Indonesia terbaru ke semua manga di section lain,
-        // lalu urutkan section berbasis tanggal berdasarkan chapter terbaru.
-        // Popular TIDAK diubah: diurutkan dari followedCount, bukan tanggal.
-        const freshnessMap = await fetchFreshnessMap(contentRating);
-        attachFreshness(allItems, freshnessMap);
-        attachFreshness(completedItems, freshnessMap);
-        attachFreshness(ongoingItems, freshnessMap);
-        attachFreshness(mangaOriginItems, freshnessMap);
-        attachFreshness(manhwaOriginItems, freshnessMap);
-        attachFreshness(manhuaOriginItems, freshnessMap);
-        sectionData.trending = shuffleArray([...sortByFreshness(allItems).slice(0, 12)]);
-        sectionData.completed = sortByFreshness(completedItems);
-        sectionData.ongoing = sortByFreshness(ongoingItems);
-        sectionData.mangaOrigin = sortByFreshness(mangaOriginItems);
-        sectionData.manhwaOrigin = sortByFreshness(manhwaOriginItems);
-        sectionData.manhuaOrigin = sortByFreshness(manhuaOriginItems);
-
-        renderAllSections();
-
-        lastUpdate = new Date();
-        updateBadges(lastUpdate);
-
-        const elapsed = ((performance.now() - startTime) / 1000).toFixed(2);
-        console.log(`✅ All sections updated in ${elapsed}s`);
-
-        if (!autoUpdateTimer) {
-          autoUpdateTimer = setInterval(fetchAllSections, AUTO_UPDATE_INTERVAL);
-        }
-
-        const heroItems = sectionData.trending.slice(0, 5);
-        renderHeroSlider(heroItems);
-        setupInfiniteScroll();
-
-      } catch (err) {
-        console.error('fetchAllSections error:', err);
-        showToast('Gagal memuat data: ' + err.message, 'fa-exclamation-triangle');
+    // P1-1: rating bayesian dari /statistics/manga (satu panggilan batch).
+    async function attachRatings(items) {
+      const all = [];
+      const seen = new Set();
+      (items || []).forEach(list => (list || []).forEach(m => {
+        if (m && m.id && !seen.has(m.id)) { seen.add(m.id); all.push(m); }
+      }));
+      if (all.length === 0) return;
+      try {
+        const data = await apiFetch('/statistics/manga', { 'manga[]': all.map(m => m.id) });
+        const stats = (data && data.statistics) || {};
+        all.forEach(m => {
+          const s = stats[m.id];
+          if (s && s.rating && typeof s.rating.bayesian === 'number') m._rating = s.rating.bayesian;
+        });
+      } catch (e) {
+        console.warn('Rating batch gagal, lanjut tanpa angka rating:', e);
       }
     }
 
+    // ---------- Section loaders (satu loader = satu section, isolasi P0-3) ----------
+    function mangaListParams(extra) {
+      return Object.assign({
+        'availableTranslatedLanguage[]': ['id'],
+        'includes[]': ['cover_art', 'artist', 'author'],
+        order: { latestUploadedChapter: 'desc' },
+        'contentRating[]': getContentRatingParams(),
+      }, extra || {});
+    }
+
+    const sectionLoaders = {
+      // Trending + Newest + Random berasal dari fetch utama (limit 30).
+      main: async () => {
+        const data = await apiFetch('/manga', mangaListParams({ limit: 30, offset: 0 }));
+        const items = data.data || [];
+        lastAllItems = items;
+        return items;
+      },
+      latest: async (ctx) => {
+        const chapters = ctx.chapters || [];
+        return fetchLatestByChapter(chapters, getContentRatingParams());
+      },
+      popular: async () => {
+        const data = await apiFetch('/manga', mangaListParams({ limit: 10, offset: 0, order: { followedCount: 'desc' } }));
+        return data.data || [];
+      },
+      completed: async () => {
+        const data = await apiFetch('/manga', mangaListParams({ limit: 8, offset: 0, 'status[]': ['completed'] }));
+        return data.data || [];
+      },
+      ongoing: async () => {
+        const data = await apiFetch('/manga', mangaListParams({ limit: 8, offset: 0, 'status[]': ['ongoing'] }));
+        return data.data || [];
+      },
+      origins: async () => {
+        const results = await Promise.all(['ja', 'ko', 'zh'].map(lang =>
+          apiFetch('/manga', mangaListParams({ limit: 16, offset: 0, 'originalLanguage[]': [lang] }))));
+        return { ja: results[0].data || [], ko: results[1].data || [], zh: results[2].data || [] };
+      },
+      topRating: async () => {
+        const data = await apiFetch('/manga', mangaListParams({
+          limit: 5, offset: 0, order: { rating: 'desc' },
+          'includes[]': ['cover_art'],
+        }));
+        return data.data || [];
+      },
+    };
+
+    function scheduleAutoUpdate() {
+      if (autoUpdateTimer) return;
+      autoUpdateTimer = setInterval(() => fetchAllSections({ isAuto: true }), AUTO_UPDATE_INTERVAL);
+    }
+
+    // P0-2/P0-3/P1-9: satu pemicu (auth), guard in-flight, error per-section,
+    // auto-update lewati bila hidden, tanpa skeleton & tanpa reset hero/infinite.
+    async function fetchAllSections(opts = {}) {
+      const isAuto = !!opts.isAuto;
+      if (fetchInFlight) return;
+      if (isAuto && document.hidden) return;
+      fetchInFlight = true;
+      const startTime = performance.now();
+      try {
+        if (!isAuto) showSkeletons();
+        const contentRating = getContentRatingParams();
+        let chapterBatchFailed = false;
+        const chapterBatchP = fetchIdChapterBatch(contentRating).catch(() => { chapterBatchFailed = true; return []; });
+        const originFreshP = fetchOriginFreshness(contentRating).catch(() => new Map([['ja', new Map()], ['ko', new Map()], ['zh', new Map()]]));
+
+        const jobs = {
+          main: sectionLoaders.main(),
+          // Bila batch chapter gagal, latest harus 'error' (bukan daftar kosong
+          // yang menyesatkan) — renderLatestList menampilkan "Coba lagi".
+          latest: chapterBatchP.then(chapters => {
+            if (chapterBatchFailed) throw new Error('Gagal memuat chapter terbaru');
+            return sectionLoaders.latest({ chapters });
+          }),
+          popular: sectionLoaders.popular(),
+          completed: sectionLoaders.completed(),
+          ongoing: sectionLoaders.ongoing(),
+          origins: sectionLoaders.origins(),
+          topRating: sectionLoaders.topRating(),
+        };
+        const keys = Object.keys(jobs);
+        const settled = await Promise.allSettled(keys.map(k => jobs[k]));
+
+        const chapters = await chapterBatchP;
+        lastChapterBatch = chapters;
+        lastFreshnessMap = buildFreshnessMap(chapters);
+        lastOriginFreshness = await originFreshP;
+
+        settled.forEach((res, i) => {
+          const key = keys[i];
+          const status = res.status === 'fulfilled' ? 'ok' : 'error';
+          sectionStatus[key] = status;
+          // trending diturunkan dari main; ketiga grid asal dari origins.
+          if (key === 'main') sectionStatus.trending = status;
+          if (key === 'origins') {
+            sectionStatus.mangaOrigin = status;
+            sectionStatus.manhwaOrigin = status;
+            sectionStatus.manhuaOrigin = status;
+          }
+          if (res.status === 'fulfilled') {
+            applySectionResult(key, res.value);
+          } else {
+            console.warn(`Section ${key} gagal:`, res.reason);
+          }
+        });
+
+        // Tempel kesegaran ke SEMUA item grid (P1-2), urutkan section berbasis tanggal.
+        const allLists = [lastAllItems, sectionData.latest, sectionData.popular, sectionData.completed,
+          sectionData.ongoing, sectionData.mangaOrigin, sectionData.manhwaOrigin, sectionData.manhuaOrigin, sectionData.topRating];
+        allLists.forEach(list => attachFreshness(list, lastFreshnessMap));
+        // Urutkan section asal dari chapter Indonesia sebenarnya (per-origin).
+        ['mangaOrigin', 'manhwaOrigin', 'manhuaOrigin'].forEach(key => {
+          const lang = key === 'mangaOrigin' ? 'ja' : key === 'manhwaOrigin' ? 'ko' : 'zh';
+          const perOrigin = lastOriginFreshness.get(lang) || new Map();
+          sectionData[key] = [...sectionData[key]].sort((a, b) => {
+            const ta = (perOrigin.get(a.id)?.readableAt) || a.attributes?.updatedAt || a.attributes?.createdAt || 0;
+            const tb = (perOrigin.get(b.id)?.readableAt) || b.attributes?.updatedAt || b.attributes?.createdAt || 0;
+            return new Date(tb) - new Date(ta);
+          });
+        });
+        sectionData.completed = sortByFreshness(sectionData.completed);
+        sectionData.ongoing = sortByFreshness(sectionData.ongoing);
+        if (sectionStatus.main === 'ok') {
+          sectionData.trending = shuffleArray([...sortByFreshness(lastAllItems).slice(0, 12)]);
+          sectionData.newest = [...lastAllItems].sort((a, b) =>
+            new Date(b.attributes?.createdAt || 0) - new Date(a.attributes?.createdAt || 0)).slice(0, 5);
+          sectionData.random = shuffleArray([...lastAllItems]).slice(0, 5);
+        }
+
+        // P1-1: rating batch untuk semua id yang tampil, lalu render.
+        await attachRatings(allLists);
+        renderAllSections();
+        renderHeroSlider(sectionData.trending.slice(0, 5), { preserve: isAuto });
+        renderContinueReading();
+        setupInfiniteScrollOnce();
+
+        const elapsed = ((performance.now() - startTime) / 1000).toFixed(2);
+        console.log(`✅ Sections updated in ${elapsed}s (auto=${isAuto})`);
+      } catch (err) {
+        console.error('fetchAllSections error:', err);
+        if (!isAuto) showToast('Gagal memuat data: ' + err.message, 'fa-exclamation-triangle');
+      } finally {
+        fetchInFlight = false;
+        scheduleAutoUpdate(); // P0-3: timer selalu di-set walau ada yang gagal.
+      }
+    }
+
+    function applySectionResult(key, value) {
+      if (key === 'main') { /* turunan dihitung setelah freshness ditempel */ }
+      else if (key === 'latest') sectionData.latest = value || [];
+      else if (key === 'popular') sectionData.popular = value || [];
+      else if (key === 'completed') sectionData.completed = value || [];
+      else if (key === 'ongoing') sectionData.ongoing = value || [];
+      else if (key === 'topRating') sectionData.topRating = value || [];
+      else if (key === 'origins') {
+        sectionData.mangaOrigin = (value.ja || []).map(m => { m._originLang = 'ja'; return m; });
+        sectionData.manhwaOrigin = (value.ko || []).map(m => { m._originLang = 'ko'; return m; });
+        sectionData.manhuaOrigin = (value.zh || []).map(m => { m._originLang = 'zh'; return m; });
+      }
+    }
+
+    // Refetch SATU section saja (tombol "Coba lagi").
+    async function reloadSection(key) {
+      if (fetchInFlight) return;
+      fetchInFlight = true;
+      try {
+        const contentRating = getContentRatingParams();
+        let value;
+        if (key === 'latest') {
+          const chapters = lastChapterBatch.length ? lastChapterBatch : await fetchIdChapterBatch(contentRating);
+          value = await sectionLoaders.latest({ chapters });
+        } else if (key === 'main') {
+          value = await sectionLoaders.main();
+          lastAllItems = value;
+          sectionData.trending = shuffleArray([...sortByFreshness(lastAllItems).slice(0, 12)]);
+          sectionData.newest = [...lastAllItems].sort((a, b) =>
+            new Date(b.attributes?.createdAt || 0) - new Date(a.attributes?.createdAt || 0)).slice(0, 5);
+          sectionData.random = shuffleArray([...lastAllItems]).slice(0, 5);
+          await attachRatings([[value]]);
+          renderHeroSlider(sectionData.trending.slice(0, 5), { preserve: true });
+        } else {
+          value = await sectionLoaders[key]();
+        }
+        sectionStatus[key] = 'ok';
+        if (key === 'main') sectionStatus.trending = 'ok';
+        if (key === 'origins') {
+          sectionStatus.mangaOrigin = 'ok';
+          sectionStatus.manhwaOrigin = 'ok';
+          sectionStatus.manhuaOrigin = 'ok';
+        }
+        if (key !== 'main') applySectionResult(key, value);
+        if (key === 'latest' || key === 'completed' || key === 'ongoing' || key === 'origins') {
+          const lists = key === 'origins'
+            ? [sectionData.mangaOrigin, sectionData.manhwaOrigin, sectionData.manhuaOrigin]
+            : [sectionData[key]];
+          lists.forEach(l => attachFreshness(l, lastFreshnessMap));
+        }
+        await attachRatings([[].concat(sectionData.latest, sectionData.popular, sectionData.completed,
+          sectionData.ongoing, sectionData.mangaOrigin, sectionData.manhwaOrigin, sectionData.manhuaOrigin, sectionData.topRating)]);
+        renderAllSections();
+      } catch (err) {
+        console.warn(`Retry section ${key} gagal:`, err);
+        sectionStatus[key] = 'error';
+        if (key === 'main') sectionStatus.trending = 'error';
+        if (key === 'origins') {
+          sectionStatus.mangaOrigin = 'error';
+          sectionStatus.manhwaOrigin = 'error';
+          sectionStatus.manhuaOrigin = 'error';
+        }
+        renderAllSections();
+        showToast('Gagal memuat ulang bagian ini.', 'fa-exclamation-triangle');
+      } finally {
+        fetchInFlight = false;
+      }
+    }
+
+    // ---------- Render ----------
     function showSkeletons() {
       renderSkeleton('trendingGrid', 12);
       renderSkeleton('popularGrid', 10);
       renderSkeleton('completedGrid', 8);
       renderSkeleton('ongoingGrid', 8);
-      renderSkeleton('mangaOriginGrid', 8);
-      renderSkeleton('manhwaOriginGrid', 8);
-      renderSkeleton('manhuaOriginGrid', 8);
+      renderSkeleton('mangaOriginGrid', 16);
+      renderSkeleton('manhwaOriginGrid', 16);
+      renderSkeleton('manhuaOriginGrid', 16);
       latestList.innerHTML = '<div class="latest-item"><div class="detail" style="padding:0.5rem 0;"><div style="height:16px;background:var(--bg-card);border-radius:4px;width:60%;margin-bottom:4px;"></div><div style="height:12px;background:var(--bg-card);border-radius:4px;width:40%;"></div></div></div>'.repeat(5);
     }
-
     function renderSkeleton(gridId, count = 12) {
       const grid = document.getElementById(gridId);
       if (!grid) return;
@@ -2142,27 +2411,77 @@
           <div class="skeleton-text">
             <div class="line"></div>
             <div class="line short"></div>
-          </div>
-        `;
+          </div>`;
         grid.appendChild(div);
       }
     }
 
-    function renderAllSections() {
-      renderMangaGrid('trendingGrid', sectionData.trending, false);
-      renderLatestList(sectionData.latest);
-      renderMangaGrid('popularGrid', sectionData.popular, true);
-      renderMangaGrid('completedGrid', sectionData.completed, false);
-      renderMangaGrid('ongoingGrid', sectionData.ongoing, false);
-      renderMangaGrid('mangaOriginGrid', sectionData.mangaOrigin, false);
-      renderMangaGrid('manhwaOriginGrid', sectionData.manhwaOrigin, false);
-      renderMangaGrid('manhuaOriginGrid', sectionData.manhuaOrigin, false);
+    // P1-5: badge menampilkan TANGGAL data section itu; gagal -> "Gagal dimuat".
+    function sectionDataDate(items) {
+      let best = 0;
+      (items || []).forEach(m => {
+        const d = m._latestChapter?.readableAt || m.attributes?.updatedAt || m.attributes?.createdAt;
+        const t = d ? new Date(d).getTime() : 0;
+        if (t > best) best = t;
+      });
+      return best ? new Date(best).toISOString() : null;
+    }
+    function setSectionBadge(key, items) {
+      const el = BADGE_ELS[key];
+      if (!el) return;
+      if (sectionStatus[key] === 'error') { el.textContent = 'Gagal dimuat'; return; }
+      const d = formatDataDate(sectionDataDate(items));
+      el.textContent = d ? `Data: ${d}` : 'Belum ada data';
+    }
 
-      renderSidebarWidget('topRatingList', sectionData.topRating, 'Rating');
-      renderSidebarWidget('mostViewedList', sectionData.mostViewed, 'Views');
-      renderSidebarWidget('newestList', sectionData.newest, 'New');
-      renderSidebarWidget('randomList', sectionData.random, 'Random');
+    function sectionErrorHtml(key, label) {
+      return `<div class="section-error" style="grid-column:1/-1;text-align:center;padding:1.5rem 0;">
+        <p style="color:var(--fg-secondary);font-size:0.8rem;margin-bottom:0.6rem;">Gagal memuat ${escapeHtml(label)}.</p>
+        <button type="button" class="retry-btn" data-section="${escapeHtml(key)}">Coba lagi</button>
+      </div>`;
+    }
+    function wireRetryButtons(container) {
+      container.querySelectorAll('.retry-btn').forEach(btn => {
+        btn.addEventListener('click', () => reloadSection(btn.dataset.section));
+      });
+    }
+
+    function renderAllSections() {
+      renderGridSection('trending', 'trendingGrid', sectionData.trending, false, 'Trending');
+      renderLatestList(sectionData.latest);
+      renderGridSection('popular', 'popularGrid', sectionData.popular, true, 'Popular');
+      renderGridSection('completed', 'completedGrid', sectionData.completed, false, 'Completed');
+      renderGridSection('ongoing', 'ongoingGrid', sectionData.ongoing, false, 'Ongoing');
+      renderGridSection('mangaOrigin', 'mangaOriginGrid', sectionData.mangaOrigin, false, 'Manga');
+      renderGridSection('manhwaOrigin', 'manhwaOriginGrid', sectionData.manhwaOrigin, false, 'Manhwa');
+      renderGridSection('manhuaOrigin', 'manhuaOriginGrid', sectionData.manhuaOrigin, false, 'Manhua');
+      setSectionBadge('trending', sectionData.trending);
+      setSectionBadge('latest', sectionData.latest);
+      setSectionBadge('popular', sectionData.popular);
+      setSectionBadge('completed', sectionData.completed);
+      setSectionBadge('ongoing', sectionData.ongoing);
+      setSectionBadge('mangaOrigin', sectionData.mangaOrigin);
+      setSectionBadge('manhwaOrigin', sectionData.manhwaOrigin);
+      setSectionBadge('manhuaOrigin', sectionData.manhuaOrigin);
+      renderSidebarWidget('topRatingList', sectionData.topRating, m =>
+        (typeof m._rating === 'number') ? `★ ${m._rating.toFixed(1)}` : (m.attributes?.status || ''));
+      renderSidebarWidget('newestList', sectionData.newest, m => timeAgo(m.attributes?.createdAt));
+      renderSidebarWidget('randomList', sectionData.random, m => m.attributes?.status || '');
       renderGenreGrid();
+    }
+
+    function renderGridSection(key, gridId, items, showRank, label) {
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+      if (sectionStatus[key] === 'error') {
+        grid.className = 'manga-grid';
+        const retryKey = key === 'trending' ? 'main'
+          : (key === 'mangaOrigin' || key === 'manhwaOrigin' || key === 'manhuaOrigin' ? 'origins' : key);
+        grid.innerHTML = sectionErrorHtml(retryKey, label);
+        wireRetryButtons(grid);
+        return;
+      }
+      renderMangaGrid(gridId, items, showRank, false);
     }
 
     function renderMangaGrid(gridId, items, showRank = false, append = false) {
@@ -2176,57 +2495,56 @@
       const fragment = document.createDocumentFragment();
       items.forEach((manga, idx) => {
         const title = getTitle(manga.attributes);
-        const cover = getCoverUrl(manga);
+        const cover = getCoverUrl(manga, '512');
         const status = manga.attributes.status || 'unknown';
-        const rating = manga.attributes?.rating?.bayesianAverage || 0;
-        const year = manga.attributes.year || '';
         const contentRating = getContentRating(manga);
         const isMature = isMatureContent(contentRating);
-        const coverSrc = cover || 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Crect width="200" height="300" fill="%23222"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" fill="%23555" font-size="14"%3ENo%20Cover%3C/text%3E%3C/svg%3E';
-        const latestChapter = getLastChapter(manga);
+        const coverSrc = cover || COVER_PLACEHOLDER;
+        const saved = isBookmarked(manga.id);
 
-        const card = document.createElement('div');
-        card.className = 'manga-card';
+        const card = document.createElement('article');
+        card.className = 'manga-card' + (saved ? ' bookmarked' : '');
         card.dataset.mangaId = manga.id;
         card.dataset.contentRating = contentRating;
         card.dataset.isMature = isMature ? 'true' : 'false';
+        card.tabIndex = 0;
+        card.setAttribute('role', 'link');
+        card.setAttribute('aria-label', title);
 
         let rankHtml = '';
-        if (showRank && idx < 3) rankHtml = `<div class="rank">#${idx+1}</div>`;
+        if (showRank && idx < 10) {
+          rankHtml = `<div class="rank${idx >= 3 ? ' rank-sm' : ''}">#${idx + 1}</div>`;
+        }
+        const enBadge = isEnOnly(manga) ? `<span class="badge badge-origin">EN</span>` : '';
 
         card.innerHTML = `
           ${rankHtml}
           ${isMature ? `<div class="mature-badge"><i class="fas fa-lock"></i> 18+</div>` : ''}
-          <img class="cover" src="${coverSrc}" alt="${title}" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 300%22%3E%3Crect width=%22200%22 height=%22300%22 fill=%22%23222%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23555%22 font-size=%2214%22%3ENo%20Cover%3C/text%3E%3C/svg%3E'" />
+          <div class="bookmark-indicator" title="Tersimpan di bookmark"><i class="fas fa-bookmark"></i></div>
+          <img class="cover" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.onerror=null;this.src='${COVER_PLACEHOLDER}'" />
           <div class="info">
-            <h4>${title}</h4>
+            <h4>${escapeHtml(title)}</h4>
             <div class="meta">
-              <span class="badge ${getStatusBadge(status)}">${getStatusLabel(status)}</span>
-              ${rating ? `<span class="badge badge-rating"><i class="fas fa-star rating-star"></i> ${rating.toFixed(1)}</span>` : ''}
-              <span>Ch. ${latestChapter}</span>
+              <span class="badge ${getStatusBadge(status)}">${escapeHtml(getStatusLabel(status))}</span>
+              ${ratingChip(manga)}
+              ${chapterChip(manga)}
+              ${enBadge}
               ${isMature ? `<span class="badge badge-18plus"><i class="fas fa-lock" style="font-size:0.4rem;margin-right:0.1rem;"></i> 18+</span>` : ''}
             </div>
           </div>
-          <button class="read-btn" data-id="${manga.id}">Baca</button>
+          <button class="read-btn" data-id="${escapeHtml(manga.id)}">Baca</button>
         `;
-
-        card.addEventListener('click', function(e) {
+        card.addEventListener('click', function (e) {
           if (e.target.classList.contains('read-btn')) return;
-          const id = this.dataset.mangaId;
-          const isMature = this.dataset.isMature === 'true';
-          if (isMature) handleMatureClick(id);
-          else window.location.href = `detail.html?id=${id}`;
+          openManga(manga);
         });
-
-        card.querySelector('.read-btn').addEventListener('click', function(e) {
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openManga(manga); }
+        });
+        card.querySelector('.read-btn').addEventListener('click', function (e) {
           e.stopPropagation();
-          const id = this.dataset.id;
-          const parentCard = this.closest('.manga-card');
-          const isMature = parentCard.dataset.isMature === 'true';
-          if (isMature) handleMatureClick(id);
-          else window.location.href = `detail.html?id=${id}`;
+          openManga(manga);
         });
-
         fragment.appendChild(card);
       });
       grid.appendChild(fragment);
@@ -2234,115 +2552,201 @@
 
     function renderLatestList(items) {
       latestList.innerHTML = '';
+      if (sectionStatus.latest === 'error') {
+        latestList.innerHTML = sectionErrorHtml('latest', 'Latest Update');
+        wireRetryButtons(latestList);
+        return;
+      }
       if (!items || items.length === 0) {
         latestList.innerHTML = `<p style="color:var(--fg-secondary);padding:1rem 0;font-size:0.8rem;">Tidak ada update terbaru.</p>`;
         return;
       }
       items.forEach(manga => {
         const title = getTitle(manga.attributes);
-        const cover = getCoverUrl(manga);
-        const coverSrc = cover || 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Crect width="200" height="300" fill="%23222"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" fill="%23555" font-size="14"%3ENo%20Cover%3C/text%3E%3C/svg%3E';
+        const cover = getCoverUrl(manga, '256');
+        const coverSrc = cover || COVER_PLACEHOLDER;
         const isMature = isMatureContent(getContentRating(manga));
         const latestInfo = manga._latestChapter || null;
         const latestChapter = (latestInfo && latestInfo.chapter) ? latestInfo.chapter : getLastChapter(manga);
         const updatedAt = (latestInfo && latestInfo.readableAt) ? latestInfo.readableAt : (manga.attributes?.updatedAt || manga.attributes?.createdAt);
         const origin = manga.attributes.originalLanguage || '';
         const originLabel = origin === 'ja' ? '🇯🇵' : origin === 'ko' ? '🇰🇷' : origin === 'zh' ? '🇨🇳' : '';
-
         const groupRel = manga.relationships?.find(r => r.type === 'scanlation_group');
-        const groupName = (latestInfo && latestInfo.groupName) ? latestInfo.groupName : (groupRel?.attributes?.name || 'No Group');
+        const groupName = (latestInfo && latestInfo.groupName) ? latestInfo.groupName : (groupRel?.attributes?.name || 'Tanpa grup');
 
         const item = document.createElement('div');
         item.className = 'latest-item';
+        item.tabIndex = 0;
+        item.setAttribute('role', 'link');
+        item.setAttribute('aria-label', title);
         item.innerHTML = `
-          <div class="thumb"><img src="${coverSrc}" alt="${title}" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 300%22%3E%3Crect width=%22200%22 height=%22300%22 fill=%22%23222%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23555%22 font-size=%2214%22%3ENo%20Cover%3C/text%3E%3C/svg%3E'" /></div>
+          <div class="thumb"><img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.onerror=null;this.src='${COVER_PLACEHOLDER}'" /></div>
           <div class="detail">
-            <h4>${title} ${isMature ? '🔞' : ''}</h4>
+            <h4>${escapeHtml(title)} ${isMature ? '🔞' : ''}</h4>
             <div class="meta">
-              <span>Ch. ${latestChapter}</span>
-              <span>${groupName}</span>
+              ${latestChapter ? `<span>Ch. ${escapeHtml(latestChapter)}</span>` : ''}
+              <span>${escapeHtml(groupName)}</span>
               ${originLabel ? `<span>${originLabel}</span>` : ''}
               ${isMature ? `<span class="badge badge-18plus" style="font-size:0.5rem;">18+</span>` : ''}
             </div>
-            <div class="update-time">${updatedAt ? timeAgo(updatedAt) : 'Recently'}</div>
+            <div class="update-time">${updatedAt ? escapeHtml(timeAgo(updatedAt)) : 'Baru saja'}</div>
           </div>
         `;
-        item.addEventListener('click', function() {
-          if (isMature) handleMatureClick(manga.id);
-          else window.location.href = `detail.html?id=${manga.id}`;
+        item.addEventListener('click', function () { openManga(manga); });
+        item.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openManga(manga); }
         });
         latestList.appendChild(item);
       });
     }
 
-    function renderSidebarWidget(widgetId, items, label = '') {
+    function renderSidebarWidget(widgetId, items, subFn) {
       const el = document.getElementById(widgetId);
       if (!el) return;
       el.innerHTML = '';
       if (!items || items.length === 0) {
-        el.innerHTML = `<p style="font-size:0.65rem;color:var(--fg-secondary);">No data</p>`;
+        el.innerHTML = `<p style="font-size:0.65rem;color:var(--fg-secondary);">Belum ada data</p>`;
         return;
       }
       items.slice(0, 5).forEach(manga => {
         const title = getTitle(manga.attributes);
-        const cover = getCoverUrl(manga);
-        const coverSrc = cover || 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Crect width="200" height="300" fill="%23222"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" fill="%23555" font-size="14"%3ENo%20Cover%3C/text%3E%3C/svg%3E';
+        const cover = getCoverUrl(manga, '256');
+        const coverSrc = cover || COVER_PLACEHOLDER;
         const div = document.createElement('div');
         div.className = 'item';
+        div.tabIndex = 0;
+        div.setAttribute('role', 'link');
+        div.setAttribute('aria-label', title);
+        const sub = subFn ? subFn(manga) : (manga.attributes?.status || '');
         div.innerHTML = `
-          <img src="${coverSrc}" alt="${title}" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 300%22%3E%3Crect width=%22200%22 height=%22300%22 fill=%22%23222%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23555%22 font-size=%2214%22%3ENo%20Cover%3C/text%3E%3C/svg%3E'" />
+          <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.onerror=null;this.src='${COVER_PLACEHOLDER}'" />
           <div class="info">
-            <div class="title">${title}</div>
-            <div class="sub">${label || manga.attributes.status || ''}</div>
+            <div class="title">${escapeHtml(title)}</div>
+            <div class="sub">${escapeHtml(sub)}</div>
           </div>
         `;
-        div.addEventListener('click', () => {
-          const isMature = isMatureContent(getContentRating(manga));
-          if (isMature) handleMatureClick(manga.id);
-          else window.location.href = `detail.html?id=${manga.id}`;
-        });
+        const go = () => openManga(manga);
+        div.addEventListener('click', go);
+        div.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
         el.appendChild(div);
       });
     }
 
+    // P1-3: "Lanjutkan Membaca" — localStorage 'akino-reading-history' (ditulis
+    // reader.html) atau, bila kosong, Firestore readingHistory pengguna login.
+    async function renderContinueReading() {
+      if (!continueReadingList || !continueReadingWidget) return;
+      let entries = [];
+      try {
+        const raw = localStorage.getItem('akino-reading-history');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) entries = parsed;
+        }
+      } catch (e) { entries = []; }
+      if (entries.length === 0) {
+        const user = currentUser();
+        if (user) {
+          try {
+            const profile = await getUserProfile(user.uid);
+            const hist = (profile && profile.readingHistory) || [];
+            entries = hist.map(h => ({
+              mangaId: h.mangaId, mangaTitle: h.mangaTitle,
+              coverUrl: h.coverUrl, chapterNum: h.chapterNum,
+            }));
+          } catch (e) { /* abaikan */ }
+        }
+      }
+      entries = entries.filter(e => e && (e.mangaId || e.id)).slice(0, 5);
+      if (entries.length === 0) {
+        continueReadingWidget.style.display = 'none';
+        return;
+      }
+      continueReadingWidget.style.display = '';
+      // Lengkapi cover/judul yang kosong lewat /manga ids[].
+      const needDetail = entries.filter(e => !e.coverUrl);
+      if (needDetail.length) {
+        try {
+          const data = await apiFetch('/manga', {
+            'ids[]': needDetail.map(e => e.mangaId || e.id), limit: 100,
+            'includes[]': ['cover_art'],
+          });
+          const byId = new Map((data.data || []).map(m => [m.id, m]));
+          entries.forEach(e => {
+            const m = byId.get(e.mangaId || e.id);
+            if (m) {
+              if (!e.coverUrl) e.coverUrl = getCoverUrl(m, '256');
+              if (!e.mangaTitle) e.mangaTitle = getTitle(m.attributes);
+            }
+          });
+        } catch (e) { /* tampilkan apa adanya */ }
+      }
+      continueReadingList.innerHTML = '';
+      entries.forEach(e => {
+        const id = e.mangaId || e.id;
+        const title = e.mangaTitle || e.title || 'Manga';
+        const ch = e.chapterNum || e.chapter || null;
+        const coverSrc = e.coverUrl || COVER_PLACEHOLDER;
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.tabIndex = 0;
+        div.setAttribute('role', 'link');
+        div.setAttribute('aria-label', title);
+        div.innerHTML = `
+          <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.onerror=null;this.src='${COVER_PLACEHOLDER}'" />
+          <div class="info">
+            <div class="title">${escapeHtml(title)}</div>
+            <div class="sub">${ch ? `Ch. ${escapeHtml(ch)}` : 'Lanjutkan membaca'}</div>
+          </div>
+        `;
+        const go = () => { window.location.href = `detail.html?id=${encodeURIComponent(id)}`; };
+        div.addEventListener('click', go);
+        div.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
+        continueReadingList.appendChild(div);
+      });
+    }
+
     function renderGenreGrid() {
-      const genreNames = ['Action','Adventure','Comedy','Drama','Fantasy','Romance','School','Slice of Life',
-        'Martial Arts','Magic','Supernatural','Isekai','Historical','Horror','Sci-Fi','Sports','Mecha',
-        'Psychological','Mystery'];
+      const genreNames = ['Action', 'Adventure', 'Comedy', 'Drama', 'Fantasy', 'Romance', 'School', 'Slice of Life',
+        'Martial Arts', 'Magic', 'Supernatural', 'Isekai', 'Historical', 'Horror', 'Sci-Fi', 'Sports', 'Mecha',
+        'Psychological', 'Mystery'];
       const icons = {
-        'action':'fa-fist-raised','adventure':'fa-compass','comedy':'fa-laugh','drama':'fa-theater-masks',
-        'fantasy':'fa-hat-wizard','romance':'fa-heart','school':'fa-school','slice of life':'fa-coffee',
-        'martial arts':'fa-fist-raised','magic':'fa-magic','supernatural':'fa-ghost','isekai':'fa-globe',
-        'historical':'fa-landmark','horror':'fa-skull','sci-fi':'fa-rocket','sports':'fa-basketball-ball',
-        'mecha':'fa-robot','psychological':'fa-brain','mystery':'fa-search'
+        'action': 'fa-fist-raised', 'adventure': 'fa-compass', 'comedy': 'fa-laugh', 'drama': 'fa-theater-masks',
+        'fantasy': 'fa-hat-wizard', 'romance': 'fa-heart', 'school': 'fa-school', 'slice of life': 'fa-coffee',
+        'martial arts': 'fa-fist-raised', 'magic': 'fa-magic', 'supernatural': 'fa-ghost', 'isekai': 'fa-globe',
+        'historical': 'fa-landmark', 'horror': 'fa-skull', 'sci-fi': 'fa-rocket', 'sports': 'fa-basketball-ball',
+        'mecha': 'fa-robot', 'psychological': 'fa-brain', 'mystery': 'fa-search'
       };
       genreGrid.innerHTML = '';
-      genreNames.slice(0, 16).forEach(name => {
+      genreNames.forEach(name => {
         const div = document.createElement('div');
         div.className = 'genre-item';
+        div.tabIndex = 0;
+        div.setAttribute('role', 'link');
+        div.setAttribute('aria-label', `Genre ${name}`);
         const icon = icons[name.toLowerCase()] || 'fa-tag';
-        div.innerHTML = `<i class="fas ${icon}"></i><span>${name}</span>`;
-        div.addEventListener('click', () => {
-          window.location.href = `browse.html?genre=${encodeURIComponent(name)}`;
-        });
+        div.innerHTML = `<i class="fas ${icon}"></i><span>${escapeHtml(name)}</span>`;
+        const go = () => { window.location.href = `browse.html?genre=${encodeURIComponent(name)}`; };
+        div.addEventListener('click', go);
+        div.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
         genreGrid.appendChild(div);
       });
     }
 
-    function renderHeroSlider(items) {
+    function renderHeroSlider(items, opts = {}) {
+      const preserve = !!opts.preserve;
       heroSlides.innerHTML = '';
       heroDots.innerHTML = '';
       if (!items || items.length === 0) {
-        heroSlides.innerHTML = `<div class="slide" style="background:var(--bg-card);"><div class="content"><h2>Welcome to Manga</h2><p>Loading popular manga...</p></div></div>`;
+        heroSlides.innerHTML = `<div class="slide" style="background:var(--bg-card);"><div class="content"><h2>Selamat datang di Manga</h2><p>Memuat manga populer...</p></div></div>`;
         return;
       }
       const slides = items.slice(0, 5);
       slides.forEach((manga, idx) => {
         const title = getTitle(manga.attributes);
-        const cover = getCoverUrl(manga);
-        const desc = manga.attributes?.description?.en || manga.attributes?.description?.id || 'No description.';
+        const cover = getCoverUrl(manga); // hero tetap full-size (hanya 5 gambar)
+        const desc = manga.attributes?.description?.id || manga.attributes?.description?.en || 'Belum ada deskripsi.';
         const status = manga.attributes.status || 'unknown';
-        const rating = manga.attributes?.rating?.bayesianAverage || 0;
         const genreTags = (manga.attributes.tags || []).filter(t => t.attributes?.group === 'genre').slice(0, 3);
         const isMature = isMatureContent(getContentRating(manga));
         const lastChapter = getLastChapter(manga);
@@ -2350,31 +2754,30 @@
         slide.className = 'slide';
         if (cover) slide.style.backgroundImage = `url(${cover})`;
         else slide.style.background = 'var(--bg-card)';
+        const saved = isBookmarked(manga.id);
         slide.innerHTML = `
           <div class="content">
-            <span class="badge">${getStatusLabel(status)} ${isMature ? '🔞 18+' : ''}</span>
-            <h2>${title}</h2>
-            <div class="sinopsis">${desc}</div>
+            <span class="badge">${escapeHtml(getStatusLabel(status))} ${isMature ? '🔞 18+' : ''}</span>
+            <h2>${escapeHtml(title)}</h2>
+            <div class="sinopsis">${escapeHtml(desc)}</div>
             <div class="meta">
-              ${genreTags.map(g => `<span>${g.attributes.name.en || '?'}</span>`).join('')}
-              ${rating ? `<span><i class="fas fa-star rating-star"></i> ${rating.toFixed(1)}</span>` : ''}
-              <span>Ch. ${lastChapter}</span>
+              ${genreTags.map(g => `<span>${escapeHtml(g.attributes?.name?.en || g.attributes?.name?.id || '?')}</span>`).join('')}
+              ${ratingChip(manga)}
+              ${lastChapter ? `<span>Ch. ${escapeHtml(lastChapter)}</span>` : ''}
               ${isMature ? `<span style="color:#ef4444;font-weight:600;">🔞 18+</span>` : ''}
             </div>
             <div class="actions">
-              <button class="btn-read" data-id="${manga.id}">Baca</button>
-              <button class="btn-bookmark" data-id="${manga.id}">
-                <i class="fas ${isBookmarked(manga.id) ? 'fa-bookmark' : 'fa-bookmark'}" style="margin-right:4px;"></i>
-                ${isBookmarked(manga.id) ? 'Saved' : 'Bookmark'}
+              <button class="btn-read" data-id="${escapeHtml(manga.id)}">Baca</button>
+              <button class="btn-bookmark" data-id="${escapeHtml(manga.id)}">
+                <i class="${saved ? 'fa-solid fa-bookmark' : 'fa-regular fa-bookmark'}" style="margin-right:4px;"></i>
+                <span class="bookmark-label">${saved ? 'Saved' : 'Bookmark'}</span>
               </button>
             </div>
           </div>
         `;
         slide.querySelector('.btn-read').addEventListener('click', (e) => {
           e.stopPropagation();
-          const id = manga.id;
-          if (isMature) handleMatureClick(id);
-          else window.location.href = `detail.html?id=${id}`;
+          openManga(manga);
         });
         slide.querySelector('.btn-bookmark').addEventListener('click', (e) => {
           e.stopPropagation();
@@ -2387,7 +2790,10 @@
         dot.addEventListener('click', () => goToSlide(idx));
         heroDots.appendChild(dot);
       });
-      heroIndex = 0;
+      // P1-9: auto-update jangan reset heroIndex.
+      heroIndex = preserve ? Math.min(heroIndex, slides.length - 1) : 0;
+      if (heroIndex < 0) heroIndex = 0;
+      goToSlide(heroIndex);
       startHeroAutoSlide();
     }
 
@@ -2400,103 +2806,108 @@
       heroSlides.style.transform = `translateX(-${idx * 100}%)`;
       Array.from(dots).forEach((d, i) => d.classList.toggle('active', i === idx));
     }
-
     function startHeroAutoSlide() {
       if (heroInterval) clearInterval(heroInterval);
       heroInterval = setInterval(() => {
         const total = heroSlides.children.length;
         if (total === 0) return;
-        const next = (heroIndex + 1) % total;
-        goToSlide(next);
+        goToSlide((heroIndex + 1) % total);
       }, 5000);
     }
 
-    function updateBadges(time) {
-      const formatted = time.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
-      const badgeText = `🔄 ${formatted}`;
-      [trendingUpdate, latestUpdate, popularUpdate, completedUpdate, ongoingUpdate,
-       mangaOriginUpdate, manhwaOriginUpdate, manhuaOriginUpdate].forEach(el => {
-        if (el) el.textContent = badgeText;
-      });
-    }
-
+    // ---------- Infinite scroll (P0-5): section "Jelajahi Semua" sendiri ----------
     let infiniteObserver = null;
-    let infiniteOffset = 24;
+    let infiniteOffset = 30; // limit fetch utama
     let infiniteTotal = 0;
     let infiniteHasMore = true;
     let infiniteIsFetching = false;
+    let infiniteSetupDone = false;
 
-    function setupInfiniteScroll() {
-      if (infiniteObserver) infiniteObserver.disconnect();
+    function setupInfiniteScrollOnce() {
+      if (infiniteSetupDone) return; // P0-5: hanya sekali; refresh tidak reset state.
+      infiniteSetupDone = true;
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', () => loadMoreManga());
+      }
       infiniteObserver = new IntersectionObserver((entries) => {
         if (entries[0].isIntersecting && infiniteHasMore && !infiniteIsFetching) {
           loadMoreManga();
         }
       }, { threshold: 0.1 });
       infiniteObserver.observe(infiniteTrigger);
-      infiniteOffset = 24;
-      infiniteTotal = 0;
-      infiniteHasMore = true;
-      infiniteIsFetching = false;
-      infiniteTrigger.innerHTML = '<div class="spinner"></div><span>Load more...</span>';
+    }
+
+    function setInfiniteTrigger(state, text) {
+      if (!infiniteTrigger) return;
+      if (state === 'loading') {
+        infiniteTrigger.classList.add('loading');
+        if (loadMoreBtn) loadMoreBtn.style.display = 'none';
+      } else if (state === 'done') {
+        infiniteTrigger.classList.remove('loading');
+        infiniteTrigger.innerHTML = '<span>Tidak ada lagi.</span>';
+        if (infiniteObserver) { infiniteObserver.disconnect(); infiniteObserver = null; }
+      } else {
+        infiniteTrigger.classList.remove('loading');
+        if (loadMoreBtn) {
+          loadMoreBtn.style.display = '';
+          loadMoreBtn.textContent = text || 'Muat lebih banyak...';
+        }
+      }
     }
 
     async function loadMoreManga() {
       if (infiniteIsFetching || !infiniteHasMore) return;
       infiniteIsFetching = true;
-      infiniteTrigger.classList.add('loading');
+      setInfiniteTrigger('loading');
       try {
-        const contentRating = getContentRatingParams();
-        const params = {
-          limit: 24,
-          offset: infiniteOffset,
-          'availableTranslatedLanguage[]': ['id'],
-          'includes[]': ['cover_art', 'artist', 'author'],
-          order: { latestUploadedChapter: 'desc' },
-          'contentRating[]': contentRating,
-        };
-        const data = await apiFetch('/manga', params);
+        const data = await apiFetch('/manga', mangaListParams({ limit: 24, offset: infiniteOffset }));
         const items = data.data || [];
         infiniteTotal = data.total || 0;
         if (items.length > 0) {
-          renderMangaGrid('trendingGrid', items, false, true);
+          attachFreshness(items, lastFreshnessMap);
+          await attachRatings([items]);
+          renderMangaGrid('exploreGrid', items, false, true);
           infiniteOffset += items.length;
+          setSectionBadge('explore', items);
         }
-        infiniteHasMore = infiniteOffset < infiniteTotal;
-        if (!infiniteHasMore) {
-          infiniteTrigger.innerHTML = '<span>Tidak ada lagi.</span>';
-          if (infiniteObserver) {
-            infiniteObserver.disconnect();
-            infiniteObserver = null;
-          }
-        }
+        infiniteHasMore = infiniteOffset < infiniteTotal && items.length > 0;
+        if (!infiniteHasMore) setInfiniteTrigger('done');
+        else setInfiniteTrigger('idle');
       } catch (err) {
         console.error('Load more error:', err);
         showToast('Gagal memuat lebih banyak', 'fa-exclamation-triangle');
+        setInfiniteTrigger('idle', 'Coba lagi');
       } finally {
         infiniteIsFetching = false;
         infiniteTrigger.classList.remove('loading');
       }
     }
 
+    // ---------- Search (P1-10) ----------
     let searchTimeout;
+    let searchController = null;
+    let searchReqId = 0;
 
     async function doSearch() {
       const query = searchInput.value.trim();
+      const myId = ++searchReqId;
+      if (searchController) { try { searchController.abort(); } catch (e) { /* abaikan */ } }
       if (!query) {
         searchResults.innerHTML = '<p style="color:var(--fg-secondary);font-size:0.75rem;">Ketik untuk mencari...</p>';
         return;
       }
+      const controller = new AbortController();
+      searchController = controller;
       try {
-        const params = {
-          title: query,
-          limit: 10,
+        const data = await apiFetch('/manga', {
+          title: query, limit: 10,
           'availableTranslatedLanguage[]': ['id'],
           'includes[]': ['cover_art'],
           'contentRating[]': getContentRatingParams(),
-        };
-        const data = await apiFetch('/manga', params);
+        }, { signal: controller.signal, noCache: true });
+        if (myId !== searchReqId) return; // abaikan respons basi
         const items = data.data || [];
+        attachFreshness(items, lastFreshnessMap);
         searchResults.innerHTML = '';
         if (items.length === 0) {
           searchResults.innerHTML = '<p style="color:var(--fg-secondary);font-size:0.75rem;">Tidak ditemukan.</p>';
@@ -2504,48 +2915,57 @@
         }
         items.forEach(manga => {
           const title = getTitle(manga.attributes);
-          const cover = getCoverUrl(manga);
+          const cover = getCoverUrl(manga, '256');
           const isMature = isMatureContent(getContentRating(manga));
-          const coverSrc = cover || 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Crect width="200" height="300" fill="%23222"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" fill="%23555" font-size="14"%3ENo%20Cover%3C/text%3E%3C/svg%3E';
+          const coverSrc = cover || COVER_PLACEHOLDER;
+          const ch = getLastChapter(manga);
+          const when = manga.attributes?.updatedAt ? timeAgo(manga.attributes.updatedAt) : '';
           const div = document.createElement('div');
           div.className = 'result-item';
+          div.tabIndex = 0;
+          div.setAttribute('role', 'link');
+          div.setAttribute('aria-label', title);
           div.innerHTML = `
-            <img src="${coverSrc}" alt="${title}" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 300%22%3E%3Crect width=%22200%22 height=%22300%22 fill=%22%23222%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23555%22 font-size=%2214%22%3ENo%20Cover%3C/text%3E%3C/svg%3E'" />
+            <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.onerror=null;this.src='${COVER_PLACEHOLDER}'" />
             <div class="info">
-              <h4>${title} ${isMature ? '🔞' : ''}</h4>
-              <span>${getStatusLabel(manga.attributes.status)} ${isMature ? '· 18+' : ''}</span>
+              <h4>${escapeHtml(title)} ${isMature ? '🔞' : ''}</h4>
+              <span>${escapeHtml(getStatusLabel(manga.attributes.status))} ${isMature ? '· 18+' : ''}${ch ? ` · Ch. ${escapeHtml(ch)}` : ''}${when ? ` · ${escapeHtml(when)}` : ''}</span>
             </div>
           `;
-          div.addEventListener('click', () => {
+          const go = () => {
             searchOverlay.classList.remove('open');
-            if (isMature) handleMatureClick(manga.id);
-            else window.location.href = `detail.html?id=${manga.id}`;
-          });
+            openManga(manga);
+          };
+          div.addEventListener('click', go);
+          div.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
           searchResults.appendChild(div);
         });
+        // browse.html membaca param q (bukan title).
+        const seeAll = document.createElement('a');
+        seeAll.className = 'search-see-all';
+        seeAll.href = `browse.html?q=${encodeURIComponent(query)}`;
+        seeAll.textContent = `Lihat semua hasil untuk "${query}"`;
+        searchResults.appendChild(seeAll);
       } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        if (myId !== searchReqId) return;
         console.error(err);
         searchResults.innerHTML = '<p style="color:var(--fg-secondary);font-size:0.75rem;">Gagal mencari.</p>';
       }
     }
 
+    // ---------- UI wiring ----------
     window.addEventListener('scroll', () => {
-      if (window.scrollY > 300) {
-        scrollTopBtn.classList.add('visible');
-      } else {
-        scrollTopBtn.classList.remove('visible');
-      }
+      if (window.scrollY > 300) scrollTopBtn.classList.add('visible');
+      else scrollTopBtn.classList.remove('visible');
     });
-    scrollTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    scrollTopBtn.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
     const bottomNavItems = document.querySelectorAll('.bottom-nav .nav-item');
     bottomNavItems.forEach(item => {
       item.addEventListener('click', () => {
         bottomNavItems.forEach(i => i.classList.remove('active'));
         item.classList.add('active');
-
         const targetId = item.dataset.target;
         const targetEl = document.getElementById(targetId);
         if (targetEl) {
@@ -2566,9 +2986,7 @@
           const el = document.getElementById(id);
           if (el) {
             const rect = el.getBoundingClientRect();
-            if (rect.top <= 100) {
-              activeId = id;
-            }
+            if (rect.top <= 100) activeId = id;
           }
         });
         bottomNavItems.forEach(item => {
@@ -2582,12 +3000,14 @@
       const isLight = document.body.classList.contains('light-theme');
       const icon = themeToggle.querySelector('i');
       icon.className = isLight ? 'fas fa-sun' : 'fas fa-moon';
-      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      try { localStorage.setItem('theme', isLight ? 'light' : 'dark'); } catch (e) { /* abaikan */ }
     });
-    if (localStorage.getItem('theme') === 'light') {
-      document.body.classList.add('light-theme');
-      themeToggle.querySelector('i').className = 'fas fa-sun';
-    }
+    try {
+      if (localStorage.getItem('theme') === 'light') {
+        document.body.classList.add('light-theme');
+        themeToggle.querySelector('i').className = 'fas fa-sun';
+      }
+    } catch (e) { /* abaikan */ }
 
     hamburger.addEventListener('click', () => {
       hamburger.classList.toggle('active');
@@ -2609,31 +3029,32 @@
     searchOverlay.addEventListener('click', (e) => {
       if (e.target === searchOverlay) searchOverlay.classList.remove('open');
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && searchOverlay.classList.contains('open')) {
+        searchOverlay.classList.remove('open');
+      }
+    });
     searchInput.addEventListener('input', () => {
       clearTimeout(searchTimeout);
       searchTimeout = setTimeout(doSearch, 400);
-    });
-
-    document.querySelectorAll('#bookmarkLink, #bookmarkLinkMobile').forEach(el => {
-      el.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (currentUserBookmarks.length === 0) {
-          showToast('Belum ada bookmark.', 'fa-info-circle');
-          return;
-        }
-        window.location.href = `detail.html?id=${currentUserBookmarks[0]}`;
-      });
     });
 
     window.addEventListener('scroll', () => {
       navbar.classList.toggle('scrolled', window.scrollY > 20);
     });
 
-    matureToggleBtn.disabled = true;
-    matureToggleLabel.textContent = '18+ ';
+    // P1-11: tombol mature aktif langsung (tidak menunggu auth selesai).
+    if (matureToggleBtn) {
+      matureToggleBtn.disabled = false;
+      matureToggleBtn.addEventListener('click', toggleMature);
+    }
+    updateMatureLabel();
 
-    fetchAllSections();
-    console.log('📚 Manga App Ready with Auto-Update every 5 min');
+    // P2: footer tahun berjalan.
+    const footerYear = document.getElementById('footerYear');
+    if (footerYear) footerYear.textContent = String(new Date().getFullYear());
+
+    console.log('📚 Manga App Ready v4.8.4 — auto-update 5 mnt (skip bila hidden)');
   </script>
 
   <script>
@@ -2647,27 +3068,39 @@
   </script>
 
   <script>
-  // 🔥 Force update service worker
+  // Service worker update: beri tahu pengguna, JANGAN paksa reload.
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.getRegistration().then(reg => {
-      if (reg) {
-        reg.update();
-        reg.addEventListener('updatefound', () => {
-          const newSW = reg.installing;
-          newSW.addEventListener('statechange', () => {
-            if (newSW.state === 'installed') {
-              newSW.postMessage('skipWaiting');
-              // Refresh halaman setelah update
-              setTimeout(() => {
-                window.location.reload();
-              }, 800);
-            }
-          });
+      if (!reg) return;
+      reg.update();
+      reg.addEventListener('updatefound', () => {
+        const newSW = reg.installing;
+        if (!newSW) return;
+        newSW.addEventListener('statechange', () => {
+          if (newSW.state === 'installed' && navigator.serviceWorker.controller) {
+            newSW.postMessage('skipWaiting');
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            const icon = document.createElement('i');
+            icon.className = 'fas fa-sync-alt';
+            const label = document.createElement('span');
+            label.textContent = 'Versi baru tersedia. ';
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = 'Muat Ulang';
+            btn.style.cssText = 'color:var(--accent);font-weight:700;font-size:0.8rem;text-decoration:underline;';
+            btn.addEventListener('click', () => window.location.reload());
+            toast.append(icon, label, btn);
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 10000);
+          }
         });
-      }
+      });
     });
   }
 </script>
-  <script src="jastip-cta.js?v=4.8.3"></script>
+  <script src="jastip-cta.js?v=4.8.4"></script>
 </body>
 </html>

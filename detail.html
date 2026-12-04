@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
   <title>Detail Manga – Akino Store</title>
   <meta name="description" content="Detail manga, sinopsis, daftar chapter, dan komentar." />
-  <link rel="manifest" href="/manifest.json?v=4.6" />
+  <link rel="manifest" href="/manifest.json?v=4.8.4" />
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -32,7 +32,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.6"></script>
+  <script src="firebase-init.js?v=4.8.4"></script>
   <style>
     :root {
       --bg-primary: #0f0f0f;
@@ -892,8 +892,8 @@
     }
   </style>
   <link rel="stylesheet" href="jastip-cta.css">
-  <link rel="stylesheet" href="assets/site.css?v=3">
-  <script src="assets/theme-sync.js?v=1" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=4.8.4">
+  <script src="assets/theme-sync.js?v=4.8.4" defer></script>
 </head>
 <body>
 
@@ -1730,6 +1730,16 @@
       }
     }
 
+    // Escape data user sebelum disisipkan ke innerHTML (cegah XSS via komentar/balasan).
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function renderCommentsWithReplies(comments) {
       commentList.innerHTML = '';
       commentCount.textContent = `(${comments.length})`;
@@ -1755,7 +1765,7 @@
 
         let avatarHtml = '';
         if (comment.photoURL) {
-          avatarHtml = `<img src="${comment.photoURL}" alt="Avatar" class="avatar" />`;
+          avatarHtml = `<img src="${escapeHtml(comment.photoURL)}" alt="Avatar" class="avatar" />`;
         } else {
           avatarHtml = `<div class="avatar-placeholder"><i class="fas fa-user"></i></div>`;
         }
@@ -1764,14 +1774,14 @@
           <div class="comment-header">
             <span class="comment-name">
               ${avatarHtml}
-              <span>${comment.name || 'Anonymous'}</span>
+              <span>${escapeHtml(comment.name || 'Anonymous')}</span>
             </span>
             <div style="display:flex;align-items:center;gap:0.5rem;">
               <span class="comment-time">${time}</span>
               ${isOwner ? `<button class="delete-btn" data-id="${comment.id}" title="Hapus komentar" style="background:none;border:none;color:var(--fg-muted);cursor:pointer;font-size:0.7rem;"><i class="fas fa-trash-alt"></i></button>` : ''}
             </div>
           </div>
-          <div class="comment-text">${comment.text}</div>
+          <div class="comment-text">${escapeHtml(comment.text)}</div>
           <div class="comment-actions">
             <button class="reply-toggle" data-id="${comment.id}"><i class="fas fa-reply"></i> Balas</button>
           </div>
@@ -1786,7 +1796,7 @@
               const replyTime = reply.createdAt?.toDate ? formatDate(reply.createdAt.toDate()) : 'Baru saja';
               let replyAvatar = '';
               if (reply.photoURL) {
-                replyAvatar = `<img src="${reply.photoURL}" alt="Avatar" class="avatar" />`;
+                replyAvatar = `<img src="${escapeHtml(reply.photoURL)}" alt="Avatar" class="avatar" />`;
               } else {
                 replyAvatar = `<div class="avatar-placeholder"><i class="fas fa-user"></i></div>`;
               }
@@ -1795,14 +1805,14 @@
                   <div class="reply-header">
                     <span class="reply-name">
                       ${replyAvatar}
-                      <span>${reply.name || 'Anonymous'}</span>
+                      <span>${escapeHtml(reply.name || 'Anonymous')}</span>
                     </span>
                     <div style="display:flex;align-items:center;gap:0.5rem;">
                       <span class="reply-time">${replyTime}</span>
                       ${isReplyOwner ? `<button class="delete-btn" data-id="${reply.id}" title="Hapus balasan" style="background:none;border:none;color:var(--fg-muted);cursor:pointer;font-size:0.6rem;"><i class="fas fa-trash-alt"></i></button>` : ''}
                     </div>
                   </div>
-                  <div class="reply-text">${reply.text}</div>
+                  <div class="reply-text">${escapeHtml(reply.text)}</div>
                 </div>
               `;
             }).join('')}
@@ -1954,6 +1964,6 @@
     });
   }
 </script>
-  <script src="jastip-cta.js?v=4.8.3"></script>
+  <script src="jastip-cta.js?v=4.8.4"></script>
 </body>
 </html>
