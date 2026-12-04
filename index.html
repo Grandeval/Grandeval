@@ -9,7 +9,7 @@
   <meta name="keywords" content="jasa digital, game, CPM, sosial media, design, Car Parking Multiplayer, jastip, titip jual, baca manga, novel, Akino Store, akinoch">
   <link rel="canonical" href="https://akinoch.my.id/">
 
-  <link rel="manifest" href="/manifest.json?v=4.7">
+  <link rel="manifest" href="/manifest.json?v=4.8">
   <meta name="theme-color" content="#3B82F6">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -59,19 +59,34 @@
 
   <style>
     :root {
-      --bg: #07070d;
+      /* ---- Design tokens: warna identitas (dark #101114, lime #c9f84a) ---- */
+      --bg: #101114;
       --bg-card: rgba(255,255,255,0.04);
       --bg-card-hover: rgba(255,255,255,0.08);
-      --bg-elevated: #0e0e18;
+      --bg-elevated: #181a1f;
       --fg: #f0f0f5;
       --fg-dim: #c0c0d0;
       --muted: #7a7a90;
       --muted-light: #a0a0b8;
-      --accent: #FFDD57;
-      --accent-dim: rgba(255,221,87,0.12);
-      --accent-glow: rgba(255,221,87,0.15);
+      --accent: #c9f84a;
+      --accent-2: #a8d92e;
+      --accent-text: #c9f84a;
+      --accent-dim: rgba(201,248,74,0.12);
+      --accent-glow: rgba(201,248,74,0.15);
       --border: rgba(255,255,255,0.06);
       --border-hover: rgba(255,255,255,0.12);
+      /* ---- Skala spacing & tipografi (ritme section seragam) ---- */
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.5rem;
+      --space-6: 2rem;
+      --space-7: 2.5rem;
+      --space-8: 3rem;
+      --container: 1120px;
+      --section-pad: 3rem;
+      --text-h2: clamp(1.5rem, 3.2vw, 2.1rem);
       --radius: 16px;
       --radius-sm: 10px;
       --radius-lg: 20px;
@@ -79,8 +94,8 @@
       --font-body: 'DM Sans', sans-serif;
       --shadow-card: 0 8px 32px rgba(0,0,0,0.3);
       --shadow-hover: 0 16px 48px rgba(0,0,0,0.5);
-      --nav-bg: rgba(7,7,13,0.6);
-      --nav-scrolled: rgba(7,7,13,0.92);
+      --nav-bg: rgba(16,17,20,0.6);
+      --nav-scrolled: rgba(16,17,20,0.92);
       --transition: 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
     }
     body.light-theme {
@@ -92,6 +107,11 @@
       --fg-dim: #3a3a4a;
       --muted: #5a5a70;
       --muted-light: #7a7a90;
+      --accent: #c9f84a;
+      --accent-2: #a8d92e;
+      --accent-text: #5f7d06;
+      --accent-dim: rgba(95,125,6,0.12);
+      --accent-glow: rgba(95,125,6,0.15);
       --border: rgba(0,0,0,0.08);
       --border-hover: rgba(0,0,0,0.14);
       --shadow-card: 0 8px 32px rgba(0,0,0,0.08);
@@ -130,7 +150,7 @@
     .navbar.scrolled { background:var(--nav-scrolled); box-shadow:0 4px 30px rgba(0,0,0,0.2); }
     .nav-brand {
       font-family:var(--font-display); font-size:1.25rem; font-weight:700;
-      color:var(--accent); letter-spacing:-0.3px;
+      color:var(--accent-text); letter-spacing:-0.3px;
       display:flex; align-items:center; gap:0.4rem;
     }
     .nav-brand i { font-size:1rem; opacity:0.7; }
@@ -142,7 +162,7 @@
       display:flex; align-items:center; justify-content:center;
       font-size:0.9rem; transition:all 0.25s ease;
     }
-    .theme-toggle:hover { color:var(--accent); border-color:var(--accent); background:var(--accent-dim); }
+    .theme-toggle:hover { color:var(--accent-text); border-color:var(--accent-text); background:var(--accent-dim); }
     .menu-toggle {
       display:none; background:var(--bg-card); border:1px solid var(--border);
       color:var(--fg); font-size:1.2rem; cursor:pointer;
@@ -163,23 +183,23 @@
     .nav-links a:hover, .nav-links a.active {
       color:var(--fg); background:var(--bg-card);
     }
-    .nav-links a.active { color:var(--accent); background:var(--accent-dim); }
+    .nav-links a.active { color:var(--accent-text); background:var(--accent-dim); }
     /* ⭐ Highlight menu Jastip di navbar */
     .nav-links a.nav-jastip {
-      color:var(--accent);
+      color:var(--accent-text);
       background:var(--accent-dim);
-      border:1px solid rgba(255,221,87,0.2);
+      border:1px solid rgba(201,248,74,0.2);
     }
     .nav-links a.nav-jastip:hover {
       background:var(--accent);
-      color:#0a0a0f;
+      color:#101114;
       border-color:var(--accent);
     }
     .dropdown { position:relative; }
     .dropdown-menu {
       display:none; position:absolute; top:calc(100% + 6px); left:50%;
       transform:translateX(-50%);
-      background:rgba(15,15,25,0.96); backdrop-filter:blur(20px);
+      background:rgba(16,17,20,0.96); backdrop-filter:blur(20px);
       -webkit-backdrop-filter:blur(20px);
       border:1px solid var(--border); border-radius:var(--radius);
       min-width:220px; padding:0.4rem;
@@ -193,7 +213,7 @@
       font-size:0.82rem; white-space:nowrap;
       color:var(--muted); transition:all var(--transition);
     }
-    .dropdown-menu a:hover { background:var(--accent-dim); color:var(--accent); }
+    .dropdown-menu a:hover { background:var(--accent-dim); color:var(--accent-text); }
     @keyframes fadeDown {
       from { opacity:0; transform:translateX(-50%) translateY(-6px); }
       to { opacity:1; transform:translateX(-50%) translateY(0); }
@@ -202,19 +222,19 @@
     .hero {
       position:relative; display:flex; flex-direction:column;
       justify-content:center; align-items:center;
-      min-height:100vh; min-height:100svh; text-align:center;
-      padding:6.5rem 1.5rem 2.5rem;
+      min-height:min(100vh, 720px); min-height:min(100svh, 720px); text-align:center;
+      padding:6.5rem 1.5rem 3rem;
       overflow:hidden;
     }
     .hero::before {
       content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
       background:
-        radial-gradient(640px 320px at 50% -8%, rgba(255,221,87,0.10), transparent 70%),
+        radial-gradient(640px 320px at 50% -8%, rgba(201,248,74,0.10), transparent 70%),
         radial-gradient(480px 300px at 85% 30%, rgba(124,58,237,0.08), transparent 70%);
     }
     body.light-theme .hero::before {
       background:
-        radial-gradient(640px 320px at 50% -8%, rgba(154,103,0,0.10), transparent 70%),
+        radial-gradient(640px 320px at 50% -8%, rgba(95,125,6,0.10), transparent 70%),
         radial-gradient(480px 300px at 85% 30%, rgba(124,58,237,0.06), transparent 70%);
     }
     .hero-canvas {
@@ -227,8 +247,8 @@
     .hero-badge {
       display:inline-flex; align-items:center; gap:0.5rem;
       padding:0.3rem 1rem; border-radius:50px;
-      background:var(--accent-dim); border:1px solid rgba(255,221,87,0.15);
-      font-size:0.75rem; font-weight:500; color:var(--accent);
+      background:var(--accent-dim); border:1px solid rgba(201,248,74,0.15);
+      font-size:0.75rem; font-weight:500; color:var(--accent-text);
       margin-bottom:1.25rem; animation:fadeIn 1s ease;
       letter-spacing:0.5px;
     }
@@ -239,7 +259,14 @@
       letter-spacing:-1.5px; margin-bottom:0.75rem;
     }
     .hero h1 .accent {
-      background:linear-gradient(135deg, #FFDD57, #FFA726);
+      background:linear-gradient(135deg, #c9f84a, #a8d92e);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    /* Gradien teks lime tidak terbaca di tema terang — pakai zaitun gelap */
+    body.light-theme .hero h1 .accent,
+    body.light-theme .jastip-header h2 .accent {
+      background:linear-gradient(135deg, #5f7d06, #3f5503);
       -webkit-background-clip:text; -webkit-text-fill-color:transparent;
       background-clip:text;
     }
@@ -256,7 +283,7 @@
     .stat-number {
       font-family:var(--font-display);
       font-size:1.6rem; font-weight:700;
-      color:var(--accent); display:block; line-height:1.2;
+      color:var(--accent-text); display:block; line-height:1.2;
     }
     .stat-label { font-size:0.7rem; color:var(--muted); letter-spacing:0.5px; }
 
@@ -266,6 +293,7 @@
     }
     .btn {
       display:inline-flex; align-items:center; gap:0.5rem;
+      min-height:44px;
       padding:0.7rem 1.5rem; border-radius:var(--radius-sm);
       font-family:var(--font-body); font-size:0.85rem;
       font-weight:600; text-decoration:none; cursor:pointer;
@@ -274,11 +302,11 @@
     }
     .btn:disabled { opacity:0.5; cursor:not-allowed; transform:none !important; }
     .btn-primary {
-      background:linear-gradient(145deg, #FFDD57, #f5c842);
-      color:#0a0a0f; box-shadow:0 4px 20px rgba(255,221,87,0.2);
+      background:linear-gradient(145deg, #c9f84a, #b5e33c);
+      color:#101114; box-shadow:0 4px 20px rgba(201,248,74,0.2);
     }
     .btn-primary:hover:not(:disabled) {
-      transform:translateY(-3px); box-shadow:0 8px 32px rgba(255,221,87,0.35);
+      transform:translateY(-3px); box-shadow:0 8px 32px rgba(201,248,74,0.35);
     }
     .btn-primary:active:not(:disabled) { transform:scale(0.97); }
     .btn-large { padding:0.9rem 2rem; font-size:1rem; }
@@ -287,20 +315,20 @@
       border:1px solid var(--border);
     }
     .btn-outline:hover {
-      border-color:var(--accent); color:var(--accent);
+      border-color:var(--accent-text); color:var(--accent-text);
       background:var(--accent-dim); transform:translateY(-2px);
     }
     /* Tombol Jastip — versi highlight kuning */
     .btn-jastip-outline {
-      background:var(--accent-dim); color:var(--accent);
-      border:1px solid rgba(255,221,87,0.3);
+      background:var(--accent-dim); color:var(--accent-text);
+      border:1px solid rgba(201,248,74,0.3);
       font-weight:600;
     }
     .btn-jastip-outline:hover {
-      background:var(--accent); color:#0a0a0f;
+      background:var(--accent); color:#101114;
       border-color:var(--accent);
       transform:translateY(-3px);
-      box-shadow:0 8px 28px rgba(255,221,87,0.3);
+      box-shadow:0 8px 28px rgba(201,248,74,0.3);
     }
     .btn-download {
       background:linear-gradient(135deg, #7C3AED, #6D28D9);
@@ -324,6 +352,45 @@
     }
     .btn-install i { color:#fff; }
 
+    /* ============================================
+       TRUST STRIP — bukti tepat di bawah hero
+       (angka sudah ada di situs: rating 4.9, 120 ulasan, 1000+ pelanggan)
+       ============================================ */
+    .trust-strip {
+      position:relative; z-index:2;
+      border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+      background:var(--bg-card);
+    }
+    .trust-strip-inner {
+      max-width:var(--container); margin:0 auto;
+      display:grid; grid-template-columns:repeat(3, 1fr);
+      padding:0 1.25rem;
+    }
+    .trust-item {
+      display:flex; flex-direction:column; align-items:center; gap:0.15rem;
+      padding:1.25rem 0.75rem; text-align:center;
+    }
+    .trust-item + .trust-item { border-left:1px solid var(--border); }
+    .trust-num {
+      font-family:var(--font-display);
+      font-size:1.5rem; font-weight:700; color:var(--accent-text);
+      display:inline-flex; align-items:center; gap:0.35rem; line-height:1.2;
+    }
+    .trust-num .fa-star { font-size:0.95rem; }
+    .trust-label { font-size:0.72rem; color:var(--muted); letter-spacing:0.4px; }
+    @media (max-width:480px) {
+      .trust-num { font-size:1.15rem; }
+      .trust-label { font-size:0.65rem; }
+      .trust-item { padding:1rem 0.4rem; }
+    }
+
+    .hero-install {
+      margin-top:1.2rem; width:100%;
+      display:flex; flex-direction:column; align-items:center; gap:0.6rem;
+    }
+    .hero-install-note { font-size:0.7rem; color:var(--muted); }
+
     .promo-banner {
       position:relative; z-index:2;
       max-width:560px; margin:0 auto 1.75rem;
@@ -335,44 +402,45 @@
       display:flex; align-items:center; justify-content:center;
       gap:0.8rem; flex-wrap:wrap;
       padding:0.85rem 1.8rem;
-      background:linear-gradient(135deg, rgba(255,221,87,0.08), rgba(255,167,38,0.04));
-      border:1px solid rgba(255,221,87,0.2);
+      background:linear-gradient(135deg, rgba(201,248,74,0.08), rgba(168,217,46,0.04));
+      border:1px solid rgba(201,248,74,0.2);
       border-radius:14px; text-decoration:none; color:var(--fg);
       font-family:var(--font-display); font-size:0.95rem; font-weight:600;
       transition:all var(--transition);
-      box-shadow:0 4px 30px rgba(255,221,87,0.05);
+      box-shadow:0 4px 30px rgba(201,248,74,0.05);
     }
     .promo-banner a:hover {
-      border-color:var(--accent);
-      box-shadow:0 8px 40px rgba(255,221,87,0.15);
+      border-color:var(--accent-text);
+      box-shadow:0 8px 40px rgba(201,248,74,0.15);
       transform:translateY(-3px);
-      background:linear-gradient(135deg, rgba(255,221,87,0.14), rgba(255,167,38,0.08));
+      background:linear-gradient(135deg, rgba(201,248,74,0.14), rgba(168,217,46,0.08));
     }
     .promo-banner a .promo-icon {
       width:36px; height:36px; border-radius:10px;
-      background:var(--accent); color:#0a0a0f;
+      background:var(--accent); color:#101114;
       display:flex; align-items:center; justify-content:center;
       font-size:0.95rem; flex-shrink:0;
     }
-    .promo-banner a .promo-text span { color:var(--accent); font-weight:700; }
+    .promo-banner a .promo-text span { color:var(--accent-text); font-weight:700; }
     .promo-banner a .promo-arrow {
-      color:var(--accent); font-size:0.75rem;
+      color:var(--accent-text); font-size:0.75rem;
       transition:transform 0.3s ease;
     }
     .promo-banner a:hover .promo-arrow { transform:translateX(5px); }
 
     .services-section {
-      max-width:1100px; margin:1rem auto 3rem;
-      padding:0 1.5rem; position:relative; z-index:2;
+      max-width:var(--container); margin:0 auto;
+      padding:var(--section-pad) 1.25rem; position:relative; z-index:2;
     }
     .section-label { text-align:center; margin-bottom:2rem; }
-    .section-label span {
+    /* Hanya kicker langsung (bukan span di dalam h2) yang bergaya label */
+    .section-label > span {
       display:inline-flex; align-items:center; gap:0.5rem;
-      font-size:0.7rem; font-weight:600; color:var(--accent);
+      font-size:0.7rem; font-weight:600; color:var(--accent-text);
       text-transform:uppercase; letter-spacing:2px;
     }
-    .section-label span::before {
-      content:''; width:18px; height:1.5px; background:var(--accent);
+    .section-label > span::before {
+      content:''; width:18px; height:1.5px; background:var(--accent-text);
     }
     .section-label h2 {
       font-family:var(--font-display);
@@ -383,7 +451,7 @@
     .section-label h2::after {
       content:''; display:block; width:48px; height:3px;
       margin:0.7rem auto 0;
-      background:linear-gradient(135deg, #FFDD57, #FFA726);
+      background:linear-gradient(135deg, #c9f84a, #a8d92e);
       border-radius:3px;
     }
     /* ⭐ Services grid responsive — auto-fit, biar tidak cramped di tablet */
@@ -401,23 +469,23 @@
     }
     .service-card:hover {
       transform:translateY(-6px);
-      border-color:var(--accent);
+      border-color:var(--accent-text);
       background:var(--bg-card-hover);
       box-shadow:var(--shadow-hover);
     }
     .service-card.jastip-card .badge-new {
       position:absolute; top:-8px; right:12px;
-      background:linear-gradient(135deg, #FFDD57, #FFA726);
-      color:#0a0a0f;
+      background:linear-gradient(135deg, #c9f84a, #a8d92e);
+      color:#101114;
       font-size:0.6rem; font-weight:700;
       padding:0.15rem 0.55rem;
       border-radius:50px;
       letter-spacing:0.5px;
-      box-shadow:0 4px 12px rgba(255,221,87,0.35);
+      box-shadow:0 4px 12px rgba(201,248,74,0.35);
     }
     .service-icon {
       width:64px; height:64px; border-radius:16px;
-      background:var(--accent-dim); color:var(--accent);
+      background:var(--accent-dim); color:var(--accent-text);
       display:flex; align-items:center; justify-content:center;
       font-size:1.6rem; margin:0 auto 0.8rem;
       transition:transform var(--transition);
@@ -434,24 +502,24 @@
        ============================================ */
     .jastip-section {
       position:relative; z-index:2;
-      max-width:1100px; margin:2rem auto 3rem;
-      padding:0 1.5rem;
+      max-width:var(--container); margin:0 auto;
+      padding:var(--section-pad) 1.25rem;
     }
     .jastip-hero-card {
-      background:linear-gradient(145deg, rgba(255,221,87,0.06), rgba(255,167,38,0.02));
-      border:1px solid rgba(255,221,87,0.18);
+      background:linear-gradient(145deg, rgba(201,248,74,0.06), rgba(168,217,46,0.02));
+      border:1px solid rgba(201,248,74,0.18);
       border-radius:var(--radius-lg);
       padding:2.5rem 2rem;
       position:relative;
       overflow:hidden;
-      box-shadow:0 8px 40px rgba(255,221,87,0.06);
+      box-shadow:0 8px 40px rgba(201,248,74,0.06);
     }
     .jastip-hero-card::before {
       content:'';
       position:absolute;
       top:-50%; right:-10%;
       width:400px; height:400px;
-      background:radial-gradient(circle, rgba(255,221,87,0.08) 0%, transparent 70%);
+      background:radial-gradient(circle, rgba(201,248,74,0.08) 0%, transparent 70%);
       pointer-events:none;
     }
     .jastip-header {
@@ -464,7 +532,7 @@
       display:inline-flex; align-items:center; gap:0.5rem;
       padding:0.3rem 1rem;
       background:var(--accent);
-      color:#0a0a0f;
+      color:#101114;
       border-radius:50px;
       font-size:0.7rem;
       font-weight:700;
@@ -481,7 +549,7 @@
       line-height:1.2;
     }
     .jastip-header h2 .accent {
-      background:linear-gradient(135deg, #FFDD57, #FFA726);
+      background:linear-gradient(135deg, #c9f84a, #a8d92e);
       -webkit-background-clip:text; -webkit-text-fill-color:transparent;
       background-clip:text;
     }
@@ -510,15 +578,15 @@
       transition:all var(--transition);
     }
     .j-benefit:hover {
-      border-color:rgba(255,221,87,0.3);
-      background:rgba(255,221,87,0.04);
+      border-color:rgba(201,248,74,0.3);
+      background:rgba(201,248,74,0.04);
       transform:translateY(-3px);
     }
     .j-benefit .jb-icon {
       width:44px; height:44px;
       border-radius:12px;
       background:var(--accent-dim);
-      color:var(--accent);
+      color:var(--accent-text);
       display:flex; align-items:center; justify-content:center;
       font-size:1.1rem;
       margin:0 auto 0.6rem;
@@ -543,8 +611,8 @@
       flex-wrap:wrap;
       margin-bottom:1.5rem;
       padding:1rem;
-      background:rgba(255,221,87,0.05);
-      border:1px dashed rgba(255,221,87,0.3);
+      background:rgba(201,248,74,0.05);
+      border:1px dashed rgba(201,248,74,0.3);
       border-radius:var(--radius-sm);
       position:relative;
       z-index:1;
@@ -557,11 +625,11 @@
       font-weight:600;
     }
     .jastip-pricing-row .jp-item i {
-      color:var(--accent);
+      color:var(--accent-text);
       font-size:0.9rem;
     }
     .jastip-pricing-row .jp-item strong {
-      color:var(--accent);
+      color:var(--accent-text);
       font-family:var(--font-display);
       font-size:1.05rem;
     }
@@ -584,20 +652,20 @@
       align-items:center;
       gap:0.5rem;
       padding:0.85rem 2rem;
-      background:linear-gradient(145deg, #FFDD57, #f5c842);
-      color:#0a0a0f;
+      background:linear-gradient(145deg, #c9f84a, #b5e33c);
+      color:#101114;
       border-radius:var(--radius-sm);
       font-family:var(--font-body);
       font-size:0.9rem;
       font-weight:700;
       text-decoration:none;
       transition:all var(--transition);
-      box-shadow:0 4px 20px rgba(255,221,87,0.25);
+      box-shadow:0 4px 20px rgba(201,248,74,0.25);
       border:none;
     }
     .jastip-actions-row .btn-jastip-primary:hover {
       transform:translateY(-3px);
-      box-shadow:0 8px 32px rgba(255,221,87,0.4);
+      box-shadow:0 8px 32px rgba(201,248,74,0.4);
     }
     .jastip-actions-row .btn-jastip-primary:active {
       transform:scale(0.97);
@@ -618,15 +686,15 @@
       transition:all var(--transition);
     }
     .jastip-actions-row .btn-jastip-secondary:hover {
-      border-color:var(--accent);
-      color:var(--accent);
+      border-color:var(--accent-text);
+      color:var(--accent-text);
       background:var(--accent-dim);
       transform:translateY(-2px);
     }
 
     .apk-section {
-      max-width:1100px; margin:2rem auto 3rem;
-      padding:0 1.5rem; position:relative; z-index:2;
+      max-width:var(--container); margin:0 auto;
+      padding:var(--section-pad) 1.25rem; position:relative; z-index:2;
     }
     .apk-card {
       max-width:600px; margin:0 auto;
@@ -673,8 +741,8 @@
     .apk-features span i { color:#7C3AED; font-size:0.7rem; }
 
     .testimonials-section {
-      max-width:1100px; margin:3rem auto;
-      padding:0 1.5rem; position:relative; z-index:2;
+      max-width:var(--container); margin:0 auto;
+      padding:var(--section-pad) 1.25rem; position:relative; z-index:2;
     }
     .testimonial-grid {
       display:grid; grid-template-columns:repeat(3,1fr);
@@ -691,11 +759,11 @@
     .testimonial-card:nth-child(2) { animation-delay:0.2s; }
     .testimonial-card:nth-child(3) { animation-delay:0.3s; }
     .testimonial-card:hover {
-      border-color:var(--accent);
+      border-color:var(--accent-text);
       transform:translateY(-4px);
       box-shadow:var(--shadow-hover);
     }
-    .testimonial-card .stars { color:var(--accent); font-size:0.9rem; letter-spacing:2px; margin-bottom:0.6rem; }
+    .testimonial-card .stars { color:var(--accent-text); font-size:0.9rem; letter-spacing:2px; margin-bottom:0.6rem; }
     .testimonial-card p {
       font-size:0.9rem; line-height:1.7; color:var(--fg);
       margin-bottom:0.8rem; font-style:italic;
@@ -709,8 +777,8 @@
 
     .social-showcase {
       position:relative; z-index:2;
-      max-width:660px; margin:2rem auto 3rem;
-      padding:0 1.5rem;
+      max-width:660px; margin:0 auto;
+      padding:var(--section-pad) 1.25rem;
     }
     .showcase-grid {
       display:grid; grid-template-columns:repeat(2,1fr);
@@ -782,7 +850,7 @@
     .features-mini {
       position:relative; z-index:2;
       max-width:600px; margin:0 auto;
-      padding:0 1.5rem 3rem;
+      padding:0 1.25rem 3rem;
     }
     .features-mini-grid {
       display:flex; justify-content:center;
@@ -798,7 +866,7 @@
     .fm-item:nth-child(2) { animation-delay:0.2s; }
     .fm-item:nth-child(3) { animation-delay:0.3s; }
     @keyframes badgeFadeIn { to { opacity:1; transform:translateY(0); } }
-    .fm-item i { font-size:0.7rem; color:rgba(255,221,87,0.4); }
+    .fm-item i { font-size:0.7rem; color:rgba(201,248,74,0.4); }
 
     .social-row {
       position:relative; z-index:2;
@@ -806,26 +874,26 @@
       padding:1rem 1rem 2rem;
     }
     .social-row a {
-      width:42px; height:42px; border-radius:12px;
+      width:44px; height:44px; border-radius:12px;
       background:var(--bg-card); border:1px solid var(--border);
       display:flex; align-items:center; justify-content:center;
       color:var(--muted); font-size:0.95rem;
       transition:all var(--transition); text-decoration:none;
     }
     .social-row a:hover {
-      color:var(--accent); border-color:var(--accent);
+      color:var(--accent-text); border-color:var(--accent-text);
       background:var(--accent-dim); transform:translateY(-3px);
     }
 
     .footer {
       position:relative; z-index:2;
-      padding:3rem 1.5rem 1.5rem;
+      padding:3rem 1.25rem 1.5rem;
       border-top:1px solid var(--border);
       margin-top:1rem;
     }
     .footer-grid {
       display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
-      gap:2rem; max-width:1000px; margin:0 auto 2rem;
+      gap:2rem; max-width:var(--container); margin:0 auto 2rem;
       text-align:left;
     }
     .footer-grid h4 {
@@ -837,10 +905,10 @@
       font-size:0.8rem; color:var(--muted); line-height:1.8;
     }
     .footer-grid a { display:block; text-decoration:none; transition:color 0.2s; }
-    .footer-grid a:hover { color:var(--accent); }
-    .footer-grid .brand-footer { font-weight:600; color:var(--accent); }
+    .footer-grid a:hover { color:var(--accent-text); }
+    .footer-grid .brand-footer { font-weight:600; color:var(--accent-text); }
     .footer-bottom {
-      max-width:1000px; margin:0 auto;
+      max-width:var(--container); margin:0 auto;
       border-top:1px solid var(--border);
       padding-top:1.5rem; text-align:center;
       font-size:0.7rem; color:var(--muted);
@@ -851,7 +919,7 @@
       display:flex; flex-direction:column; align-items:flex-end; gap:0.6rem;
     }
     .chat-float-label {
-      background:rgba(15,15,25,0.92); backdrop-filter:blur(12px);
+      background:rgba(16,17,20,0.92); backdrop-filter:blur(12px);
       -webkit-backdrop-filter:blur(12px);
       border:1px solid var(--border); border-radius:10px;
       padding:0.5rem 0.9rem; font-size:0.75rem; color:var(--muted);
@@ -859,7 +927,7 @@
       transition:all 0.3s ease; pointer-events:none;
     }
     body.light-theme .chat-float-label { background:rgba(245,245,250,0.95); }
-    .chat-float-label span { color:var(--accent); font-weight:600; }
+    .chat-float-label span { color:var(--accent-text); font-weight:600; }
     .chat-float:hover .chat-float-label { opacity:1; transform:translateY(0) scale(1); }
     .chat-float-btn {
       width:54px; height:54px; border-radius:16px;
@@ -884,7 +952,7 @@
       -webkit-backdrop-filter:blur(12px);
     }
     .back-to-top.show { opacity:1; transform:translateY(0); pointer-events:auto; }
-    .back-to-top:hover { color:var(--accent); border-color:var(--accent); background:var(--accent-dim); transform:translateY(-2px); }
+    .back-to-top:hover { color:var(--accent-text); border-color:var(--accent-text); background:var(--accent-dim); transform:translateY(-2px); }
 
     @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
 
@@ -895,8 +963,8 @@
     .reveal.visible { opacity:1; transform:translateY(0); }
 
     .portfolio-section {
-      max-width:1100px; margin:2rem auto 3rem;
-      padding:0 1.5rem; position:relative; z-index:2;
+      max-width:var(--container); margin:0 auto;
+      padding:var(--section-pad) 1.25rem; position:relative; z-index:2;
     }
     .portfolio-grid {
       display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
@@ -908,7 +976,7 @@
       transition:all var(--transition);
     }
     .portfolio-card:hover {
-      transform:translateY(-6px); border-color:var(--accent);
+      transform:translateY(-6px); border-color:var(--accent-text);
       box-shadow:var(--shadow-hover);
     }
     .portfolio-shot {
@@ -922,7 +990,7 @@
     .portfolio-card:hover .portfolio-shot img { transform:scale(1.05); }
     .portfolio-tag {
       position:absolute; top:0.75rem; left:0.75rem; z-index:1;
-      background:rgba(7,7,13,0.75); color:var(--accent);
+      background:rgba(16,17,20,0.75); color:var(--accent);
       padding:0.25rem 0.65rem; border-radius:50px;
       font-size:0.65rem; font-weight:700; letter-spacing:0.5px;
       backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
@@ -941,7 +1009,7 @@
       gap:0.5rem; flex-wrap:wrap;
     }
     .portfolio-price {
-      font-size:0.7rem; font-weight:700; color:var(--accent);
+      font-size:0.7rem; font-weight:700; color:var(--accent-text);
       background:var(--accent-dim); padding:0.25rem 0.6rem;
       border-radius:8px;
     }
@@ -949,10 +1017,10 @@
       font-size:0.75rem; font-weight:600; color:var(--muted-light);
       display:inline-flex; align-items:center; gap:0.35rem;
     }
-    .portfolio-card:hover .portfolio-link { color:var(--accent); }
+    .portfolio-card:hover .portfolio-link { color:var(--accent-text); }
     .wallpaper-proof {
       margin-top:1.5rem; padding:1.75rem;
-      background:linear-gradient(145deg, rgba(124,58,237,0.08), rgba(255,221,87,0.03));
+      background:linear-gradient(145deg, rgba(124,58,237,0.08), rgba(201,248,74,0.03));
       border:1px solid rgba(124,58,237,0.18); border-radius:var(--radius-lg);
     }
     .wallpaper-proof-head {
@@ -987,13 +1055,13 @@
     .wp-tile:hover img { transform:scale(1.06); }
     .wp-label {
       position:absolute; left:0.6rem; bottom:0.6rem;
-      background:rgba(7,7,13,0.72); color:#fff; font-size:0.65rem;
+      background:rgba(16,17,20,0.72); color:#fff; font-size:0.65rem;
       font-weight:600; padding:0.25rem 0.6rem; border-radius:6px;
       backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
     }
     .wp-free {
       position:absolute; right:0.6rem; top:0.6rem;
-      background:var(--accent); color:#0a0a0f; font-size:0.6rem;
+      background:var(--accent); color:#101114; font-size:0.6rem;
       font-weight:800; padding:0.2rem 0.5rem; border-radius:6px;
     }
 
@@ -1001,23 +1069,23 @@
        STRIP JASA WEBSITE (pengganti kartu + demo)
        ============================================ */
     .web-strip {
-      max-width:1100px; margin:2.5rem auto 3rem;
-      padding:0 1.5rem; position:relative; z-index:2;
+      max-width:var(--container); margin:0 auto;
+      padding:var(--section-pad) 1.25rem; position:relative; z-index:2;
     }
     .web-strip-card {
-      background:linear-gradient(145deg, rgba(255,221,87,0.07), rgba(124,58,237,0.05));
-      border:1px solid rgba(255,221,87,0.20);
+      background:linear-gradient(145deg, rgba(201,248,74,0.07), rgba(124,58,237,0.05));
+      border:1px solid rgba(201,248,74,0.20);
       border-radius:var(--radius-lg);
       padding:1.8rem 1.75rem;
       display:flex; align-items:center; justify-content:space-between;
       gap:1.5rem; flex-wrap:wrap;
-      box-shadow:0 8px 40px rgba(255,221,87,0.05);
+      box-shadow:0 8px 40px rgba(201,248,74,0.05);
     }
     .web-strip-text { flex:1 1 320px; min-width:260px; }
     .web-strip-text .ws-kicker {
       display:inline-flex; align-items:center; gap:0.45rem;
       font-size:0.68rem; font-weight:700; letter-spacing:1.5px;
-      text-transform:uppercase; color:var(--accent);
+      text-transform:uppercase; color:var(--accent-text);
       margin-bottom:0.45rem;
     }
     .web-strip-text h2 {
@@ -1034,6 +1102,7 @@
     }
     .web-btn {
       display:inline-flex; align-items:center; gap:0.45rem;
+      min-height:44px;
       padding:0.65rem 1.15rem; border-radius:var(--radius-sm);
       font-family:var(--font-body); font-size:0.83rem; font-weight:600;
       text-decoration:none; cursor:pointer; border:1px solid var(--border);
@@ -1041,25 +1110,22 @@
       transition:all var(--transition); white-space:nowrap;
     }
     .web-btn:hover {
-      border-color:var(--accent); color:var(--accent);
+      border-color:var(--accent-text); color:var(--accent-text);
       background:var(--accent-dim); transform:translateY(-2px);
     }
     .web-btn.web-btn--primary {
-      background:linear-gradient(145deg, #FFDD57, #f5c842);
-      color:#0a0a0f; border:none;
-      box-shadow:0 4px 20px rgba(255,221,87,0.22);
+      background:linear-gradient(145deg, #c9f84a, #b5e33c);
+      color:#101114; border:none;
+      box-shadow:0 4px 20px rgba(201,248,74,0.22);
     }
     .web-btn.web-btn--primary:hover {
-      transform:translateY(-3px); color:#0a0a0f;
-      box-shadow:0 8px 32px rgba(255,221,87,0.35);
+      transform:translateY(-3px); color:#101114;
+      box-shadow:0 8px 32px rgba(201,248,74,0.35);
     }
     .web-btn i { font-size:0.8rem; }
 
-    /* Ritme vertikal section diseragamkan */
-    .services-section, .portfolio-section, .jastip-section,
-    .apk-section, .testimonials-section {
-      margin-top:2.5rem; margin-bottom:2.5rem;
-    }
+    /* Ritme vertikal section sudah diseragamkan di tiap section
+       (padding var(--section-pad) 1.25rem, max-width var(--container)) */
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1076,14 +1142,15 @@
       .menu-toggle { display:flex; }
       .nav-links {
         display:none; position:absolute; top:100%; left:0; right:0;
-        flex-direction:column; background:rgba(7,7,13,0.97);
+        flex-direction:column; background:rgba(16,17,20,0.97);
         backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
         border-bottom:1px solid var(--border);
         padding:0.8rem; gap:0.1rem;
       }
       body.light-theme .nav-links { background:rgba(245,245,250,0.97); }
       .nav-links.active { display:flex; }
-      .nav-links a { padding:0.5rem 0.8rem; width:100%; }
+      .nav-links a { padding:0.5rem 0.8rem; width:100%; min-height:44px; display:flex; align-items:center; }
+      .theme-toggle, .menu-toggle { width:44px; height:44px; }
       .dropdown-menu {
         position:static; transform:none; box-shadow:none;
         background:rgba(255,255,255,0.03); border:none;
@@ -1113,11 +1180,12 @@
       .back-to-top { bottom:1rem; left:1rem; width:40px; height:40px; }
       .apk-card { padding:2rem 1.25rem; }
       .web-strip-card { flex-direction:column; align-items:stretch; padding:1.5rem 1.25rem; }
+      .web-strip-text { flex:1 1 auto; min-width:0; }
       .web-strip-links { justify-content:flex-start; }
       .web-btn { flex:1 1 auto; justify-content:center; }
       .services-section, .portfolio-section, .jastip-section,
-      .apk-section, .testimonials-section {
-        margin-top:2rem; margin-bottom:2rem;
+      .apk-section, .testimonials-section, .web-strip, .social-showcase {
+        padding:2.25rem 1.25rem;
       }
       .apk-card h3 { font-size:1.2rem; }
       .apk-features { gap:1rem; }
@@ -1134,7 +1202,7 @@
       .jastip-actions-row .btn-jastip-secondary { justify-content:center; width:100%; }
     }
     @media (max-width:480px) {
-      .hero { min-height:92svh; padding-top:5rem; }
+      .hero { padding-top:5rem; }
       .hero h1 { font-size:clamp(1.8rem, 5vw, 2.6rem); }
       .hero-buttons { flex-direction:column; align-items:center; }
       .hero-buttons .btn { width:100%; max-width:280px; justify-content:center; }
@@ -1228,7 +1296,9 @@
 
       </div>
 
-
+      <div class="hero-buttons">
+        <a href="#services" class="btn btn-primary btn-large"><i class="fas fa-arrow-right"></i> Lihat Layanan</a>
+      </div>
 
       <div class="promo-banner reveal">
 
@@ -1244,12 +1314,29 @@
 
       </div>
 
-      <div style="margin-top:1.2rem; width:100%; display:flex; flex-direction:column; align-items:center; gap:0.6rem;">
+      <div class="hero-install">
 
         <button id="installBtn" class="btn btn-install btn-large"><i class="fas fa-download"></i> Install Aplikasi</button>
 
-        <span style="font-size:0.7rem; color:var(--muted);">Install langsung dari browser untuk akses lebih cepat</span>
+        <span class="hero-install-note">Install langsung dari browser untuk akses lebih cepat</span>
 
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-strip" aria-label="Kepercayaan pelanggan">
+    <div class="trust-strip-inner">
+      <div class="trust-item">
+        <span class="trust-num">4.9 <i class="fas fa-star"></i></span>
+        <span class="trust-label">Rating Pelanggan</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-num">120</span>
+        <span class="trust-label">Ulasan</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-num">1000+</span>
+        <span class="trust-label">Pelanggan Puas</span>
       </div>
     </div>
   </section>
@@ -1449,13 +1536,37 @@
     </div>
   </section>
 
+  <section class="testimonials-section" aria-label="Testimoni pelanggan">
+    <div class="section-label reveal">
+      <span>Testimoni</span>
+      <h2>Apa Kata Pelanggan</h2>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Prosesnya cepat banget, harga murah, dan admin ramah. Sudah 3 kali pakai jasa Akino Store, selalu puas!"</p>
+        <cite>Andi Pratama, Jakarta</cite>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Desainnya keren dan sesuai request detail. Recomended banget buat yang butuh design grafis atau edit foto."</p>
+        <cite>Sarah Meilani, Bandung</cite>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Layanan sosmed terpercaya, hasilnya memuaskan dan tepat waktu. Bakal pakai lagi untuk kebutuhan sosial media."</p>
+        <cite>Rudi Hartono, Surabaya</cite>
+      </div>
+    </div>
+  </section>
+
   <!-- ============================================
        SECTION JASTIP HIGHLIGHT
        ============================================ -->
   <section class="jastip-section" id="jastip" aria-label="Jastip - Titip Jualan">
     <div class="section-label reveal">
       <span>Jastip</span>
-      <h2>Titip Jualan di <span style="color:var(--accent)">Akino Store</span></h2>
+      <h2>Titip Jualan di <span style="color:var(--accent-text)">Akino Store</span></h2>
     </div>
 
     <div class="jastip-hero-card reveal">
@@ -1540,29 +1651,6 @@
     </div>
   </section>
 
-  <section class="testimonials-section" aria-label="Testimoni pelanggan">
-    <div class="section-label reveal">
-      <span>Testimoni</span>
-      <h2>Apa Kata Pelanggan</h2>
-    </div>
-    <div class="testimonial-grid">
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p>"Prosesnya cepat banget, harga murah, dan admin ramah. Sudah 3 kali pakai jasa Akino Store, selalu puas!"</p>
-        <cite>Andi Pratama, Jakarta</cite>
-      </div>
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p>"Desainnya keren dan sesuai request detail. Recomended banget buat yang butuh design grafis atau edit foto."</p>
-        <cite>Sarah Meilani, Bandung</cite>
-      </div>
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p>"Layanan sosmed terpercaya, hasilnya memuaskan dan tepat waktu. Bakal pakai lagi untuk kebutuhan sosial media."</p>
-        <cite>Rudi Hartono, Surabaya</cite>
-      </div>
-    </div>
-  </section>
 
   <section class="social-showcase" aria-label="Ikuti sosial media">
     <div class="section-label reveal">
@@ -1796,7 +1884,7 @@
       this.draw = function() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,221,87,' + this.opacity + ')';
+        ctx.fillStyle = 'rgba(201,248,74,' + this.opacity + ')';
         ctx.fill();
       };
     }
@@ -1820,7 +1908,7 @@
             ctx.beginPath();
             ctx.moveTo(particles[b].x, particles[b].y);
             ctx.lineTo(particles[c].x, particles[c].y);
-            ctx.strokeStyle = 'rgba(255,221,87,' + (0.04 * (1 - dist / 120)) + ')';
+            ctx.strokeStyle = 'rgba(201,248,74,' + (0.04 * (1 - dist / 120)) + ')';
             ctx.stroke();
           }
         }
