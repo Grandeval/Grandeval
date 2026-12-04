@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="manifest" href="/manifest.json?v=4.8.4">
+  <link rel="manifest" href="/manifest.json?v=4.8.6">
   <meta name="theme-color" content="#3B82F6">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -343,9 +343,9 @@
       .chat-float-label { display:none; }
     }
   </style>
-  <link rel="stylesheet" href="assets/nav.css?v=4.8.4">
-  <link rel="stylesheet" href="assets/site.css?v=4.8.4">
-  <script src="assets/theme-sync.js?v=4.8.4" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.8.6">
+  <link rel="stylesheet" href="assets/site.css?v=4.8.6">
+  <script src="assets/theme-sync.js?v=4.8.6" defer></script>
 </head>
 <body>
   <div class="toast" id="toast"><i class="fas fa-exclamation-circle"></i> <span id="toastMessage"></span></div>
@@ -456,7 +456,7 @@
   <div class="social-row">
     <a href="https://www.tiktok.com/@akinolaset_?_t=8pbChkK23O6&_r=1" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
     <a href="https://www.instagram.com/akinostore_?igsh=MWxqbGpham5ocjhyOA==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-    <a href="https://youtube.com/@akinolaset?si=e4NLLQrgN0R3BPi4" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+    <a href="https://youtube.com/@akinochyt?si=e4NLLQrgN0R3BPi4" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
     <a href="https://wa.me/6289687163314" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
   </div>
 
@@ -498,7 +498,7 @@
         <h4>Follow</h4>
         <a href="https://www.tiktok.com/@akinolaset_" target="_blank" rel="noopener">TikTok</a>
         <a href="https://www.instagram.com/akinostore_" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://youtube.com/@akinolaset" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://youtube.com/@akinochyt" target="_blank" rel="noopener">YouTube</a>
       </div>
     </div>
     <div class="footer-bottom">&copy; 2022 Akino Store. All Rights Reserved.</div>
@@ -633,21 +633,16 @@
     });
   </script>
 
+  <script src="firebase-init.js?v=4.8.6"></script>
+
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
     import {
       getFirestore, collection, query, onSnapshot, addDoc,
       orderBy, limit, serverTimestamp, startAfter, getDocs
     } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore.js";
-    const firebaseConfig = {
-      apiKey: "AIzaSyD4sgRYUhk08Y4oZPR4GXJbSuX1fHjXBtg",
-      authDomain: "akinowedding-73271.firebaseapp.com",
-      projectId: "akinowedding-73271",
-      storageBucket: "akinowedding-73271.appspot.com",
-      messagingSenderId: "307666594440",
-      appId: "1:307666594440:web:e7d3496744464f4c6d0d3d"
-    };
-    const app = initializeApp(firebaseConfig);
+    // Konfigurasi dari firebase-init.js (sumber tunggal); pakai app yang sudah ada bila ada.
+    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
     const form = document.getElementById('messageForm');
@@ -758,7 +753,7 @@
 
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js?v=4.8.4')
+      navigator.serviceWorker.register('/sw.js?v=4.8.6')
         .then(function (reg) { return reg.update(); })
         .catch(function () {});
       let refreshing = false;

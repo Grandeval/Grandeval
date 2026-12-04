@@ -12,12 +12,20 @@ const firebaseConfig = {
   appId: "1:307666594440:web:e7d3496744464f4c6d0d3d"
 };
 
-// Inisialisasi Firebase
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-window.db = db;
-window.auth = auth;
+// Inisialisasi Firebase (compat SDK). Dilewati bila halaman memakai SDK modular
+// (CarParkingMultiplayer/TOE3/SosialMedia) — halaman itu memakai `firebaseConfig`
+// global di atas untuk initializeApp modular-nya sendiri.
+let auth = null;
+let db = null;
+if (typeof firebase !== 'undefined') {
+  if (!firebase.apps || !firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
+  auth = firebase.auth();
+  db = firebase.firestore();
+  window.db = db;
+  window.auth = auth;
+}
 
 // 🔥 KONFIGURASI CLOUDINARY
 const CLOUDINARY_CLOUD_NAME = 'qdbqjpcw';

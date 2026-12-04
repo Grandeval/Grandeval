@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-  <link rel="manifest" href="/manifest.json?v=4.8.4" />
+  <link rel="manifest" href="/manifest.json?v=4.8.6" />
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="apple-touch-icon" href="https://res.cloudinary.com/d39mdjct/image/upload/w_180,h_180,c_fit/v1783493763/apk_pgxcmo.png" />
   <title>MetaStock AI - Generator Metadata Microstock | Akino Store</title>
   <meta name="description" content="Generate judul, deskripsi, dan keyword microstock profesional dengan AI multi-provider gratis. Upload tanpa batas, auto-save cloud, export CSV.">
+    <meta property="og:title" content="MetaStock AI - Generator Metadata Microstock | Akino Store" />
+    <meta property="og:description" content="Generate judul, deskripsi, dan keyword microstock profesional dengan AI multi-provider gratis. Upload tanpa batas, auto-save cloud, export CSV." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://akinoch.my.id/microstock.html" />
+    <meta property="og:image" content="https://res.cloudinary.com/d39mdjct/image/upload/v1783493763/og-default.jpg" />
   <link rel="canonical" href="https://akinoch.my.id/microstock.html">
   <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +22,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.8.4"></script>
+  <script src="firebase-init.js?v=4.8.6"></script>
   <style>
     :root{--bg:#07070d;--bg-card:rgba(255,255,255,0.04);--bg-card-hover:rgba(255,255,255,0.08);--bg-elevated:#0e0e18;--bg-input:rgba(255,255,255,0.03);--fg:#f0f0f5;--fg-dim:#c0c0d0;--muted:#7a7a90;--muted-light:#a0a0b8;--accent:#FFDD57;--accent-soft:rgba(255,221,87,0.12);--border:rgba(255,255,255,0.06);--border-hover:rgba(255,255,255,0.12);--radius:16px;--radius-sm:10px;--radius-lg:20px;--font-display:'Space Grotesk',sans-serif;--font-body:'DM Sans',sans-serif;--shadow-card:0 8px 32px rgba(0,0,0,0.3);--nav-bg:rgba(7,7,13,0.7);--transition:0.3s cubic-bezier(0.25,0.46,0.45,0.94);--success:#22c55e;--warning:#fb923c;--danger:#ef4444;--info:#3B82F6;}
     body.light-theme{--bg:#f5f5fa;--bg-card:rgba(0,0,0,0.03);--bg-card-hover:rgba(0,0,0,0.06);--bg-elevated:#fff;--bg-input:rgba(0,0,0,0.03);--fg:#1a1a24;--fg-dim:#3a3a4a;--muted:#5a5a70;--muted-light:#7a7a90;--border:rgba(0,0,0,0.08);--border-hover:rgba(0,0,0,0.14);--nav-bg:rgba(245,245,250,0.75);}
@@ -352,9 +357,9 @@
       .processing-banner .pb-title{font-size:0.82rem;}
     }
   </style>
-  <link rel="stylesheet" href="assets/nav.css?v=4.8.4">
-  <link rel="stylesheet" href="assets/site.css?v=4.8.4">
-  <script src="assets/theme-sync.js?v=4.8.4" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.8.6">
+  <link rel="stylesheet" href="assets/site.css?v=4.8.6">
+  <script src="assets/theme-sync.js?v=4.8.6" defer></script>
 </head>
 <body>
 
@@ -414,6 +419,7 @@
       <div class="gate-icon"><i class="fas fa-key"></i></div>
       <h2>Setup API Keys</h2>
       <p class="center">Isi <strong>minimal 1 API Key</strong>. Semakin banyak provider yang kamu isi, semakin jarang gagal. Sistem otomatis ganti kalau salah satu kena limit.</p>
+      <p class="center" style="font-size:0.75rem;opacity:0.75;"><i class="fas fa-lock"></i> Kunci API hanya tersimpan di sesi browser ini dan otomatis terhapus saat tab ditutup.</p>
       <div class="api-key-field">
         <label><span><i class="fas fa-bolt"></i> Groq</span><a href="https://console.groq.com/keys" target="_blank">Dapatkan →</a></label>
         <input type="password" id="groqKeyInput" placeholder="gsk_..." autocomplete="off">
@@ -683,7 +689,7 @@
   <div class="social-row">
     <a href="https://www.tiktok.com/@akinolaset_" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
     <a href="https://www.instagram.com/akinostore_" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-    <a href="https://youtube.com/@akinolaset" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+    <a href="https://youtube.com/@akinochyt" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
     <a href="https://wa.me/6289687163314" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
   </div>
 
@@ -725,7 +731,7 @@
         <h4>Follow</h4>
         <a href="https://www.tiktok.com/@akinolaset_" target="_blank" rel="noopener">TikTok</a>
         <a href="https://www.instagram.com/akinostore_" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://youtube.com/@akinolaset" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://youtube.com/@akinochyt" target="_blank" rel="noopener">YouTube</a>
       </div>
     </div>
     <div class="footer-bottom">&copy; 2022 Akino Store. All Rights Reserved.</div>
@@ -895,27 +901,27 @@
 
     function getKeys(pid){
       try{
-        const raw=localStorage.getItem(LS_KEYS[pid]);
+        const raw=sessionStorage.getItem(LS_KEYS[pid]);
         if(raw){const p=JSON.parse(raw);if(Array.isArray(p))return p;}
         const legacy=localStorage.getItem(LS_KEYS_LEGACY[pid]);
         if(legacy){
           try{
             const p=JSON.parse(legacy);
             if(Array.isArray(p)){
-              localStorage.setItem(LS_KEYS[pid],JSON.stringify(p));
+              sessionStorage.setItem(LS_KEYS[pid],JSON.stringify(p));
               localStorage.removeItem(LS_KEYS_LEGACY[pid]);
               return p;
             }
           }catch(e){}
           const keys=[{id:genId('k'),key:legacy,addedAt:Date.now(),lastFailAt:0,failReason:null}];
-          localStorage.setItem(LS_KEYS[pid],JSON.stringify(keys));
+          sessionStorage.setItem(LS_KEYS[pid],JSON.stringify(keys));
           localStorage.removeItem(LS_KEYS_LEGACY[pid]);
           return keys;
         }
         return [];
       }catch(e){return[];}
     }
-    function setKeys(pid,keys){localStorage.setItem(LS_KEYS[pid],JSON.stringify(keys));}
+    function setKeys(pid,keys){sessionStorage.setItem(LS_KEYS[pid],JSON.stringify(keys));}
     function addKey(pid,key){
       key=key.trim();if(!key)return false;
       const keys=getKeys(pid);
@@ -1314,7 +1320,7 @@
 
     $('btnClearAllKeys').addEventListener('click',()=>{
       if(!confirm('⚠️ Hapus SEMUA API Key dari browser?'))return;
-      Object.values(LS_KEYS).forEach(k=>localStorage.removeItem(k));
+      Object.values(LS_KEYS).forEach(k=>sessionStorage.removeItem(k));
       Object.values(LS_KEYS_LEGACY).forEach(k=>localStorage.removeItem(k));
       document.querySelectorAll('.provider-card [data-new-key]').forEach(inp=>inp.value='');
       ['groqKeyInput','geminiKeyInput','mistralKeyInput','openrouterKeyInput'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});

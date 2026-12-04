@@ -3,11 +3,11 @@
 // ============================================================
 
 // 🔥 VERSI - Ganti angka ini setiap kali update
-const APP_VERSION = 'v4.8.5';
+const APP_VERSION = 'v4.8.6';
 const CACHE_NAME = `akino-store-${APP_VERSION}`;
 
 // 🖼️ Cache terpisah untuk gambar cover (stale-while-revalidate, maks ~100 entri)
-const COVERS_CACHE_NAME = 'akino-covers-v4.8.5';
+const COVERS_CACHE_NAME = 'akino-covers-v4.8.6';
 const COVERS_CACHE_MAX = 100;
 
 // Hapus entri terlama (cache.keys() urut dari yang paling lama dimasukkan)
@@ -41,6 +41,11 @@ const STATIC_URLS = [
   '/template-digital.html',
   '/jastip.html',
   '/stockmobil.html',
+  '/bookmarks.html',
+  '/wallpaper.html',
+  '/wallpaper-detail.html',
+  '/order.html',
+  '/microstock.html',
   '/admin.html',
   '/manifest.json',
   '/firebase-init.js'

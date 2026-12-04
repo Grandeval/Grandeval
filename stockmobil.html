@@ -13,11 +13,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
-    <link rel="manifest" href="/manifest.json?v=4.8.4" />
+    <link rel="manifest" href="/manifest.json?v=4.8.6" />
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<script src="firebase-init.js?v=4.8.4"></script>
+<script src="firebase-init.js?v=4.8.6"></script>
     <meta name="theme-color" content="#3B82F6" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -2383,9 +2383,9 @@
         }
     </style>
     <link rel="stylesheet" href="jastip-cta.css">
-  <link rel="stylesheet" href="assets/nav.css?v=4.8.4">
-  <link rel="stylesheet" href="assets/site.css?v=4.8.4">
-  <script src="assets/theme-sync.js?v=4.8.4" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.8.6">
+  <link rel="stylesheet" href="assets/site.css?v=4.8.6">
+  <script src="assets/theme-sync.js?v=4.8.6" defer></script>
 </head>
 <body>
     <nav class="navbar" id="navbar">
@@ -2572,7 +2572,7 @@
     <div class="social-row">
         <a href="https://www.tiktok.com/@akinolaset_?_t=8pbChkK23O6&_r=1" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
         <a href="https://www.instagram.com/akinostore_/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="https://youtube.com/@akinolaset?si=e4NLLQrgN0R3BPi4" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://youtube.com/@akinochyt?si=e4NLLQrgN0R3BPi4" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
         <a href="https://wa.me/6289687163314" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
     </div>
       <footer class="footer" aria-label="Footer">
@@ -2613,7 +2613,7 @@
         <h4>Follow</h4>
         <a href="https://www.tiktok.com/@akinolaset_" target="_blank" rel="noopener">TikTok</a>
         <a href="https://www.instagram.com/akinostore_" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://youtube.com/@akinolaset" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://youtube.com/@akinochyt" target="_blank" rel="noopener">YouTube</a>
       </div>
     </div>
     <div class="footer-bottom">&copy; 2022 Akino Store. All Rights Reserved.</div>
@@ -2850,7 +2850,7 @@
                 navigator.share(shareData).catch(function(e) {});
             } else {
                 var waMsg = "Halo, lihat mobil ini:\n\n" + shareData.text + "\n\nLink: " + shareData.url;
-                window.open("https://wa.me/?text=" + encodeURIComponent(waMsg), '_blank');
+                window.open("https://wa.me/6289687163314?text=" + encodeURIComponent(waMsg), '_blank');
             }
         });
         document.addEventListener('keydown', function(e) {
@@ -2866,16 +2866,9 @@
             var script = document.createElement('script');
             script.type = 'module';
             script.textContent = `
-                import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
+                import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
                 import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore.js";
-                const app = initializeApp({
-                    apiKey: "AIzaSyD4sgRYUhk08Y4oZPR4GXJbSuX1fHjXBtg",
-                    authDomain: "akinowedding-73271.firebaseapp.com",
-                    projectId: "akinowedding-73271",
-                    storageBucket: "akinowedding-73271.appspot.com",
-                    messagingSenderId: "307666594440",
-                    appId: "1:307666594440:web:e7d3496744464f4c6d0d3d"
-                });
+                const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
                 const db = getFirestore(app);
                 function escLocal(t) { var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
                 onSnapshot(query(collection(db, "secretCars"), orderBy("addedAt", "desc")), (snap) => {
@@ -2919,17 +2912,10 @@
             var script = document.createElement('script');
             script.type = 'module';
             script.textContent = `
-                import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
+                import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
                 import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore.js";
 
-                const app = initializeApp({
-                    apiKey: "AIzaSyD4sgRYUhk08Y4oZPR4GXJbSuX1fHjXBtg",
-                    authDomain: "akinowedding-73271.firebaseapp.com",
-                    projectId: "akinowedding-73271",
-                    storageBucket: "akinowedding-73271.appspot.com",
-                    messagingSenderId: "307666594440",
-                    appId: "1:307666594440:web:e7d3496744464f4c6d0d3d"
-                });
+                const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
                 const db = getFirestore(app);
 
                 var SOLD_HOURS = 24,
@@ -3319,17 +3305,10 @@
         })();
     </script>
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
+        import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
         import { getFirestore, collection, addDoc, query, orderBy, limit, serverTimestamp, onSnapshot, startAfter, getDocs } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore.js";
 
-        const app = initializeApp({
-            apiKey: "AIzaSyD4sgRYUhk08Y4oZPR4GXJbSuX1fHjXBtg",
-            authDomain: "akinowedding-73271.firebaseapp.com",
-            projectId: "akinowedding-73271",
-            storageBucket: "akinowedding-73271.appspot.com",
-            messagingSenderId: "307666594440",
-            appId: "1:307666594440:web:e7d3496744464f4c6d0d3d"
-        });
+        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
         var gbForm = document.getElementById('messageForm'),
@@ -3412,7 +3391,7 @@
     });
   }
 </script>
-    <script src="jastip-cta.js?v=4.8.4"></script>
+    <script src="jastip-cta.js?v=4.8.6"></script>
   <script src="assets/nav.js?v=2"></script>
 </body>
 </html>

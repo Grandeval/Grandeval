@@ -2,10 +2,16 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8" />
+    <meta name="description" content="Download wallpaper gratis berkualitas tinggi untuk HP dan desktop di Akino Store." />
+    <meta property="og:title" content="Wallpaper - Akino Store" />
+    <meta property="og:description" content="Download wallpaper gratis berkualitas tinggi untuk HP dan desktop di Akino Store." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://akinoch.my.id/wallpaper.html" />
+    <meta property="og:image" content="https://res.cloudinary.com/d39mdjct/image/upload/v1783493763/og-default.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
     <title>Wallpaper - Akino Store</title>
     <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
-    <link rel="manifest" href="/manifest.json?v=4.8.4" />
+    <link rel="manifest" href="/manifest.json?v=4.8.6" />
     <meta name="theme-color" content="#3B82F6" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -17,196 +23,18 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-    <!-- ===== PINTEREST VERIFICATION ===== -->
-    <meta name="p:domain_verify" content="YOUR_PINTEREST_VERIFICATION_CODE"/>
 
-    <!-- ===== SOCIAL BAR ===== -->
-    <script src="https://pl30386775.effectivecpmnetwork.com/92/36/af/9236af5d2f23d040cdecdbfaa9b47fb6.js">
-    </script>
-
-    <!-- ===== POPUNDER ===== -->
-    <script src="https://pl30387021.effectivecpmnetwork.com/62/5e/81/625e817afef72f8347a665edc4754811.js">
-    </script>
-
-    <!-- ===== NATIVE BANNER ===== -->
-    <script async="async" data-cfasync="false" src="https://pl30387181.effectivecpmnetwork.com/c81f5af115bb2c21b67b83b4606ce5a2/invoke.js">
-    </script>
 
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js">
     </script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js">
     </script>
-    <script>
-        const firebaseConfig = {
-            apiKey: "AIzaSyD4sgRYUhk08Y4oZPR4GXJbSuX1fHjXBtg",
-            authDomain: "akinowedding-73271.firebaseapp.com",
-            projectId: "akinowedding-73271",
-            storageBucket: "akinowedding-73271.appspot.com",
-            messagingSenderId: "307666594440",
-            appId: "1:307666594440:web:e7d3496744464f4c6d0d3d"
-        };
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.firestore();
-        window.db = db;
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js">
     </script>
+    <script src="firebase-init.js?v=4.8.6"></script>
 
-    <!-- ============================================================ -->
-    <!-- ===== ADBLOCK DETEKSI STABIL + TOMBOL LANJUTKAN ============= -->
-    <!-- ============================================================ -->
-    <script>
-        if (sessionStorage.getItem('adblock_proceed') === 'true') {
-            console.log('⏩ User memilih lanjutkan, skip adblock check.');
-        } else {
-            document.addEventListener('DOMContentLoaded', function() {
-                var overlay = null;
-                var checkInterval = null;
-                var isOverlayShown = false;
 
-                function isAdblockActive() {
-                    var el = document.getElementById('adblock-detector');
-                    if (el) {
-                        var rect = el.getBoundingClientRect();
-                        var style = window.getComputedStyle(el);
-                        var isHidden = (rect.width === 0 && rect.height === 0) ||
-                            style.display === 'none' ||
-                            style.visibility === 'hidden' ||
-                            style.opacity === '0';
-                        if (isHidden) return true;
-                    } else {
-                        return true;
-                    }
-                    if (typeof Adsterra === 'undefined') {
-                        return true;
-                    }
-                    return false;
-                }
-
-                function showOverlay() {
-                    if (document.getElementById('adblock-overlay')) return;
-                    overlay = document.createElement('div');
-                    overlay.id = 'adblock-overlay';
-                    overlay.style.cssText = `
-                        position:fixed; inset:0; z-index:99999; 
-                        background:rgba(0,0,0,0.92); backdrop-filter:blur(20px);
-                        display:flex; align-items:center; justify-content:center;
-                        flex-direction:column; padding:2rem 1.5rem;
-                        font-family:'Inter',sans-serif; color:#fff; text-align:center;
-                        animation:fadeIn 0.3s ease;
-                    `;
-                    overlay.innerHTML = `
-                        <div style="max-width:480px; background:#1a1a2e; border-radius:16px; padding:2rem 1.5rem; border:1px solid rgba(255,255,255,0.06); box-shadow:0 20px 60px rgba(0,0,0,0.5);">
-                            <div style="font-size:3rem; margin-bottom:0.5rem;">🛑</div>
-                            <h2 style="font-size:1.4rem; font-weight:700; margin-bottom:0.5rem;">AdBlock Terdeteksi!</h2>
-                            <p style="font-size:0.9rem; color:#a0a0b0; line-height:1.6; margin-bottom:0.5rem;">
-                                Untuk mengakses galeri wallpaper dan menikmati fitur download, 
-                                harap <strong style="color:#FFDD57;">matikan AdBlock / AdBlocker</strong> Anda.
-                            </p>
-                            <p style="font-size:0.75rem; color:#6a6a7e; margin-bottom:1rem;">
-                                Iklan membantu kami tetap menyediakan wallpaper gratis untuk Anda. 🙏
-                            </p>
-                            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; justify-content:center;">
-                                <button onclick="location.reload()" style="
-                                        padding:0.7rem 1.5rem; 
-                                        border:none; 
-                                        border-radius:10px; 
-                                        background:linear-gradient(145deg, #FFDD57, #f5c842); 
-                                        color:#0a0a0f; 
-                                        font-weight:700; 
-                                        font-size:0.9rem; 
-                                        cursor:pointer;
-                                        box-shadow:0 4px 20px rgba(255,221,87,0.25);
-                                        transition:all 0.3s ease;
-                                    " onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
-                                    <i class="fas fa-sync-alt"></i> Refresh
-                                </button>
-                                <button id="adblock-proceed-btn" style="
-                                        padding:0.7rem 1.5rem; 
-                                        border:1px solid rgba(255,255,255,0.15); 
-                                        border-radius:10px; 
-                                        background:rgba(255,255,255,0.05); 
-                                        color:#a0a0b0; 
-                                        font-weight:600; 
-                                        font-size:0.85rem; 
-                                        cursor:pointer;
-                                        transition:all 0.3s ease;
-                                    " onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
-                                    <i class="fas fa-arrow-right"></i> Lanjutkan
-                                </button>
-                            </div>
-                            <div style="margin-top:0.5rem; font-size:0.6rem; color:#6a6a7e;">
-                                Jika yakin AdBlock sudah dimatikan, klik "Lanjutkan" untuk mengakses halaman.
-                            </div>
-                        </div>
-                    `;
-                    document.body.appendChild(overlay);
-                    isOverlayShown = true;
-
-                    document.getElementById('adblock-proceed-btn').addEventListener('click', function() {
-                        sessionStorage.setItem('adblock_proceed', 'true');
-                        hideOverlay();
-                        if (window.showToast) {
-                            window.showToast('✅ Anda melanjutkan tanpa iklan.', 'info');
-                        }
-                    });
-
-                    if (checkInterval) clearInterval(checkInterval);
-                    checkInterval = setInterval(function() {
-                        if (!isAdblockActive()) {
-                            hideOverlay();
-                            if (window.showToast) {
-                                window.showToast('✅ AdBlock dimatikan, iklan akan tampil.', 'success');
-                            }
-                        }
-                    }, 2000);
-                }
-
-                function hideOverlay() {
-                    if (overlay) {
-                        overlay.style.opacity = '0';
-                        overlay.style.transition = 'opacity 0.3s ease';
-                        setTimeout(function() {
-                            if (overlay && overlay.parentNode) {
-                                overlay.parentNode.removeChild(overlay);
-                            }
-                            overlay = null;
-                        }, 300);
-                    }
-                    if (checkInterval) {
-                        clearInterval(checkInterval);
-                        checkInterval = null;
-                    }
-                    isOverlayShown = false;
-                }
-
-                var el = document.createElement('div');
-                el.id = 'adblock-detector';
-                el.className = 'ad-container';
-                el.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;';
-                el.innerHTML = '&nbsp;';
-                document.body.appendChild(el);
-
-                setTimeout(function() {
-                    if (isAdblockActive()) {
-                        showOverlay();
-                    } else {
-                        var detector = document.getElementById('adblock-detector');
-                        if (detector) detector.parentNode.removeChild(detector);
-                    }
-                }, 3000);
-
-                document.addEventListener('visibilitychange', function() {
-                    if (!document.hidden && isOverlayShown && overlay && !isAdblockActive()) {
-                        hideOverlay();
-                        if (window.showToast) {
-                            window.showToast('✅ AdBlock dimatikan, iklan akan tampil.', 'success');
-                        }
-                    }
-                });
-
-                console.log('🛡️ Adblock detector stabil (2 metode + tombol lanjutkan)');
-            });
-        }
-    </script>
+    
 
     <style>
         :root {
@@ -935,39 +763,6 @@
             font-size: 0.8rem;
         }
 
-        .lightbox .lb-countdown {
-            font-size: 0.7rem;
-            color: var(--fg-secondary);
-            text-align: center;
-            padding: 0.3rem 0;
-            display: none;
-        }
-        .lightbox .lb-countdown.show {
-            display: block;
-        }
-        .lightbox .lb-countdown .timer {
-            color: var(--accent);
-            font-weight: 700;
-        }
-        .lightbox .lb-ad-container {
-            margin-top: 0.5rem;
-            min-height: 60px;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border-color);
-            padding: 0.2rem;
-            overflow: hidden;
-        }
-        .lightbox .lb-ad-container.show {
-            display: flex;
-        }
-        .lightbox .lb-ad-container iframe {
-            max-width: 100%;
-            border: 0;
-        }
 
         .footer {
             padding: 2rem 1rem 1rem;
@@ -1344,20 +1139,20 @@
         }
     </style>
     <link rel="stylesheet" href="jastip-cta.css">
-  <link rel="stylesheet" href="assets/site.css?v=4.8.4">
-  <script src="assets/theme-sync.js?v=4.8.4" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=4.8.6">
+  <script src="assets/theme-sync.js?v=4.8.6" defer></script>
 </head>
 <body>
 
     <!-- ===== NAVBAR ===== -->
     <nav class="navbar" id="navbar">
         <div class="navbar-inner">
-            <a href="index.html?v=4.8.4" class="logo"><i class="fas fa-store"></i> Akino<span>Store</span></a>
+            <a href="index.html?v=4.8.6" class="logo"><i class="fas fa-store"></i> Akino<span>Store</span></a>
             <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html?v=4.8.4">Home</a></li>
-                <li><a href="manga.html?v=4.8.4">Manga</a></li>
-                <li><a href="wallpaper.html?v=4.8.4" class="active">Wallpaper</a></li>
-                <li><a href="about.html?v=4.8.4">About</a></li>
+                <li><a href="index.html?v=4.8.6">Home</a></li>
+                <li><a href="manga.html?v=4.8.6">Manga</a></li>
+                <li><a href="wallpaper.html?v=4.8.6" class="active">Wallpaper</a></li>
+                <li><a href="about.html?v=4.8.6">About</a></li>
                 <li><a href="https://wa.me/6289687163314" target="_blank">Contact</a></li>
             </ul>
             <div class="nav-actions">
@@ -1368,10 +1163,10 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-        <a href="index.html?v=4.8.4">Home</a>
-        <a href="manga.html?v=4.8.4">Manga</a>
-        <a href="wallpaper.html?v=4.8.4" class="active">Wallpaper</a>
-        <a href="about.html?v=4.8.4">About</a>
+        <a href="index.html?v=4.8.6">Home</a>
+        <a href="manga.html?v=4.8.6">Manga</a>
+        <a href="wallpaper.html?v=4.8.6" class="active">Wallpaper</a>
+        <a href="about.html?v=4.8.6">About</a>
         <a href="https://wa.me/6289687163314" target="_blank">Contact</a>
     </div>
 
@@ -1435,10 +1230,6 @@
                     <i class="fas fa-copy"></i> Salin Link
                 </button>
             </div>
-            <div class="lb-countdown" id="lbCountdown">
-                <i class="fas fa-clock"></i> Tunggu <span class="timer" id="lbTimer">10</span> detik...
-            </div>
-            <div class="lb-ad-container" id="lbAdContainer"></div>
         </div>
     </div>
 
@@ -1495,7 +1286,7 @@
         <h4>Follow</h4>
         <a href="https://www.tiktok.com/@akinolaset_" target="_blank" rel="noopener">TikTok</a>
         <a href="https://www.instagram.com/akinostore_" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://youtube.com/@akinolaset" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://youtube.com/@akinochyt" target="_blank" rel="noopener">YouTube</a>
       </div>
     </div>
     <div class="footer-bottom">&copy; 2022 Akino Store. All Rights Reserved.</div>
@@ -1580,15 +1371,10 @@
         var lbMeta = document.getElementById('lbMeta');
         var lbDownloadBtn = document.getElementById('lbDownloadBtn');
         var lbShareBtn = document.getElementById('lbShareBtn');
-        var lbCountdown = document.getElementById('lbCountdown');
-        var lbTimer = document.getElementById('lbTimer');
         var lbClose = document.getElementById('lbClose');
         var lbBackdrop = document.getElementById('lbBackdrop');
-        var lbAdContainer = document.getElementById('lbAdContainer');
         var currentWallpaper = null;
-        var countdownInterval = null;
         var isDownloading = false;
-        var adLoaded = false;
 
         // ===== SALIN LINK =====
         function copyWallpaperLink() {
@@ -1627,10 +1413,6 @@
             lbMeta.textContent = (wp.downloads || 0) + ' downloads • ' + (wp.resolution || 'Auto');
             lbDownloadBtn.disabled = false;
             lbDownloadBtn.innerHTML = '<i class="fas fa-download"></i> Download';
-            lbCountdown.classList.remove('show');
-            lbAdContainer.classList.remove('show');
-            lbAdContainer.innerHTML = '';
-            adLoaded = false;
             lightbox.classList.add('active');
             document.body.style.overflow = 'hidden';
         }
@@ -1638,17 +1420,9 @@
         function closeLightbox() {
             lightbox.classList.remove('active');
             document.body.style.overflow = '';
-            if (countdownInterval) {
-                clearInterval(countdownInterval);
-                countdownInterval = null;
-            }
             isDownloading = false;
             lbDownloadBtn.disabled = false;
             lbDownloadBtn.innerHTML = '<i class="fas fa-download"></i> Download';
-            lbCountdown.classList.remove('show');
-            lbAdContainer.classList.remove('show');
-            lbAdContainer.innerHTML = '';
-            adLoaded = false;
         }
 
         lbClose.addEventListener('click', closeLightbox);
@@ -1661,100 +1435,47 @@
 
         lbShareBtn.addEventListener('click', copyWallpaperLink);
 
-        // ===== DOWNLOAD =====
+        // ===== DOWNLOAD (langsung, tanpa iklan & tanpa hitung mundur) =====
         lbDownloadBtn.addEventListener('click', function() {
             if (isDownloading || !currentWallpaper) return;
             isDownloading = true;
 
             lbDownloadBtn.disabled = true;
-            lbDownloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menunggu...';
-            lbCountdown.classList.add('show');
-            lbAdContainer.classList.add('show');
+            lbDownloadBtn.innerHTML = '<i class="fas fa-download"></i> Mengunduh...';
 
-            if (!adLoaded) {
-                var isMobile = window.innerWidth < 768;
-                var bannerKey = isMobile ? '6c6e6f1ff7f2f14058f50bc9cdf571dd' : 'c32e372226ce234a827c9ece6ac77614';
-                var bannerWidth = isMobile ? 320 : 468;
-                var bannerHeight = isMobile ? 50 : 60;
-                var iframe = document.createElement('iframe');
-                iframe.width = bannerWidth;
-                iframe.height = bannerHeight;
-                iframe.scrolling = 'no';
-                iframe.frameBorder = '0';
-                iframe.allowTransparency = 'true';
-                var srcdoc = '<html><head><script>atOptions = { "key" : "' + bannerKey +
-                    '", "format" : "iframe", "height" : ' + bannerHeight + ', "width" : ' + bannerWidth +
-                    ', "params" : {} };<\/script><script src="https://www.highperformanceformat.com/' +
-                    bannerKey + '/invoke.js"><\/script></head><body></body></html>';
-                iframe.srcdoc = srcdoc;
-                lbAdContainer.appendChild(iframe);
-                adLoaded = true;
-            }
+            db.collection('wallpapers').doc(currentWallpaper.id).update({
+                downloads: firebase.firestore.FieldValue.increment(1)
+            }).catch(function(err) { console.error('Update download count:', err); });
 
-            try {
-                if (typeof Adsterra !== 'undefined' && Adsterra.showPopunder) {
-                    Adsterra.showPopunder();
-                } else if (typeof Adsterra !== 'undefined' && Adsterra.show) {
-                    Adsterra.show();
-                }
-            } catch (e) {
-                console.log('Popunder error:', e);
-            }
-
-            var timeLeft = 5;
-            lbTimer.textContent = timeLeft;
-            if (countdownInterval) clearInterval(countdownInterval);
-            countdownInterval = setInterval(function() {
-                timeLeft--;
-                lbTimer.textContent = timeLeft;
-                if (timeLeft <= 0) {
-                    clearInterval(countdownInterval);
-                    countdownInterval = null;
-                    lbCountdown.classList.remove('show');
-                    lbAdContainer.classList.remove('show');
-                    lbAdContainer.innerHTML = '';
-                    lbDownloadBtn.innerHTML = '<i class="fas fa-download"></i> Mengunduh...';
-
-                    db.collection('wallpapers').doc(currentWallpaper.id).update({
-                        downloads: firebase.firestore.FieldValue.increment(1)
-                    }).catch(function(err) { console.error('Update download count:', err); });
-
-                    setTimeout(function() {
-                        fetch(currentWallpaper.imageUrl)
-                            .then(function(response) { return response.blob(); })
-                            .then(function(blob) {
-                                var link = document.createElement('a');
-                                var blobUrl = URL.createObjectURL(blob);
-                                link.href = blobUrl;
-                                var ext = blob.type === 'image/png' ? 'png' : 'jpg';
-                                var title = (currentWallpaper.title || 'wallpaper').replace(/\s+/g, '_');
-                                link.download = title + '.' + ext;
-                                document.body.appendChild(link);
-                                link.click();
-                                document.body.removeChild(link);
-                                URL.revokeObjectURL(blobUrl);
-                                showToast('✅ Wallpaper berhasil diunduh!', 'success');
-                                lbDownloadBtn.innerHTML = '<i class="fas fa-check"></i> Selesai!';
-                                lbDownloadBtn.disabled = false;
-                                isDownloading = false;
-                                var newDownloads = (currentWallpaper.downloads || 0) + 1;
-                                lbMeta.textContent = newDownloads + ' downloads • ' + (currentWallpaper.resolution || 'Auto');
-                                currentWallpaper.downloads = newDownloads;
-                            })
-                            .catch(function(err) {
-                                console.error('Gagal fetch gambar:', err);
-                                showToast('❌ Gagal mengunduh. Coba buka di tab baru.', 'error');
-                                window.open(currentWallpaper.imageUrl, '_blank');
-                                lbDownloadBtn.innerHTML = '<i class="fas fa-download"></i> Download';
-                                lbDownloadBtn.disabled = false;
-                                isDownloading = false;
-                                lbCountdown.classList.remove('show');
-                                lbAdContainer.classList.remove('show');
-                                lbAdContainer.innerHTML = '';
-                            });
-                    }, 300);
-                }
-            }, 1000);
+            fetch(currentWallpaper.imageUrl)
+                .then(function(response) { return response.blob(); })
+                .then(function(blob) {
+                    var link = document.createElement('a');
+                    var blobUrl = URL.createObjectURL(blob);
+                    link.href = blobUrl;
+                    var ext = blob.type === 'image/png' ? 'png' : 'jpg';
+                    var title = (currentWallpaper.title || 'wallpaper').replace(/\s+/g, '_');
+                    link.download = title + '.' + ext;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(blobUrl);
+                    showToast('✅ Wallpaper berhasil diunduh!', 'success');
+                    lbDownloadBtn.innerHTML = '<i class="fas fa-check"></i> Selesai!';
+                    lbDownloadBtn.disabled = false;
+                    isDownloading = false;
+                    var newDownloads = (currentWallpaper.downloads || 0) + 1;
+                    lbMeta.textContent = newDownloads + ' downloads • ' + (currentWallpaper.resolution || 'Auto');
+                    currentWallpaper.downloads = newDownloads;
+                })
+                .catch(function(err) {
+                    console.error('Gagal fetch gambar:', err);
+                    showToast('❌ Gagal mengunduh. Coba buka di tab baru.', 'error');
+                    window.open(currentWallpaper.imageUrl, '_blank');
+                    lbDownloadBtn.innerHTML = '<i class="fas fa-download"></i> Download';
+                    lbDownloadBtn.disabled = false;
+                    isDownloading = false;
+                });
         });
 
         // ============================================================
@@ -1771,6 +1492,13 @@
         var loadMoreBtn = document.getElementById('loadMoreBtn');
         var loadMoreWrap = document.getElementById('loadMoreWrap');
 
+        function escHtml(str) {
+            if (!str) return '';
+            var div = document.createElement('div');
+            div.textContent = String(str);
+            return div.innerHTML;
+        }
+
         function renderWallpapers(items, append) {
             if (!append) {
                 grid.innerHTML = '';
@@ -1786,10 +1514,10 @@
                 card.className = 'wallpaper-card';
                 card.dataset.id = wp.id;
                 card.innerHTML =
-                    '<div class="thumb-wrap"><img src="' + wp.imageUrl + '" alt="' + wp.title +
+                    '<div class="thumb-wrap"><img src="' + escHtml(wp.imageUrl) + '" alt="' + escHtml(wp.title) +
                     '" loading="lazy" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 600%22%3E%3Crect width=%22400%22 height=%22600%22 fill=%22%231a1a2e%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23555%22 font-size=%2220%22%3ENo%20Image%3C/text%3E%3C/svg%3E\'" /><div class="protect-overlay"></div><span class="badge-category">' +
-                    (wp.category || 'Uncategorized') + '</span><span class="badge-res">' + (wp.resolution || 'Auto') +
-                    '</span></div><div class="card-body"><h4>' + (wp.title || 'Untitled') +
+                    escHtml(wp.category || 'Uncategorized') + '</span><span class="badge-res">' + escHtml(wp.resolution || 'Auto') +
+                    '</span></div><div class="card-body"><h4>' + escHtml(wp.title || 'Untitled') +
                     '</h4><div class="meta"><span class="download-count"><i class="fas fa-download"></i> ' + (wp.downloads || 0) + '</span></div></div>';
                 card.addEventListener('click', function() {
                     var id = this.dataset.id;
@@ -1935,7 +1663,7 @@
                     sessionStorage.removeItem('sw_reloaded');
                 }, 10000);
             } else {
-                navigator.serviceWorker.register('/sw.js?v=4.8.4')
+                navigator.serviceWorker.register('/sw.js?v=4.8.6')
                     .then(function(reg) {
                         console.log('✅ SW registered');
                         reg.update();
@@ -1953,6 +1681,6 @@
             }
         }
     </script>
-    <script src="jastip-cta.js?v=4.8.4"></script>
+    <script src="jastip-cta.js?v=4.8.6"></script>
 </body>
 </html>
