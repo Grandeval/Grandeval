@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="manifest" href="/manifest.json?v=4.6">
+  <link rel="manifest" href="/manifest.json?v=4.8.4">
   <meta name="theme-color" content="#3B82F6">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -343,9 +343,9 @@
       .chat-float-label { display:none; }
     }
   </style>
-  <link rel="stylesheet" href="assets/nav.css?v=3">
-  <link rel="stylesheet" href="assets/site.css?v=10">
-  <script src="assets/theme-sync.js?v=1" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.8.4">
+  <link rel="stylesheet" href="assets/site.css?v=4.8.4">
+  <script src="assets/theme-sync.js?v=4.8.4" defer></script>
 </head>
 <body>
   <div class="toast" id="toast"><i class="fas fa-exclamation-circle"></i> <span id="toastMessage"></span></div>
@@ -758,7 +758,7 @@
 
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js?v=4.6')
+      navigator.serviceWorker.register('/sw.js?v=4.8.4')
         .then(function (reg) { return reg.update(); })
         .catch(function () {});
       let refreshing = false;
