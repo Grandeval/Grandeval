@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <link rel="manifest" href="/manifest.json?v=4.8.7" />
+  <link rel="manifest" href="/manifest.json?v=4.8.8" />
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.8.7"></script>
+  <script src="firebase-init.js?v=4.8.8"></script>
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -660,9 +660,9 @@
     }
   </style>
   <link rel="stylesheet" href="jastip-cta.css">
-  <link rel="stylesheet" href="assets/nav.css?v=4.8.7">
-  <link rel="stylesheet" href="assets/site.css?v=4.8.7">
-  <script src="assets/theme-sync.js?v=4.8.7" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.8.8">
+  <link rel="stylesheet" href="assets/site.css?v=4.8.8">
+  <script src="assets/theme-sync.js?v=4.8.8" defer></script>
 </head>
 <body>
   <!-- TOAST NOTIFICATION -->
@@ -961,15 +961,22 @@
   <!-- ===== FIREBASE + RENDER SERVICES ===== -->
   <!-- ============================================================ -->
   <script type="module">
-    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
-    import {
-      getFirestore, collection, query, onSnapshot, addDoc,
-      orderBy, limit, serverTimestamp, startAfter, getDocs,
-      doc, onSnapshot as docOnSnapshot
-    } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore.js";
-    // Konfigurasi dari firebase-init.js (sumber tunggal); pakai app yang sudah ada bila ada.
-    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    // Firebase dimuat dinamis: bila CDN/Firestore gagal, daftar layanan bawaan
+    // (termasuk pembaruan 4.10.0) tetap tampil, tidak ikut kosong.
+    let db = null;
+    let collection, query, onSnapshot, addDoc, orderBy, limit,
+        serverTimestamp, startAfter, getDocs, doc, docOnSnapshot;
+    try {
+      const fbApp = await import("https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js");
+      const fbFs = await import("https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore.js");
+      ({ collection, query, onSnapshot, addDoc, orderBy, limit,
+         serverTimestamp, startAfter, getDocs, doc } = fbFs);
+      docOnSnapshot = fbFs.onSnapshot;
+      const app = fbApp.getApps().length ? fbApp.getApp() : fbApp.initializeApp(firebaseConfig);
+      db = fbFs.getFirestore(app);
+    } catch (e) {
+      console.error('Firebase gagal dimuat, memakai daftar layanan bawaan:', e);
+    }
 
     const EXCHANGE_RATE = 3400;
 
@@ -1000,7 +1007,7 @@
       { name: "Spek Brake Boost", price: 3000, image: "20240911_122112_0000.png", desc: "Spek seperti FFA, jalan biasa D, berhenti pakai hand brake ditekan (tahan) digeser atas, pas balap geser ke P, permanen speknya semua mobil bisa. <span class='highlight'>Race 402m 4/5/6 detik (tiap mobil beda karena berat).</span>", note: "", kategori: "Glitch", priceLogin: 3000, priceRoom: 5000 },
 
       // === LAYANAN DENGAN SUB- OPSI (memiliki badge "Pilihan") ===
-      { name: "Chrome / Bakar Body / Velg", price: 3000, image: "20240911_122655_0000.png", desc: "Efek krom atau bakar (velg atau body). <span class='highlight'>3rb via data akun, 5rb via room.</span>", note: "", kategori: "Lainnya", priceLogin: 3000, priceRoom: 5000, options: { type: ['Chrome', 'Bakar'], part: ['Body', 'Velg'] } },
+      { name: "Chrome / Bakar Body / Velg", price: 3000, image: "20240911_122655_0000.png", desc: "Efek krom atau bakar (velg atau body). <span class='highlight'>3rb via data akun, 5rb via room.</span>", note: "", kategori: "Lainnya", priceLogin: 3000, priceRoom: 5000, options: { type: ['Chrome', 'Bakar'], part: ['Body', 'Velg'] }, cpm410: true },
       { name: "Custom Spoiler / Trondol", price: 3000, image: "20240911_122743_0000.png", desc: "Pasang spoiler custom", note: "", kategori: "Lainnya", priceLogin: 3000, priceRoom: 5000, options: { type: ['Custom Spoiler', 'Trondol'] } },
       { name: "Alis Nyala / Kaliper", price: 3000, image: "20240911_122808_0000.png", desc: "Alis nyala atau kaliper", note: "", kategori: "Lainnya", priceLogin: 3000, priceRoom: 5000, options: { type: ['Alis Nyala', 'Kaliper'] } },
 
@@ -1014,7 +1021,8 @@
         note: "", 
         kategori: "Premium Car", 
         priceLogin: 3000, 
-        priceRoom: 5000
+        priceRoom: 5000,
+        cpm410: true
       },
       { name: "Unlock Premium Body", price: 3000, image: "Screenshot_20260720-122331.png", desc: "Premium Body", note: "", kategori: "Premium Car" },
 
@@ -1107,6 +1115,22 @@
       "Akun King + Coin + Uang + All Premium Car + Event Car"
     ]);
 
+
+    // Teks dari Firestore lama: paksa istilah baru menjadi via data akun
+    function sanitizeServiceText(s) {
+      if (!s) return s;
+      return String(s)
+        .replace(/via\s+login\s+akun/gi, 'via data akun')
+        .replace(/via\s+login/gi, 'via data akun')
+        .replace(/login\s+akun/gi, 'data akun')
+        .replace(/\bLogin\s*:/g, 'Data Akun:')
+        .replace(/Data Akun Akun/g, 'Data Akun');
+    }
+    function sanitizeService(svc) {
+      if (!svc) return svc;
+      return { ...svc, name: sanitizeServiceText(svc.name), desc: sanitizeServiceText(svc.desc), note: sanitizeServiceText(svc.note) };
+    }
+
     const SERVICES_COLLECTION = 'services';
     let allServices = [];
     let promoItems = [];
@@ -1147,12 +1171,12 @@
       } else if (service.priceLogin !== undefined && service.priceRoom !== undefined && !service.onlyRoom) {
         const loginStr = formatIDR(service.priceLogin) + ' <span class="price-myr">' + formatMYR(service.priceLogin) + '</span>';
         const roomStr = formatIDR(service.priceRoom) + ' <span class="price-myr">' + formatMYR(service.priceRoom) + '</span>';
-        priceHtml = '<span class="price-options">Login: ' + loginStr + ' | Room: ' + roomStr + '</span>';
+        priceHtml = '<span class="price-options">Data Akun: ' + loginStr + ' | Room: ' + roomStr + '</span>';
         priceHtml = formatIDR(service.price) + ' <span class="price-myr">' + formatMYR(service.price) + '</span><br>' + priceHtml;
       } else if (service.onlyRoom) {
         priceHtml = formatIDR(service.priceRoom) + ' <span class="price-myr">' + formatMYR(service.priceRoom) + '</span> <span class="price-options">(Hanya via Room)</span>';
       } else if (service.onlyLogin) {
-        priceHtml = formatIDR(service.priceLogin) + ' <span class="price-myr">' + formatMYR(service.priceLogin) + '</span> <span class="price-options">(Hanya via Data Akun Akun)</span>';
+        priceHtml = formatIDR(service.priceLogin) + ' <span class="price-myr">' + formatMYR(service.priceLogin) + '</span> <span class="price-options">(Hanya via Data Akun)</span>';
       } else {
         priceHtml = formatIDR(service.price) + ' <span class="price-myr">' + formatMYR(service.price) + '</span>';
       }
@@ -1164,6 +1188,7 @@
       grid.innerHTML = '';
       const promoMap = {};
       promos.forEach(item => { promoMap[item.name] = item; });
+      services = (services || []).map(sanitizeService);
       let filtered = services;
       if (currentCategory !== 'all') {
         filtered = filtered.filter(s => s.kategori === currentCategory);
@@ -1305,7 +1330,11 @@
       });
     }
 
-    onSnapshot(query(collection(db, SERVICES_COLLECTION)), (snapshot) => {
+    // Tampilkan daftar bawaan (termasuk pembaruan 4.10.0) seketika; Firestore menyusul menggabungkan.
+    allServices = DEFAULT_SERVICES;
+    renderServices(allServices, promoItems);
+
+    if (db) onSnapshot(query(collection(db, SERVICES_COLLECTION)), (snapshot) => {
       if (snapshot.empty) {
         allServices = DEFAULT_SERVICES;
         renderServices(allServices, promoItems);
@@ -1329,8 +1358,7 @@
       renderServices(allServices, promoItems);
     });
 
-    const promoDocRef = doc(db, 'promos', 'active');
-    docOnSnapshot(promoDocRef, (docSnap) => {
+    if (db) docOnSnapshot(doc(db, 'promos', 'active'), (docSnap) => {
       if (docSnap.exists()) {
         const data = docSnap.data();
         promoItems = data.items || [];
@@ -1387,6 +1415,7 @@
     });
 
     function loadInitialMessages() {
+      if (!db) return;
       const q = query(
         collection(db, "messages"),
         orderBy("timestamp", "desc"),
@@ -1651,7 +1680,7 @@
       });
     }
   </script>
-  <script src="jastip-cta.js?v=4.8.7"></script>
+  <script src="jastip-cta.js?v=4.8.8"></script>
   <script src="assets/nav.js?v=2"></script>
 </body>
 </html>

@@ -3,11 +3,11 @@
 // ============================================================
 
 // 🔥 VERSI - Ganti angka ini setiap kali update
-const APP_VERSION = 'v4.8.7';
+const APP_VERSION = 'v4.8.8';
 const CACHE_NAME = `akino-store-${APP_VERSION}`;
 
 // 🖼️ Cache terpisah untuk gambar cover (stale-while-revalidate, maks ~100 entri)
-const COVERS_CACHE_NAME = 'akino-covers-v4.8.7';
+const COVERS_CACHE_NAME = 'akino-covers-v4.8.8';
 const COVERS_CACHE_MAX = 100;
 
 // Hapus entri terlama (cache.keys() urut dari yang paling lama dimasukkan)
@@ -60,7 +60,7 @@ self.addEventListener('install', event => {
     caches.open(CACHE_NAME)
       .then(cache => {
         console.log('✅ Caching static files...');
-        return cache.addAll(STATIC_URLS);
+        return Promise.allSettled(STATIC_URLS.map(u => cache.add(u)));
       })
       .then(() => {
         // Skip waiting agar langsung aktif
@@ -146,6 +146,20 @@ self.addEventListener('fetch', event => {
       url.pathname.includes('turnstile') ||
       url.pathname.match(/\.(png|jpg|jpeg|gif|ico|svg|webp|mp4|webm)$/i)) {
     event.respondWith(fetch(request));
+    return;
+  }
+
+  // HTML/navigasi: Network First agar pembaruan langsung tampil (cache hanya fallback offline)
+  if (request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/') {
+    event.respondWith(
+      fetch(request).then(networkResponse => {
+        if (networkResponse && networkResponse.ok) {
+          const copy = networkResponse.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        }
+        return networkResponse;
+      }).catch(() => caches.match(request).then(c => c || caches.match('/')))
+    );
     return;
   }
 
