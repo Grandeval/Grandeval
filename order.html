@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <link rel="manifest" href="/manifest.json?v=4.8.8" />
+  <link rel="manifest" href="/manifest.json?v=4.8.9" />
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.8.8"></script>
+  <script src="firebase-init.js?v=4.8.9"></script>
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -589,9 +589,9 @@
     .hidden { display:none !important; }
   </style>
   <link rel="stylesheet" href="jastip-cta.css">
-  <link rel="stylesheet" href="assets/nav.css?v=4.8.8">
-  <link rel="stylesheet" href="assets/site.css?v=4.8.8">
-  <script src="assets/theme-sync.js?v=4.8.8" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.8.9">
+  <link rel="stylesheet" href="assets/site.css?v=4.8.9">
+  <script src="assets/theme-sync.js?v=4.8.9" defer></script>
 </head>
 <body>
   <div class="toast" id="toast"><i class="fas fa-exclamation-circle"></i> <span id="toastMessage"></span></div>
@@ -897,7 +897,7 @@
       "Paket Lengkap rubah Spek mesin + Chrome velg atau Body + Alis + Kaliper nyala": { login: 9000, room: 12000 },
       "Paket Custom Spoiler + Trondol": { login: 5000, room: 8000 },
       "Nambah Mata Uang": { login: 3000, room: 5000 },
-      "Nambah Koin": { room: 5000, onlyRoom: true },
+      "Nambah Koin": { login: 5000, onlyLogin: true },
       "Lepas Bumper / Trondol": { login: 3000, room: 5000 },
       "Set W16 untuk Mobil yang Tidak Ada W16": { login: 3000, room: 5000 },
       "Duplikat Mobil (Dupe)": { login: 5000, onlyLogin: true },
@@ -981,7 +981,7 @@
       "Paket Lengkap rubah Spek mesin + Chrome velg atau Body + Alis + Kaliper nyala": "Rubah spek mesin + Chrome + Alis + Kaliper",
       "Paket Custom Spoiler + Trondol": "Pasang Custom Spoiler dan Trondol",
       "Nambah Mata Uang": "Nambah mata uang. 3rb via data akun, 5rb via room.",
-      "Nambah Koin": "Nambah koin. 5rb via room.",
+      "Nambah Koin": "Nambah koin. 5rb via data akun.",
       "Lepas Bumper / Trondol": "Lepas bumper / trondol. 3rb via data akun, 5rb via room.",
       "Set W16 untuk Mobil yang Tidak Ada W16": "Set W16, harga per mobil. 3rb via data akun, 5rb via room.",
       "Duplikat Mobil (Dupe)": "Duplikat mobil. 5rb per mobil via data akun.",
@@ -1030,11 +1030,12 @@
     };
 
     // 🔥 ONLY ROOM – sekarang kosong karena "Unlock Premium Car + Sirine" dihapus
-    const onlyRoomServices = ["Nambah Koin"];
+    const onlyRoomServices = [];
 
     // 🔥 ONLY LOGIN – layanan yang wajib via Data Akun
     const requireLoginServices = [
       "Isi Koin Bebas Request",
+      "Nambah Koin",
       "Bundle Uang + Koin (bebas req koin)",
       "Akun King (Suntik Rank)",
       "Akun King + Coin + Uang",
@@ -1397,7 +1398,7 @@
       });
     }
   </script>
-  <script src="jastip-cta.js?v=4.8.8"></script>
+  <script src="jastip-cta.js?v=4.8.9"></script>
   <script src="assets/nav.js?v=2"></script>
 </body>
 </html>
