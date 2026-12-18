@@ -13,11 +13,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
-    <link rel="manifest" href="/manifest.json?v=4.8.9" />
+    <link rel="manifest" href="/manifest.json?v=4.9.0" />
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<script src="firebase-init.js?v=4.8.9"></script>
+<script src="firebase-init.js?v=4.9.0"></script>
     <meta name="theme-color" content="#3B82F6" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -2383,9 +2383,9 @@
         }
     </style>
     <link rel="stylesheet" href="jastip-cta.css">
-  <link rel="stylesheet" href="assets/nav.css?v=4.8.9">
-  <link rel="stylesheet" href="assets/site.css?v=4.8.9">
-  <script src="assets/theme-sync.js?v=4.8.9" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.0">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.0">
+  <script src="assets/theme-sync.js?v=4.9.0" defer></script>
 </head>
 <body>
     <nav class="navbar" id="navbar">
@@ -2451,6 +2451,51 @@
             </div>
         </div>
     </div>
+
+    <!-- ===== STOCK UNLIMITED / TIDAK TERBATAS ===== -->
+    <style>
+        .unlimited-wrap{max-width:1200px;margin:0 auto;padding:0 1rem}
+        .unlimited-banner{text-align:center;padding:1.6rem 1rem 1.2rem;border:1px solid var(--border-hover);border-radius:20px;background:var(--bg-card);box-shadow:var(--shadow-card)}
+        .unlimited-badge{display:inline-block;padding:.3rem .9rem;border-radius:999px;background:var(--accent);color:#14141f;font-weight:800;font-size:.78rem;letter-spacing:.08em}
+        .unlimited-title{margin:.7rem 0 .3rem;font-size:clamp(1.6rem,5vw,2.4rem)}
+        .unlimited-title .accent{color:var(--accent)}
+        .unlimited-price{font-size:1.05rem;color:var(--fg-dim)}
+        .unlimited-price strong{color:var(--accent);font-size:1.25rem}
+        .unlimited-note{margin:.7rem auto 0;max-width:640px;color:#ff9d9d;font-weight:600}
+        .unlimited-order{display:inline-block;margin-top:1rem;padding:.8rem 1.8rem;border-radius:999px;background:var(--accent);color:#14141f;font-weight:800;text-decoration:none}
+        .unlimited-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1.2rem}
+        .unlimited-card{margin:0;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--bg-card)}
+        .unlimited-photo{position:relative;line-height:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+        .unlimited-photo img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+        .unlimited-shield{position:absolute;inset:0;background:transparent}
+        .unlimited-card figcaption{padding:.65rem .8rem;text-align:center;font-weight:700;color:var(--fg)}
+    </style>
+    <section class="sec" id="stock-unlimited" style="padding-top:0.5rem;padding-bottom:0.5rem">
+        <div class="unlimited-wrap">
+            <div class="unlimited-banner reveal">
+                <div class="unlimited-badge"><i class="fas fa-infinity"></i> STOCK BARU</div>
+                <h2 class="unlimited-title">Stock Unlimited/<span class="accent">Tidak Terbatas!</span></h2>
+                <div class="unlimited-price">Via Data Akun <strong>Rp3.000</strong> &middot; Via Room <strong>Rp5.000</strong></div>
+                <p class="unlimited-note"><i class="fas fa-exclamation-triangle"></i> Note: barang yang sudah dibeli bukan tanggung jawab kami!</p>
+                <a class="unlimited-order" href="order.html?service=Stock%20Unlimited%2FTidak%20Terbatas!"><i class="fas fa-shopping-cart"></i> Pesan Sekarang</a>
+            </div>
+            <div class="unlimited-grid">
+                <figure class="unlimited-card"><div class="unlimited-photo" oncontextmenu="return false"><img src="https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601615/akino-stock-unlimited/lbwsnrqztjia4quqhowj.jpg" alt="Stock Unlimited - Mesin W16 + Sirine" loading="lazy" draggable="false"><span class="unlimited-shield" aria-hidden="true"></span></div><figcaption>Mesin W16 + Sirine</figcaption></figure>
+                <figure class="unlimited-card"><div class="unlimited-photo" oncontextmenu="return false"><img src="https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601616/akino-stock-unlimited/j2ygugrtv5lmobwuqsgt.jpg" alt="Stock Unlimited - Mesin W16 + Sirine" loading="lazy" draggable="false"><span class="unlimited-shield" aria-hidden="true"></span></div><figcaption>Mesin W16 + Sirine</figcaption></figure>
+                <figure class="unlimited-card"><div class="unlimited-photo" oncontextmenu="return false"><img src="https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601618/akino-stock-unlimited/c8gowivy4uqspltcacu2.jpg" alt="Stock Unlimited - Mesin W16 + Sirine" loading="lazy" draggable="false"><span class="unlimited-shield" aria-hidden="true"></span></div><figcaption>Mesin W16 + Sirine</figcaption></figure>
+                <figure class="unlimited-card"><div class="unlimited-photo" oncontextmenu="return false"><img src="https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601619/akino-stock-unlimited/xga8fqofxbxqsarqpcny.jpg" alt="Stock Unlimited - Mesin W16 + Sirine" loading="lazy" draggable="false"><span class="unlimited-shield" aria-hidden="true"></span></div><figcaption>Mesin W16 + Sirine</figcaption></figure>
+                <figure class="unlimited-card"><div class="unlimited-photo" oncontextmenu="return false"><img src="https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601620/akino-stock-unlimited/api1tt2ctlbfflzcky78.jpg" alt="Stock Unlimited - Mesin W16 + Sirine" loading="lazy" draggable="false"><span class="unlimited-shield" aria-hidden="true"></span></div><figcaption>Mesin W16 + Sirine</figcaption></figure>
+                <figure class="unlimited-card"><div class="unlimited-photo" oncontextmenu="return false"><img src="https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601622/akino-stock-unlimited/i4eebjurbw18cf9htgdx.jpg" alt="Stock Unlimited - Mesin W16 + Sirine" loading="lazy" draggable="false"><span class="unlimited-shield" aria-hidden="true"></span></div><figcaption>Mesin W16 + Sirine</figcaption></figure>
+                <figure class="unlimited-card"><div class="unlimited-photo" oncontextmenu="return false"><img src="https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601624/akino-stock-unlimited/ukl0e6xgepwuv2v468fz.jpg" alt="Stock Unlimited - Mesin W16 + Sirine" loading="lazy" draggable="false"><span class="unlimited-shield" aria-hidden="true"></span></div><figcaption>Mesin W16 + Sirine</figcaption></figure>
+                <figure class="unlimited-card"><div class="unlimited-photo" oncontextmenu="return false"><img src="https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601625/akino-stock-unlimited/a73nrr0qn2l9e0afz6lb.jpg" alt="Stock Unlimited - Mesin W16 + Sirine" loading="lazy" draggable="false"><span class="unlimited-shield" aria-hidden="true"></span></div><figcaption>Mesin W16 + Sirine</figcaption></figure>
+                <figure class="unlimited-card"><div class="unlimited-photo" oncontextmenu="return false"><img src="https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601627/akino-stock-unlimited/i86knuizbv6iilhl2ryz.jpg" alt="Stock Unlimited - Mesin W16 + Sirine" loading="lazy" draggable="false"><span class="unlimited-shield" aria-hidden="true"></span></div><figcaption>Mesin W16 + Sirine</figcaption></figure>
+                <figure class="unlimited-card"><div class="unlimited-photo" oncontextmenu="return false"><img src="https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601628/akino-stock-unlimited/rlqqrhu3uylddsieked7.jpg" alt="Stock Unlimited - Mesin W16 + Sirine" loading="lazy" draggable="false"><span class="unlimited-shield" aria-hidden="true"></span></div><figcaption>Mesin W16 + Sirine</figcaption></figure>
+                <figure class="unlimited-card"><div class="unlimited-photo" oncontextmenu="return false"><img src="https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601629/akino-stock-unlimited/klbzzng7vcviwsv8puzd.jpg" alt="Stock Unlimited - Mesin W16 + Sirine" loading="lazy" draggable="false"><span class="unlimited-shield" aria-hidden="true"></span></div><figcaption>Mesin W16 + Sirine</figcaption></figure>
+                <figure class="unlimited-card"><div class="unlimited-photo" oncontextmenu="return false"><img src="https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601631/akino-stock-unlimited/uruegdlehs5gqnymzkwq.jpg" alt="Stock Unlimited - Mesin W16 + Sirine" loading="lazy" draggable="false"><span class="unlimited-shield" aria-hidden="true"></span></div><figcaption>Mesin W16 + Sirine</figcaption></figure>
+            </div>
+        </div>
+    </section>
+    <div class="sec-divider"><hr /></div>
     <section class="sec" style="padding-top:0.5rem;padding-bottom:0.5rem">
         <div class="container">
             <div class="limited-banner reveal">
@@ -3391,7 +3436,7 @@
     });
   }
 </script>
-    <script src="jastip-cta.js?v=4.8.9"></script>
+    <script src="jastip-cta.js?v=4.9.0"></script>
   <script src="assets/nav.js?v=2"></script>
 </body>
 </html>
