@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <link rel="manifest" href="/manifest.json?v=4.9.0" />
+  <link rel="manifest" href="/manifest.json?v=4.9.1" />
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.0"></script>
+  <script src="firebase-init.js?v=4.9.1"></script>
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -589,9 +589,9 @@
     .hidden { display:none !important; }
   </style>
   <link rel="stylesheet" href="jastip-cta.css">
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.0">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.0">
-  <script src="assets/theme-sync.js?v=4.9.0" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.1">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.1">
+  <script src="assets/theme-sync.js?v=4.9.1" defer></script>
 </head>
 <body>
   <div class="toast" id="toast"><i class="fas fa-exclamation-circle"></i> <span id="toastMessage"></span></div>
@@ -1124,6 +1124,15 @@
       const m = document.getElementById('login-type').value;
       const p = document.getElementById('payment').value;
       let msg = `Order Layanan: ${s}\nMetode: ${m}\nPembayaran: ${p}`;
+      const mobilPilihan = new URLSearchParams(window.location.search).get('mobil');
+      const fotoMobil = new URLSearchParams(window.location.search).get('foto');
+      if (mobilPilihan) msg += `\nMobil: ${mobilPilihan} (Mesin W16 + Sirine)`;
+      const hargaData = SERVICE_PRICES[s];
+      if (hargaData) {
+        const harga = m === 'Data Akun' ? hargaData.login : (m === 'Lewat Room' ? hargaData.room : null);
+        if (harga) msg += `\nHarga: ${formatIDR(harga)}`;
+      }
+      if (fotoMobil && fotoMobil.startsWith('https://res.cloudinary.com/')) msg += `\nFoto mobil: ${fotoMobil}`;
 
       const subType = document.getElementById('sub-type');
       const subPart = document.getElementById('sub-part');
@@ -1279,6 +1288,7 @@
     // ============================================================
     const params = new URLSearchParams(window.location.search);
     const serviceParam = params.get('service');
+    const mobilParam = params.get('mobil');
 
     // Daftar layanan error (tidak tersedia)
     const errorServices = ["Tune Up", "Tune Up Suara Asli / ECU", "FFA / Ghoib", "FFA / Ghoib Suara Asli / ECU", "Glitch", "Glitch Suara Asli / ECU", "Spek Brake Boost", "Akun King (Suntik Rank)", "Akun King + Coin + Uang", "Akun King + Coin + Uang + Custom ID", "Akun King + Coin + Uang + All Premium Car + Event Car"];
@@ -1286,8 +1296,8 @@
     if (serviceParam) {
       // Set service
       document.getElementById('selected-service').value = serviceParam;
-      document.getElementById('serviceLabel').textContent = serviceParam;
-      document.getElementById('serviceBadge').innerHTML = '<i class="fas fa-cube"></i> ' + serviceParam;
+      document.getElementById('serviceLabel').textContent = mobilParam ? serviceParam + ' — ' + mobilParam : serviceParam;
+      document.getElementById('serviceBadge').innerHTML = '<i class="fas fa-cube"></i> ' + serviceParam + (mobilParam ? ' — ' + mobilParam : '');
 
       // Update thumbnail
       updateThumbnail(serviceParam);
@@ -1353,7 +1363,7 @@
       document.getElementById('liveryFields').classList.toggle('visible', serviceParam === 'Request Livery Mobil');
       
       // Stock fields
-      document.getElementById('stockFields').classList.toggle('visible', serviceParam === 'Stock Mobil Murah' || serviceParam.includes('Stock'));
+      document.getElementById('stockFields').classList.toggle('visible', serviceParam === 'Stock Mobil Murah' || serviceParam === 'Stock Mobil Murah dan Secret Car');
 
       // Error services
       if (errorServices.includes(serviceParam)) {
@@ -1401,7 +1411,7 @@
       });
     }
   </script>
-  <script src="jastip-cta.js?v=4.9.0"></script>
+  <script src="jastip-cta.js?v=4.9.1"></script>
   <script src="assets/nav.js?v=2"></script>
 </body>
 </html>
