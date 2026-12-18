@@ -13,11 +13,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
-    <link rel="manifest" href="/manifest.json?v=4.9.2" />
+    <link rel="manifest" href="/manifest.json?v=4.9.3" />
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<script src="firebase-init.js?v=4.9.2"></script>
+<script src="firebase-init.js?v=4.9.3"></script>
     <meta name="theme-color" content="#3B82F6" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -2383,9 +2383,9 @@
         }
     </style>
     <link rel="stylesheet" href="jastip-cta.css">
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.2">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.2">
-  <script src="assets/theme-sync.js?v=4.9.2" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.3">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.3">
+  <script src="assets/theme-sync.js?v=4.9.3" defer></script>
 </head>
 <body>
     <nav class="navbar" id="navbar">
@@ -2453,6 +2453,25 @@
         .unlimited-shield{position:absolute;inset:0;background:transparent}
         .unlimited-card figcaption{padding:.65rem .8rem;text-align:center;font-weight:700;color:var(--fg)}
         .unlimited-card .unlimited-order{display:block;margin:0 .8rem .8rem;text-align:center;padding:.65rem 1rem}
+
+        .unlimited-photo{cursor:zoom-in}
+        .unlimited-lightbox{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:.75rem}
+        .unlimited-lightbox.active{display:flex}
+        .unlimited-lb-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+        .unlimited-lb-content{position:relative;width:100%;max-width:640px;max-height:94dvh;overflow-y:auto;background:var(--bg-secondary);border:1px solid var(--border-hover);border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+        .unlimited-lb-photo{position:relative;line-height:0;aspect-ratio:1/1;max-height:72dvh;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:#0a0a12}
+        .unlimited-lb-photo img{width:100%;height:auto;max-height:72dvh;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
+        .unlimited-lb-shield{position:absolute;inset:0;background:transparent}
+        .unlimited-lb-info{padding:1rem 1.1rem 1.2rem;text-align:center}
+        .unlimited-lb-caption{font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:var(--fg)}
+        .unlimited-lb-price{color:var(--fg-dim);font-size:.85rem;margin:.25rem 0 .8rem}
+        .unlimited-lb-price strong{color:var(--accent)}
+        .unlimited-lb-order{display:block;padding:.8rem 1rem;border-radius:999px;background:var(--accent);color:#14141f;font-weight:800;text-decoration:none}
+        .unlimited-lb-close{position:fixed;top:.9rem;right:.9rem;z-index:310;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:1rem;display:none;align-items:center;justify-content:center;cursor:pointer}
+        .unlimited-lightbox.active~.unlimited-lb-close{display:flex}
+        .unlimited-lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:1.1rem;display:flex;align-items:center;justify-content:center;cursor:pointer}
+        .unlimited-lb-prev{left:.5rem}.unlimited-lb-next{right:.5rem}
+        .unlimited-lb-counter{position:absolute;top:.6rem;left:.6rem;z-index:5;background:rgba(0,0,0,.55);color:#fff;font-size:.75rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;pointer-events:none}
     </style>
     <section class="sec" id="stock-unlimited" style="padding-top:0.5rem;padding-bottom:0.5rem">
         <div class="unlimited-wrap">
@@ -2481,6 +2500,25 @@
             <div class="unlimited-pageinfo" id="unlimitedPageInfo"></div>
         </div>
     </section>
+
+    <div class="unlimited-lightbox" id="unlimitedLightbox" role="dialog" aria-modal="true" aria-label="Foto mobil diperbesar">
+        <div class="unlimited-lb-backdrop" id="unlimitedLbBackdrop"></div>
+        <div class="unlimited-lb-content" id="unlimitedLbContent">
+            <div class="unlimited-lb-photo" oncontextmenu="return false">
+                <img id="unlimitedLbImg" src="" alt="Stock Unlimited - Mesin W16 + Sirine" draggable="false">
+                <span class="unlimited-lb-shield" aria-hidden="true"></span>
+                <span class="unlimited-lb-counter" id="unlimitedLbCounter"></span>
+                <button type="button" class="unlimited-lb-nav unlimited-lb-prev" id="unlimitedLbPrev" aria-label="Foto sebelumnya">&#8249;</button>
+                <button type="button" class="unlimited-lb-nav unlimited-lb-next" id="unlimitedLbNext" aria-label="Foto berikutnya">&#8250;</button>
+            </div>
+            <div class="unlimited-lb-info">
+                <div class="unlimited-lb-caption" id="unlimitedLbCaption"></div>
+                <div class="unlimited-lb-price">Via Data Akun <strong>Rp3.000</strong> &middot; Via Room <strong>Rp5.000</strong></div>
+                <a class="unlimited-lb-order" id="unlimitedLbOrder" href="#"><i class="fas fa-shopping-cart"></i> Pesan</a>
+            </div>
+        </div>
+    </div>
+    <button type="button" class="unlimited-lb-close" id="unlimitedLbClose" aria-label="Tutup">&times;</button>
     <script>
     (function(){
       var PER_PAGE=12; /* 12 foto/page: HP 2 kolom x 6 baris. Foto terbaru di page 1, foto lama otomatis masuk page berikutnya. */
@@ -2522,7 +2560,160 @@
       }
       window.__unlimitedPaginate=paginate;
       paginate(PER_PAGE);
+      /* Lightbox perbesar foto (pola stockmobil): klik foto -> besar, tutup, geser prev/next + swipe */
+      var lb=document.getElementById('unlimitedLightbox');
+      var lbImg=document.getElementById('unlimitedLbImg');
+      var lbCap=document.getElementById('unlimitedLbCaption');
+      var lbOrder=document.getElementById('unlimitedLbOrder');
+      var lbCounter=document.getElementById('unlimitedLbCounter');
+      var allCards=Array.prototype.slice.call(grid.querySelectorAll('.unlimited-card'));
+      var lbIndex=0;
+      function showLb(i){
+        lbIndex=(i+allCards.length)%allCards.length;
+        var card=allCards[lbIndex];
+        var img=card.querySelector('.unlimited-photo img');
+        var cap=card.querySelector('figcaption');
+        var order=card.querySelector('a.unlimited-order');
+        /* foto besar: naikkan lebar Cloudinary w_800 -> w_1400 */
+        lbImg.src=img.src.replace('/w_800,','/w_1400,');
+        lbImg.alt=img.alt;
+        lbCap.textContent=cap?cap.textContent.trim():'';
+        lbCounter.textContent=(lbIndex+1)+' / '+allCards.length;
+        if(order){ lbOrder.href=order.getAttribute('href'); lbOrder.innerHTML=order.innerHTML; }
+      }
+      function openLb(i){ showLb(i); lb.classList.add('active'); document.body.style.overflow='hidden'; }
+      function closeLb(){ lb.classList.remove('active'); document.body.style.overflow=''; }
+      window.__unlimitedOpenLightbox=openLb;
+      allCards.forEach(function(card,i){
+        var photo=card.querySelector('.unlimited-photo');
+        if(photo){ photo.setAttribute('role','button'); photo.setAttribute('aria-label','Perbesar foto '+(i+1));
+          photo.addEventListener('click',function(){ openLb(i); }); }
+      });
+      document.getElementById('unlimitedLbBackdrop').addEventListener('click',closeLb);
+      document.getElementById('unlimitedLbClose').addEventListener('click',closeLb);
+      document.getElementById('unlimitedLbPrev').addEventListener('click',function(e){e.stopPropagation();showLb(lbIndex-1);});
+      document.getElementById('unlimitedLbNext').addEventListener('click',function(e){e.stopPropagation();showLb(lbIndex+1);});
+      document.addEventListener('keydown',function(e){
+        if(!lb.classList.contains('active')) return;
+        if(e.key==='Escape') closeLb();
+        if(e.key==='ArrowLeft') showLb(lbIndex-1);
+        if(e.key==='ArrowRight') showLb(lbIndex+1);
+      });
+      var touchX=null,touchY=null;
+      var lbContent=document.getElementById('unlimitedLbContent');
+      lbContent.addEventListener('touchstart',function(e){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;},{passive:true});
+      lbContent.addEventListener('touchend',function(e){
+        if(touchX===null) return;
+        var dx=e.changedTouches[0].clientX-touchX, dy=e.changedTouches[0].clientY-touchY;
+        if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)) showLb(lbIndex+(dx<0?1:-1));
+        else if(dy>90 && lbContent.scrollTop<=0) closeLb();
+        touchX=null;touchY=null;
+      },{passive:true});
+
     })();
+    </script>
+
+    <div class="sec-divider"><hr /></div>
+    <section class="sec" aria-label="Kolom komentar">
+        <div class="gb-wrap">
+            <div class="gb">
+                <div class="gb-hdr">
+                    <h2><i class="fas fa-comments" style="color:var(--accent);margin-right:0.4rem"></i>Komentar Klien</h2>
+                    <p>Tulis pengalaman kamu membeli Stock Unlimited di sini</p>
+                </div>
+                <form id="messageForm">
+                    <label for="gb-name">Nama</label>
+                    <input type="text" id="gb-name" required placeholder="Masukkan nama kamu" />
+                    <label for="gb-msg">Komentar</label>
+                    <textarea id="gb-msg" rows="3" required placeholder="Tulis pengalaman kamu..."></textarea>
+                    <button type="submit" class="gb-submit"><i class="fas fa-paper-plane"></i> Kirim Komentar</button>
+                </form>
+                <div id="gbMsgs" class="gb-msgs"></div>
+            </div>
+        </div>
+    </section>
+    <div class="toast-container" id="toastContainer"></div>
+    <script>
+        function showToast(message, type, duration) {
+            if (type === undefined) type = 'info';
+            if (duration === undefined) duration = 4000;
+            var container = document.getElementById('toastContainer');
+            if (!container) return;
+            var toast = document.createElement('div');
+            toast.className = 'toast ' + type;
+            var iconMap = { info: 'fa-info-circle', success: 'fa-check-circle', error: 'fa-exclamation-circle',
+                warning: 'fa-triangle-exclamation' };
+            var icon = iconMap[type] || 'fa-info-circle';
+            toast.innerHTML = '<i class="fas ' + icon + '"></i> ' + message;
+            container.appendChild(toast);
+            toast.offsetHeight;
+            toast.classList.add('show');
+            setTimeout(function() {
+                toast.classList.remove('show');
+                setTimeout(function() { if (toast.parentNode) toast.remove(); }, 400);
+            }, duration);
+        }
+    </script>
+    <script type="module">
+        import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, query, orderBy, limit, serverTimestamp, onSnapshot, startAfter, getDocs } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore.js";
+
+        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        var gbForm = document.getElementById('messageForm'),
+            gbMsgs = document.getElementById('gbMsgs');
+        var lastVisible = null,
+            loading = false;
+
+        function escGb(t) { var d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; }
+
+        gbForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            var name = document.getElementById('gb-name').value.trim();
+            var message = document.getElementById('gb-msg').value.trim();
+            if (name && message) {
+                try {
+                    await addDoc(collection(db, "messages"), { name, message, timestamp: serverTimestamp() });
+                    gbForm.reset();
+                    showToast('Komentar berhasil dikirim!', 'success');
+                } catch (err) {
+                    showToast('Gagal mengirim komentar. Silakan coba lagi.', 'error');
+                }
+            }
+        });
+
+        function loadMessages() {
+            onSnapshot(query(collection(db, "messages"), orderBy("timestamp", "desc"), limit(10)), (snap) => {
+                gbMsgs.innerHTML = '';
+                snap.forEach((d) => renderMsg(d.data()));
+                gbMsgs.scrollTop = 0;
+                if (snap.docs.length > 0) lastVisible = snap.docs[snap.docs.length - 1];
+            });
+        }
+
+        gbMsgs.addEventListener("scroll", async function() {
+            if (loading) return;
+            if (gbMsgs.scrollTop + gbMsgs.clientHeight >= gbMsgs.scrollHeight - 10) {
+                loading = true;
+                if (lastVisible) {
+                    var snap = await getDocs(query(collection(db, "messages"), orderBy("timestamp", "desc"),
+                        startAfter(lastVisible), limit(10)));
+                    snap.forEach((d) => renderMsg(d.data()));
+                    if (snap.docs.length > 0) lastVisible = snap.docs[snap.docs.length - 1];
+                }
+                loading = false;
+            }
+        });
+
+        function renderMsg(data) {
+            var div = document.createElement("div");
+            div.className = "gb-msg";
+            div.innerHTML = "<strong>" + escGb(data.name) + "</strong><p>" + escGb(data.message) + "</p><small>" + (data.timestamp ?
+                new Date(data.timestamp.seconds * 1000).toLocaleString() : "") + "</small>";
+            gbMsgs.appendChild(div);
+        }
+        loadMessages();
     </script>
 
       <footer class="footer" aria-label="Footer">
@@ -2575,7 +2766,7 @@
             });
         }
     </script>
-    <script src="jastip-cta.js?v=4.9.2"></script>
+    <script src="jastip-cta.js?v=4.9.3"></script>
   <script src="assets/nav.js?v=2"></script>
 </body>
 </html>
