@@ -13,11 +13,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
-    <link rel="manifest" href="/manifest.json?v=4.9.1" />
+    <link rel="manifest" href="/manifest.json?v=4.9.2" />
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<script src="firebase-init.js?v=4.9.1"></script>
+<script src="firebase-init.js?v=4.9.2"></script>
     <meta name="theme-color" content="#3B82F6" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -2383,9 +2383,9 @@
         }
     </style>
     <link rel="stylesheet" href="jastip-cta.css">
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.1">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.1">
-  <script src="assets/theme-sync.js?v=4.9.1" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.2">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.2">
+  <script src="assets/theme-sync.js?v=4.9.2" defer></script>
 </head>
 <body>
     <nav class="navbar" id="navbar">
@@ -2435,7 +2435,18 @@
         .unlimited-price strong{color:var(--accent);font-size:1.25rem}
         .unlimited-note{margin:.7rem auto 0;max-width:640px;color:#ff9d9d;font-weight:600}
         .unlimited-order{display:inline-block;margin-top:1rem;padding:.8rem 1.8rem;border-radius:999px;background:var(--accent);color:#14141f;font-weight:800;text-decoration:none}
-        .unlimited-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1.2rem}
+        .unlimited-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-top:1.2rem}
+        @media(min-width:700px){.unlimited-grid{grid-template-columns:repeat(3,1fr);gap:1rem}}
+        @media(min-width:1000px){.unlimited-grid{grid-template-columns:repeat(4,1fr)}}
+        .unlimited-card[hidden]{display:none}
+        .unlimited-card figcaption{font-size:.78rem;line-height:1.35}
+        .unlimited-card .unlimited-order{font-size:.82rem;white-space:nowrap}
+        @media(min-width:700px){.unlimited-card figcaption{font-size:.95rem}.unlimited-card .unlimited-order{font-size:1rem}}
+        .unlimited-pagination{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;align-items:center;margin:1.2rem 0 .4rem}
+        .unlimited-pagination button{min-width:2.4rem;padding:.55rem .8rem;border-radius:999px;border:1px solid var(--border-hover);background:var(--bg-card);color:var(--fg);font-weight:700;cursor:pointer}
+        .unlimited-pagination button.active{background:var(--accent);color:#14141f;border-color:var(--accent)}
+        .unlimited-pagination button:disabled{opacity:.35;cursor:default}
+        .unlimited-pageinfo{text-align:center;color:var(--fg-dim);font-size:.85rem;margin-bottom:.6rem}
         .unlimited-card{margin:0;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--bg-card)}
         .unlimited-photo{position:relative;line-height:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
         .unlimited-photo img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
@@ -2466,8 +2477,53 @@
                 <figure class="unlimited-card"><div class="unlimited-photo" oncontextmenu="return false"><img src="https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601629/akino-stock-unlimited/klbzzng7vcviwsv8puzd.jpg" alt="Stock Unlimited - Mesin W16 + Sirine" loading="lazy" draggable="false"><span class="unlimited-shield" aria-hidden="true"></span></div><figcaption>Stock Unlimited #11 &middot; Mesin W16 + Sirine</figcaption><a class="unlimited-order" href="order.html?service=Stock%20Unlimited%2FTidak%20Terbatas!&amp;mobil=Stock%20Unlimited%20%2311&amp;foto=https%3A%2F%2Fres.cloudinary.com%2Fqdbqjpcw%2Fimage%2Fupload%2Fw_800%2Cc_limit%2Cf_auto%2Cq_auto%2Fv1797601629%2Fakino-stock-unlimited%2Fklbzzng7vcviwsv8puzd.jpg"><i class="fas fa-shopping-cart"></i> Pesan Mobil #11</a></figure>
                 <figure class="unlimited-card"><div class="unlimited-photo" oncontextmenu="return false"><img src="https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601631/akino-stock-unlimited/uruegdlehs5gqnymzkwq.jpg" alt="Stock Unlimited - Mesin W16 + Sirine" loading="lazy" draggable="false"><span class="unlimited-shield" aria-hidden="true"></span></div><figcaption>Stock Unlimited #12 &middot; Mesin W16 + Sirine</figcaption><a class="unlimited-order" href="order.html?service=Stock%20Unlimited%2FTidak%20Terbatas!&amp;mobil=Stock%20Unlimited%20%2312&amp;foto=https%3A%2F%2Fres.cloudinary.com%2Fqdbqjpcw%2Fimage%2Fupload%2Fw_800%2Cc_limit%2Cf_auto%2Cq_auto%2Fv1797601631%2Fakino-stock-unlimited%2Furuegdlehs5gqnymzkwq.jpg"><i class="fas fa-shopping-cart"></i> Pesan Mobil #12</a></figure>
             </div>
+            <nav class="unlimited-pagination" id="unlimitedPagination" aria-label="Halaman foto Stock Unlimited"></nav>
+            <div class="unlimited-pageinfo" id="unlimitedPageInfo"></div>
         </div>
     </section>
+    <script>
+    (function(){
+      var PER_PAGE=12; /* 12 foto/page: HP 2 kolom x 6 baris. Foto terbaru di page 1, foto lama otomatis masuk page berikutnya. */
+      var grid=document.querySelector('.unlimited-grid');
+      var nav=document.getElementById('unlimitedPagination');
+      var info=document.getElementById('unlimitedPageInfo');
+      if(!grid||!nav) return;
+      function paginate(perPage){
+        var cards=Array.prototype.slice.call(grid.querySelectorAll('.unlimited-card'));
+        var totalPages=Math.max(1,Math.ceil(cards.length/perPage));
+        var params=new URLSearchParams(location.search);
+        var page=parseInt(params.get('page')||'1',10);
+        if(isNaN(page)||page<1) page=1;
+        if(page>totalPages) page=totalPages;
+        function render(){
+          cards.forEach(function(card,i){
+            card.hidden = !(i>=(page-1)*perPage && i<page*perPage);
+          });
+          nav.innerHTML='';
+          function btn(label,target,disabled,active){
+            var b=document.createElement('button');
+            b.type='button'; b.textContent=label; b.disabled=!!disabled;
+            if(active) b.className='active';
+            b.setAttribute('aria-label','Halaman '+target);
+            b.addEventListener('click',function(){ page=target; render();
+              var u=new URL(location.href); u.searchParams.set('page',page);
+              history.replaceState(null,'',u);
+              document.getElementById('stock-unlimited').scrollIntoView({behavior:'smooth'});
+            });
+            nav.appendChild(b);
+          }
+          btn('\u2039 Sebelumnya',page-1,page<=1,false);
+          for(var i=1;i<=totalPages;i++) btn(String(i),i,false,i===page);
+          btn('Berikutnya \u203a',page+1,page>=totalPages,false);
+          if(info) info.textContent='Halaman '+page+' dari '+totalPages+' \u00b7 '+cards.length+' foto';
+        }
+        render();
+        return {total:cards.length,totalPages:totalPages,page:page};
+      }
+      window.__unlimitedPaginate=paginate;
+      paginate(PER_PAGE);
+    })();
+    </script>
 
       <footer class="footer" aria-label="Footer">
     <div class="footer-grid">
@@ -2519,7 +2575,7 @@
             });
         }
     </script>
-    <script src="jastip-cta.js?v=4.9.1"></script>
+    <script src="jastip-cta.js?v=4.9.2"></script>
   <script src="assets/nav.js?v=2"></script>
 </body>
 </html>
