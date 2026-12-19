@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
     <title>Wallpaper - Akino Store</title>
     <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
-    <link rel="manifest" href="/manifest.json?v=4.9.7" />
+    <link rel="manifest" href="/manifest.json?v=4.9.8" />
     <meta name="theme-color" content="#3B82F6" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -31,7 +31,7 @@
     </script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js">
     </script>
-    <script src="firebase-init.js?v=4.9.7"></script>
+    <script src="firebase-init.js?v=4.9.8"></script>
 
 
     
@@ -1139,20 +1139,20 @@
         }
     </style>
     <link rel="stylesheet" href="jastip-cta.css">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.7">
-  <script src="assets/theme-sync.js?v=4.9.7" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=4.9.8">
+  <script src="assets/theme-sync.js?v=4.9.8" defer></script>
 </head>
 <body>
 
     <!-- ===== NAVBAR ===== -->
     <nav class="navbar" id="navbar">
         <div class="navbar-inner">
-            <a href="index.html?v=4.9.7" class="logo"><i class="fas fa-store"></i> Akino<span>Store</span></a>
+            <a href="index.html?v=4.9.8" class="logo"><i class="fas fa-store"></i> Akino<span>Store</span></a>
             <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html?v=4.9.7">Home</a></li>
-                <li><a href="manga.html?v=4.9.7">Manga</a></li>
-                <li><a href="wallpaper.html?v=4.9.7" class="active">Wallpaper</a></li>
-                <li><a href="about.html?v=4.9.7">About</a></li>
+                <li><a href="index.html?v=4.9.8">Home</a></li>
+                <li><a href="manga.html?v=4.9.8">Manga</a></li>
+                <li><a href="wallpaper.html?v=4.9.8" class="active">Wallpaper</a></li>
+                <li><a href="about.html?v=4.9.8">About</a></li>
                 <li><a href="https://wa.me/6289687163314" target="_blank">Contact</a></li>
             </ul>
             <div class="nav-actions">
@@ -1163,10 +1163,10 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-        <a href="index.html?v=4.9.7">Home</a>
-        <a href="manga.html?v=4.9.7">Manga</a>
-        <a href="wallpaper.html?v=4.9.7" class="active">Wallpaper</a>
-        <a href="about.html?v=4.9.7">About</a>
+        <a href="index.html?v=4.9.8">Home</a>
+        <a href="manga.html?v=4.9.8">Manga</a>
+        <a href="wallpaper.html?v=4.9.8" class="active">Wallpaper</a>
+        <a href="about.html?v=4.9.8">About</a>
         <a href="https://wa.me/6289687163314" target="_blank">Contact</a>
     </div>
 
@@ -1443,7 +1443,7 @@
             lbDownloadBtn.disabled = true;
             lbDownloadBtn.innerHTML = '<i class="fas fa-download"></i> Mengunduh...';
 
-            db.collection('wallpapers').doc(currentWallpaper.id).update({
+            if (String(currentWallpaper.id).indexOf('daily-') !== 0) db.collection('wallpapers').doc(currentWallpaper.id).update({
                 downloads: firebase.firestore.FieldValue.increment(1)
             }).catch(function(err) { console.error('Update download count:', err); });
 
@@ -1622,22 +1622,42 @@
                 return;
             }
 
-            db.collection('wallpapers')
+            // Wallpaper harian Kantor Web Akinoch (wallpapers-daily.json) digabung
+            // dengan koleksi Firestore; urut terbaru di atas, dedupe per imageUrl.
+            var dailyPromise = fetch('wallpapers-daily.json?v=4.9.8')
+                .then(function(r) { return r.ok ? r.json() : []; })
+                .catch(function() { return []; });
+            var firestorePromise = db.collection('wallpapers')
                 .orderBy('createdAt', 'desc')
                 .get()
                 .then(function(snapshot) {
-                    allWallpapers = [];
+                    var items = [];
                     snapshot.forEach(function(doc) {
-                        allWallpapers.push({
+                        var d = doc.data();
+                        items.push({
                             id: doc.id,
-                            imageUrl: doc.data().imageUrl,
-                            title: doc.data().title || 'Untitled',
-                            category: doc.data().category || 'Uncategorized',
-                            resolution: doc.data().resolution || 'Auto',
-                            downloads: doc.data().downloads || 0
+                            imageUrl: d.imageUrl,
+                            title: d.title || 'Untitled',
+                            category: d.category || 'Uncategorized',
+                            resolution: d.resolution || 'Auto',
+                            downloads: d.downloads || 0,
+                            createdAt: d.createdAt && d.createdAt.toDate ? d.createdAt.toDate().toISOString() : ''
                         });
                     });
-
+                    return items;
+                });
+            Promise.all([dailyPromise, firestorePromise])
+                .then(function(results) {
+                    var seen = {};
+                    allWallpapers = [];
+                    results[0].concat(results[1]).forEach(function(wp) {
+                        if (!wp.imageUrl || seen[wp.imageUrl]) return;
+                        seen[wp.imageUrl] = true;
+                        allWallpapers.push(wp);
+                    });
+                    allWallpapers.sort(function(a, b) {
+                        return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+                    });
                     applyFilters();
                 })
                 .catch(function(err) {
@@ -1663,7 +1683,7 @@
                     sessionStorage.removeItem('sw_reloaded');
                 }, 10000);
             } else {
-                navigator.serviceWorker.register('/sw.js?v=4.9.7')
+                navigator.serviceWorker.register('/sw.js?v=4.9.8')
                     .then(function(reg) {
                         console.log('✅ SW registered');
                         reg.update();
@@ -1681,6 +1701,6 @@
             }
         }
     </script>
-    <script src="jastip-cta.js?v=4.9.7"></script>
+    <script src="jastip-cta.js?v=4.9.8"></script>
 </body>
 </html>
