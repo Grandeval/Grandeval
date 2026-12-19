@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <link rel="manifest" href="/manifest.json?v=4.9.6" />
+  <link rel="manifest" href="/manifest.json?v=4.9.7" />
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.6"></script>
+  <script src="firebase-init.js?v=4.9.7"></script>
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -660,9 +660,9 @@
     }
   </style>
   <link rel="stylesheet" href="jastip-cta.css">
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.6">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.6">
-  <script src="assets/theme-sync.js?v=4.9.6" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.7">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.7">
+  <script src="assets/theme-sync.js?v=4.9.7" defer></script>
 </head>
 <body>
   <!-- TOAST NOTIFICATION -->
@@ -1028,7 +1028,7 @@
 
       // === COIN / UANG ===
       { name: "Nambah Koin", price: 5000, image: "20240911_122850_0000.png", desc: "Nambah koin. <span class='highlight'>5rb via data akun.</span>", note: "Wajib pilih metode data akun", kategori: "Coin/Uang", priceLogin: 5000, onlyLogin: true, cpm410: true },
-      { name: "Nambah Mata Uang", price: 3000, image: "20240911_122850_0000.png", desc: "Nambah mata uang. <span class='highlight'>3rb via data akun, 5rb via room.</span>", note: "", kategori: "Coin/Uang", priceLogin: 3000, priceRoom: 5000, cpm410: true, gallery: "stockunlimited.html" },
+      { name: "Nambah Mata Uang", price: 3000, image: "20240911_122850_0000.png", desc: "Nambah mata uang. <span class='highlight'>3rb via data akun, 5rb via room.</span>", note: "", kategori: "Coin/Uang", priceLogin: 3000, priceRoom: 5000, cpm410: true },
       { name: "Bundle Uang + Koin (bebas req koin)", price: 8000, image: "20240911_122850_0000.png", desc: "Paket hemat uang + koin (request jumlah koin).", note: "Wajib pilih metode data akun", kategori: "Coin/Uang", priceLogin: 8000, onlyLogin: true },
 
       // === AKUN KING – 4 VARIAN (TIDAK TERSEDIA) ===
@@ -1075,7 +1075,7 @@
 
       // === LIVERY & STOCK ===
       { name: "Request Livery Mobil", price: 20000, image: "20240911_123629_0000.png", desc: "Desain livery sesuai request", note: "Tergantung tingkat kesulitan", kategori: "Livery", priceRange: true },
-      { name: "Stock Unlimited/Tidak Terbatas!", price: 3000, image: "https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601615/akino-stock-unlimited/lbwsnrqztjia4quqhowj.jpg", desc: "Stock mobil unlimited/tidak terbatas, mesin W16 + sirine. <span class='highlight'>3rb via data akun, 5rb via room.</span>", note: "Barang yang sudah dibeli bukan tanggung jawab kami!", kategori: "Lainnya", priceLogin: 3000, priceRoom: 5000, cpm410: true },
+      { name: "Stock Unlimited/Tidak Terbatas!", price: 3000, image: "https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601615/akino-stock-unlimited/lbwsnrqztjia4quqhowj.jpg", desc: "Stock mobil unlimited/tidak terbatas, mesin W16 + sirine. <span class='highlight'>3rb via data akun, 5rb via room.</span>", note: "Barang yang sudah dibeli bukan tanggung jawab kami!", kategori: "Lainnya", priceLogin: 3000, priceRoom: 5000, cpm410: true, gallery: "stockunlimited.html" },
       { name: "Stock Mobil Murah dan Secret Car", price: 0, image: "20240911_125134_0000.png", desc: "Pilih sendiri mobil dari stok", note: "", kategori: "Lainnya", isSpecial: true },
 
       // === PEMBARUAN CPM 1 VERSI GAME 4.10.0 ===
@@ -1298,10 +1298,9 @@
             </div>
           `;
         } else {
-          const orderUrl = `order.html?service=${encodeURIComponent(service.name)}`;
+          const orderUrl = service.gallery ? service.gallery : `order.html?service=${encodeURIComponent(service.name)}`;
           btnHtml = `
             <div class="btn-order-group">
-              ${service.gallery ? `<a href="${service.gallery}" class="btn-order"><i class="fas fa-images"></i> Lihat Foto</a>` : ''}
               <a href="${orderUrl}" class="btn-order"><i class="fas fa-cart-plus"></i> Pesan</a>
               <button class="btn-order" onclick="shareService('${service.name}')"><i class="fas fa-share-alt"></i> Bagikan</button>
             </div>
@@ -1682,7 +1681,7 @@
       });
     }
   </script>
-  <script src="jastip-cta.js?v=4.9.6"></script>
+  <script src="jastip-cta.js?v=4.9.7"></script>
   <script src="assets/nav.js?v=2"></script>
 </body>
 </html>
