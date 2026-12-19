@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <link rel="manifest" href="/manifest.json?v=4.9.13" />
+  <link rel="manifest" href="/manifest.json?v=4.9.14" />
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.13"></script>
+  <script src="firebase-init.js?v=4.9.14"></script>
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -589,13 +589,13 @@
     .hidden { display:none !important; }
   </style>
   <link rel="stylesheet" href="jastip-cta.css">
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.13">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.13">
-  <script src="assets/theme-sync.js?v=4.9.13" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.14">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.14">
+  <script src="assets/theme-sync.js?v=4.9.14" defer></script>
 
   <style>
 
-    /* === Akino UI polish v4.9.13 (Kantor Web, 19 Des 2026) ===
+    /* === Akino UI polish v4.9.14 (Kantor Web, 19 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -1093,6 +1093,16 @@
       "ID Custom", "Nick Tanpa Batas", "Nick Berwarna", "Pakaian Premium", "Pakaian Klan", "Pakaian King"
     ];
 
+
+    // Katalog Stock Unlimited untuk checkout keranjang (kode -> merk/type+livery + foto)
+    const STOCK_UNLIMITED_CATALOG = {"19": {"name": "Nissan Skyline — Livery Fame Tribal Pink-Hitam", "foto": "https://res.cloudinary.com/dlwwy1f80/image/upload/w_800,c_limit,f_auto,q_auto/v1797678346/akino-stock-unlimited/qcsyrxoyxvwybpi6djph.jpg"}, "13": {"name": "BMW M2 Coupe — Livery Anime Akane Kurokawa", "foto": "https://res.cloudinary.com/dlwwy1f80/image/upload/w_800,c_limit,f_auto,q_auto/v1797675466/akino-stock-unlimited/recbbo7p1yy0ngodclre.jpg"}, "14": {"name": "BMW M4 Coupe — Livery Anime Merah-Putih", "foto": "https://res.cloudinary.com/dlwwy1f80/image/upload/w_800,c_limit,f_auto,q_auto/v1797675468/akino-stock-unlimited/wgxyp474pojysskoalyb.jpg"}, "15": {"name": "Toyota Fortuner — Livery Nailong Kuning", "foto": "https://res.cloudinary.com/dlwwy1f80/image/upload/w_800,c_limit,f_auto,q_auto/v1797675470/akino-stock-unlimited/ngobmojszirjwgxtyvca.jpg"}, "16": {"name": "Maserati MC20 — Livery Genshin Impact Hu Tao", "foto": "https://res.cloudinary.com/dlwwy1f80/image/upload/w_800,c_limit,f_auto,q_auto/v1797675471/akino-stock-unlimited/kgcypkojbhiagnvyfi2b.jpg"}, "17": {"name": "Ferrari LaFerrari — Livery Anime Idolmaster 07", "foto": "https://res.cloudinary.com/dlwwy1f80/image/upload/w_800,c_limit,f_auto,q_auto/v1797675472/akino-stock-unlimited/gzn7adkkjgtu4a90kuyl.jpg"}, "18": {"name": "Nissan Silvia S15 — Livery Anime Meira", "foto": "https://res.cloudinary.com/dlwwy1f80/image/upload/w_800,c_limit,f_auto,q_auto/v1797675473/akino-stock-unlimited/qjmuwelkfssgg5pimpys.jpg"}, "1": {"name": "BMW M3 E46 Coupe — Livery Anime", "foto": "https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601615/akino-stock-unlimited/lbwsnrqztjia4quqhowj.jpg"}, "2": {"name": "Mazda RX-8 — Livery Anime Ungu", "foto": "https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601616/akino-stock-unlimited/j2ygugrtv5lmobwuqsgt.jpg"}, "3": {"name": "Toyota Supra MK4 — Livery Oranye Api Hijau", "foto": "https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601618/akino-stock-unlimited/c8gowivy4uqspltcacu2.jpg"}, "4": {"name": "Toyota GT86 — Livery Anime Pink", "foto": "https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601619/akino-stock-unlimited/xga8fqofxbxqsarqpcny.jpg"}, "5": {"name": "Nissan Z — Livery Api Ungu", "foto": "https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601620/akino-stock-unlimited/api1tt2ctlbfflzcky78.jpg"}, "6": {"name": "Mazda RX-7 FD — Livery Anime 69", "foto": "https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601622/akino-stock-unlimited/i4eebjurbw18cf9htgdx.jpg"}, "7": {"name": "Mobil Klasik Vintage — Livery Anime Hitam-Merah", "foto": "https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601624/akino-stock-unlimited/ukl0e6xgepwuv2v468fz.jpg"}, "8": {"name": "Volkswagen Beetle Klasik — Livery Anime Pink", "foto": "https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601625/akino-stock-unlimited/a73nrr0qn2l9e0afz6lb.jpg"}, "9": {"name": "Alfa Romeo Stelvio — Livery Anime", "foto": "https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601627/akino-stock-unlimited/i86knuizbv6iilhl2ryz.jpg"}, "10": {"name": "Range Rover Sport — Livery Anime", "foto": "https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601628/akino-stock-unlimited/rlqqrhu3uylddsieked7.jpg"}, "11": {"name": "Toyota Hilux Pickup — Neon Ungu", "foto": "https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601629/akino-stock-unlimited/klbzzng7vcviwsv8puzd.jpg"}, "12": {"name": "Buggy Off-Road — Livery Anime Pink", "foto": "https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601631/akino-stock-unlimited/uruegdlehs5gqnymzkwq.jpg"}};
+    function keranjangItems() {
+      const raw = new URLSearchParams(window.location.search).get('keranjang');
+      if (!raw) return [];
+      return raw.split(',').map(x => x.trim()).filter((v,i,a) => STOCK_UNLIMITED_CATALOG[v] && a.indexOf(v)===i)
+        .map(num => ({ num, name: STOCK_UNLIMITED_CATALOG[num].name, foto: STOCK_UNLIMITED_CATALOG[num].foto }));
+    }
+
     function updatePrice(method) {
       const name = document.getElementById('selected-service').value;
       const data = SERVICE_PRICES[name];
@@ -1104,6 +1114,9 @@
         return;
       }
       let price = 0, methodText = '';
+      const cartItems = (name === 'Stock Unlimited/Tidak Terbatas!') ? keranjangItems() : [];
+      const qty = cartItems.length || 1;
+      const qtySuffix = cartItems.length > 1 ? ' (' + cartItems.length + ' mobil)' : '';
       if (data.onlyRoom) {
         price = data.room;
         methodText = 'Hanya via Room';
@@ -1116,19 +1129,19 @@
         methodEl.textContent = methodText;
       } else {
         if (method === 'Data Akun') {
-          price = data.login;
-          methodText = 'via Data Akun';
+          price = data.login * qty;
+          methodText = 'via Data Akun' + qtySuffix;
           priceVal.innerHTML = formatIDR(price) + ' <span class="price-myr">' + formatMYR(price) + '</span>';
           methodEl.textContent = methodText;
         } else if (method === 'Lewat Room') {
-          price = data.room;
-          methodText = 'via Room';
+          price = data.room * qty;
+          methodText = 'via Room' + qtySuffix;
           priceVal.innerHTML = formatIDR(price) + ' <span class="price-myr">' + formatMYR(price) + '</span>';
           methodEl.textContent = methodText;
         } else {
-          priceVal.innerHTML = formatIDR(data.login) + ' <span class="price-myr">' + formatMYR(data.login) + '</span> / ' +
-                               formatIDR(data.room) + ' <span class="price-myr">' + formatMYR(data.room) + '</span>';
-          methodEl.textContent = 'Data Akun / Room';
+          priceVal.innerHTML = formatIDR(data.login * qty) + ' <span class="price-myr">' + formatMYR(data.login * qty) + '</span> / ' +
+                               formatIDR(data.room * qty) + ' <span class="price-myr">' + formatMYR(data.room * qty) + '</span>';
+          methodEl.textContent = 'Data Akun / Room' + qtySuffix;
         }
       }
     }
@@ -1171,13 +1184,23 @@
       let msg = `Order Layanan: ${s}\nMetode: ${m}\nPembayaran: ${p}`;
       const mobilPilihan = new URLSearchParams(window.location.search).get('mobil');
       const fotoMobil = new URLSearchParams(window.location.search).get('foto');
-      if (mobilPilihan) msg += `\nMobil: ${mobilPilihan} (Mesin W16 + Sirine)`;
+      const cartItems = (s === 'Stock Unlimited/Tidak Terbatas!') ? keranjangItems() : [];
       const hargaData = SERVICE_PRICES[s];
-      if (hargaData) {
-        const harga = m === 'Data Akun' ? hargaData.login : (m === 'Lewat Room' ? hargaData.room : null);
-        if (harga) msg += `\nHarga: ${formatIDR(harga)}`;
+      if (cartItems.length) {
+        msg += `\nJumlah mobil: ${cartItems.length} mobil (Mesin W16 + Sirine)`;
+        cartItems.forEach((c, i) => { msg += `\n${i + 1}. Stock Unlimited #${c.num} - ${c.name}\n   Foto: ${c.foto}`; });
+        if (hargaData) {
+          const perMobil = m === 'Data Akun' ? hargaData.login : (m === 'Lewat Room' ? hargaData.room : null);
+          if (perMobil) msg += `\nHarga per mobil: ${formatIDR(perMobil)}\nTotal harga: ${formatIDR(perMobil * cartItems.length)}`;
+        }
+      } else {
+        if (mobilPilihan) msg += `\nMobil: ${mobilPilihan} (Mesin W16 + Sirine)`;
+        if (hargaData) {
+          const harga = m === 'Data Akun' ? hargaData.login : (m === 'Lewat Room' ? hargaData.room : null);
+          if (harga) msg += `\nHarga: ${formatIDR(harga)}`;
+        }
+        if (fotoMobil && fotoMobil.startsWith('https://res.cloudinary.com/')) msg += `\nFoto mobil: ${fotoMobil}`;
       }
-      if (fotoMobil && fotoMobil.startsWith('https://res.cloudinary.com/')) msg += `\nFoto mobil: ${fotoMobil}`;
 
       const subType = document.getElementById('sub-type');
       const subPart = document.getElementById('sub-part');
@@ -1268,7 +1291,8 @@
         } else if (priceData.onlyLogin) {
           price.textContent = formatIDR(priceData.login);
         } else {
-          price.textContent = formatIDR(priceData.login) + ' / ' + formatIDR(priceData.room);
+          const cartQty = (serviceName === 'Stock Unlimited/Tidak Terbatas!') ? (keranjangItems().length || 1) : 1;
+          price.textContent = formatIDR(priceData.login * cartQty) + ' / ' + formatIDR(priceData.room * cartQty) + (cartQty > 1 ? ' (' + cartQty + ' mobil)' : '');
         }
       } else {
         price.textContent = 'Rp 0';
@@ -1341,8 +1365,10 @@
     if (serviceParam) {
       // Set service
       document.getElementById('selected-service').value = serviceParam;
-      document.getElementById('serviceLabel').textContent = mobilParam ? serviceParam + ' — ' + mobilParam : serviceParam;
-      document.getElementById('serviceBadge').innerHTML = '<i class="fas fa-cube"></i> ' + serviceParam + (mobilParam ? ' — ' + mobilParam : '');
+      const cartInit = (serviceParam === 'Stock Unlimited/Tidak Terbatas!') ? keranjangItems() : [];
+      const cartLabel = cartInit.length ? ' — Keranjang ' + cartInit.length + ' mobil: ' + cartInit.map(c => '#' + c.num + ' ' + c.name).join(', ') : '';
+      document.getElementById('serviceLabel').textContent = mobilParam ? serviceParam + ' — ' + mobilParam : serviceParam + cartLabel;
+      document.getElementById('serviceBadge').innerHTML = '<i class="fas fa-cube"></i> ' + serviceParam + (mobilParam ? ' — ' + mobilParam : cartLabel);
 
       // Update thumbnail
       updateThumbnail(serviceParam);
@@ -1392,9 +1418,16 @@
       // Layanan normal (Login + Room) – misal Unlock Paid / Premium Car
       else {
         loginSelect.innerHTML = '<option value="">-- Harap Pilih --</option><option value="Data Akun">Data Akun</option><option value="Lewat Room">Lewat Room</option>';
-        loginSelect.value = '';
-        submitBtn.disabled = true;
-        updatePrice('');
+        const metodeParam = params.get('metode');
+        if (cartInit.length && (metodeParam === 'login' || metodeParam === 'room')) {
+          // Checkout keranjang: metode sudah dipilih sekali di keranjang, data diisi sekali di sini.
+          loginSelect.value = metodeParam === 'login' ? 'Data Akun' : 'Lewat Room';
+          toggleFields(loginSelect.value);
+        } else {
+          loginSelect.value = '';
+          submitBtn.disabled = true;
+          updatePrice('');
+        }
       }
 
       // 🔥 CEK APAKAH LAYANAN AKUN KING? Jika iya, jangan tampilkan coinFields
@@ -1456,11 +1489,11 @@
       });
     }
   </script>
-  <script src="jastip-cta.js?v=4.9.13"></script>
+  <script src="jastip-cta.js?v=4.9.14"></script>
   <script src="assets/nav.js?v=2"></script>
 
 <script>
-/* akino-ui-polish v4.9.13: reveal halus saat scroll (transform/opacity saja).
+/* akino-ui-polish v4.9.14: reveal halus saat scroll (transform/opacity saja).
    Elemen hanya disembunyikan sesudah JS jalan + di bawah layar, jadi tanpa
    JS / reduced-motion konten tetap tampil normal. */
 (function(){try{
