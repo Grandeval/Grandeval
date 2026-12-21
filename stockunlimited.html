@@ -23,11 +23,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
-    <link rel="manifest" href="/manifest.json?v=4.9.24" />
+    <link rel="manifest" href="/manifest.json?v=4.9.25" />
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<script src="firebase-init.js?v=4.9.24"></script>
+<script src="firebase-init.js?v=4.9.25"></script>
     <meta name="theme-color" content="#3B82F6" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -2392,13 +2392,13 @@
             }
         }
     </style>
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.24">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.24">
-  <script src="assets/theme-sync.js?v=4.9.24" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.25">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.25">
+  <script src="assets/theme-sync.js?v=4.9.25" defer></script>
 
   <style>
 
-    /* === Akino UI polish v4.9.24 (Kantor Web, 19 Des 2026) ===
+    /* === Akino UI polish v4.9.25 (Kantor Web, 19 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -2503,15 +2503,34 @@
         .unlimited-tools{max-width:560px;margin:.7rem auto 0}
         .unlimited-toolbar{display:flex;gap:.5rem;margin-top:.55rem;align-items:stretch}
         .unlimited-brand{flex:1 1 auto;min-width:0;position:relative;display:flex}
-        .unlimited-brand select{flex:1;min-width:0;width:100%;min-height:48px;padding:.55rem 2.2rem .55rem .95rem;border-radius:999px;border:1px solid var(--border-hover);background:var(--bg-card);color:var(--fg);font-weight:700;font-size:.92rem;cursor:pointer;appearance:none;-webkit-appearance:none;text-overflow:ellipsis}
-        .unlimited-brand select:focus{outline:2px solid var(--accent);outline-offset:1px}
-        .unlimited-brand select.active{background:var(--accent);color:#14141f;border-color:var(--accent)}
-        .unlimited-brand::after{content:"\25BE";position:absolute;right:.95rem;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--fg-dim);font-size:.95rem}
-        .unlimited-brand:has(select.active)::after{color:#14141f}
+        .unlimited-brand-native{display:none}
+        .unlimited-brand-btn{flex:1;min-width:0;width:100%;min-height:48px;display:flex;align-items:center;gap:.45rem;padding:.55rem .95rem;border-radius:999px;border:1px solid var(--border-hover);background:var(--bg-card);color:var(--fg);font-weight:700;font-size:.92rem;cursor:pointer;text-align:left;transition:background .18s ease,color .18s ease,border-color .18s ease}
+        .unlimited-brand-btn i{color:var(--accent);flex:none}
+        .unlimited-brand-btn .ubb-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .unlimited-brand-btn .ubb-count{flex:none;font-size:.78rem;font-weight:800;padding:.12rem .5rem;border-radius:999px;background:var(--accent-dim);color:var(--accent)}
+        .unlimited-brand-btn .ubb-chev{flex:none;color:var(--fg-dim);font-size:.8rem;transition:transform .18s ease}
+        .unlimited-brand.open .ubb-chev{transform:rotate(180deg)}
+        .unlimited-brand-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+        .unlimited-brand-btn.active{background:var(--accent);color:#14141f;border-color:var(--accent)}
+        .unlimited-brand-btn.active i,.unlimited-brand-btn.active .ubb-chev{color:#14141f}
+        .unlimited-brand-btn.active .ubb-count{background:rgba(20,20,31,.14);color:#14141f}
+        .unlimited-brand-panel{position:absolute;top:calc(100% + 8px);left:0;z-index:80;width:min(320px,calc(100vw - 2rem));max-height:min(52dvh,380px);overflow-y:auto;overscroll-behavior:contain;padding:.4rem;border-radius:18px;border:1px solid var(--border-hover);background:var(--bg-secondary);box-shadow:0 24px 60px rgba(0,0,0,.55);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .16s ease,transform .16s ease;scrollbar-width:thin}
+        .unlimited-brand.open .unlimited-brand-panel{opacity:1;transform:none;pointer-events:auto}
+        .ubp-head{display:flex;align-items:center;justify-content:space-between;padding:.45rem .6rem .35rem;color:var(--fg-dim);font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+        .ubp-close{width:32px;height:32px;border:none;border-radius:50%;background:var(--bg-card);color:var(--fg);font-size:1rem;cursor:pointer;flex:none}
+        .ubp-opt{display:flex;align-items:center;gap:.5rem;width:100%;min-height:46px;padding:.55rem .65rem;border:none;border-radius:12px;background:transparent;color:var(--fg);font-weight:650;font-size:.95rem;cursor:pointer;text-align:left}
+        .ubp-opt:hover,.ubp-opt:focus-visible{background:var(--bg-card-hover);outline:none}
+        .ubp-opt .ubp-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .ubp-opt .ubp-count{flex:none;font-size:.78rem;font-weight:800;padding:.12rem .5rem;border-radius:999px;background:var(--accent-dim);color:var(--accent)}
+        .ubp-opt .ubp-check{flex:none;width:1.1rem;text-align:center;color:transparent;font-weight:900}
+        .ubp-opt.active{background:var(--accent);color:#14141f;font-weight:800}
+        .ubp-opt.active .ubp-count{background:rgba(20,20,31,.14);color:#14141f}
+        .ubp-opt.active .ubp-check{color:#14141f}
+        @media(prefers-reduced-motion:reduce){.unlimited-brand-panel,.unlimited-brand-btn .ubb-chev{transition:none}}
         .unlimited-sort{flex:none;display:flex;gap:.25rem;padding:.25rem;border:1px solid var(--border-hover);border-radius:999px;background:var(--bg-card)}
         .unlimited-sort button{min-height:42px;padding:.45rem .85rem;border:none;border-radius:999px;background:transparent;color:var(--fg);font-weight:700;font-size:.88rem;cursor:pointer;transition:background .18s ease,color .18s ease}
         .unlimited-sort button.active{background:var(--accent);color:#14141f}
-        @media(max-width:380px){.unlimited-sort button{padding:.45rem .6rem;font-size:.82rem}.unlimited-brand select{font-size:.86rem;padding-left:.8rem}}
+        @media(max-width:380px){.unlimited-sort button{padding:.45rem .6rem;font-size:.82rem}.unlimited-brand-btn{font-size:.86rem;padding-left:.8rem}}
         .unlimited-empty{display:none;text-align:center;color:var(--fg-dim);font-weight:600;padding:2rem 1rem;line-height:1.5}
         .unlimited-empty.show{display:block}
         .unlimited-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.55rem;margin-top:.55rem}
@@ -2608,7 +2627,7 @@
                     <input type="search" id="unlimitedSearch" placeholder="Cari merk, tipe, atau livery mobil..." aria-label="Cari mobil Stock Unlimited" autocomplete="off">
                     <button type="button" class="unlimited-search-clear" id="unlimitedSearchClear" aria-label="Hapus pencarian">&times;</button>
                 </label>
-                <div class="unlimited-toolbar"><label class="unlimited-brand"><select id="unlimitedFilter" aria-label="Filter merk mobil"><option value="semua">Semua merk (56)</option><option value="toyota">Toyota (11)</option><option value="bmw">BMW (6)</option><option value="lainnya">Lainnya (6)</option><option value="vw">VW (5)</option><option value="mazda">Mazda (3)</option><option value="mercedes-benz">Mercedes-Benz (3)</option><option value="nissan">Nissan (3)</option><option value="fiat">Fiat (2)</option><option value="ford">Ford (2)</option><option value="honda">Honda (2)</option><option value="lada">Lada (2)</option><option value="maserati">Maserati (2)</option><option value="mitsubishi">Mitsubishi (2)</option><option value="alfa-romeo">Alfa Romeo (1)</option><option value="ferrari">Ferrari (1)</option><option value="hummer">Hummer (1)</option><option value="jeep">Jeep (1)</option><option value="range-rover">Range Rover (1)</option><option value="smart">Smart (1)</option><option value="subaru">Subaru (1)</option></select></label><div class="unlimited-sort" id="unlimitedSort" role="group" aria-label="Urutan mobil">
+                <div class="unlimited-toolbar"><div class="unlimited-brand" id="unlimitedBrand"><select class="unlimited-brand-native" id="unlimitedFilter" tabindex="-1" aria-hidden="true"><option value="semua">Semua merk (56)</option><option value="toyota">Toyota (11)</option><option value="bmw">BMW (6)</option><option value="lainnya">Lainnya (6)</option><option value="vw">VW (5)</option><option value="mazda">Mazda (3)</option><option value="mercedes-benz">Mercedes-Benz (3)</option><option value="nissan">Nissan (3)</option><option value="fiat">Fiat (2)</option><option value="ford">Ford (2)</option><option value="honda">Honda (2)</option><option value="lada">Lada (2)</option><option value="maserati">Maserati (2)</option><option value="mitsubishi">Mitsubishi (2)</option><option value="alfa-romeo">Alfa Romeo (1)</option><option value="ferrari">Ferrari (1)</option><option value="hummer">Hummer (1)</option><option value="jeep">Jeep (1)</option><option value="range-rover">Range Rover (1)</option><option value="smart">Smart (1)</option><option value="subaru">Subaru (1)</option></select><button type="button" class="unlimited-brand-btn" id="unlimitedBrandBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="unlimitedBrandPanel" aria-label="Filter merk mobil"><span class="ubb-label">Semua merk</span><span class="ubb-count">56</span><span class="ubb-chev" aria-hidden="true">&#9662;</span></button><div class="unlimited-brand-panel" id="unlimitedBrandPanel" role="listbox" aria-label="Pilih merk mobil"><div class="ubp-head"><span>Pilih merk</span><button type="button" class="ubp-close" id="unlimitedBrandClose" aria-label="Tutup pilihan merk">&times;</button></div><div id="unlimitedBrandOpts"></div></div></div><div class="unlimited-sort" id="unlimitedSort" role="group" aria-label="Urutan mobil">
                     <button type="button" data-sort="terbaru" class="active" aria-pressed="true">Terbaru</button>
                     <button type="button" data-sort="terlama" aria-pressed="false">Terlama</button>
                 </div></div>
@@ -2784,10 +2803,71 @@
         return {total:cards.length,totalPages:totalPages,page:page};
       }
       window.__unlimitedPaginate=paginate;
+      /* Dropdown merk custom tema Akino: select native disembunyikan, panel gelap aksen kuning. */
+      var brandWrap=document.getElementById('unlimitedBrand');
+      var brandBtn=document.getElementById('unlimitedBrandBtn');
+      var brandPanel=document.getElementById('unlimitedBrandPanel');
+      var brandOpts=document.getElementById('unlimitedBrandOpts');
+      function brandLabel(v){
+        var o=filterBar&&filterBar.querySelector('option[value="'+v+'"]');
+        if(!o) return {name:'Semua merk',count:''};
+        var m=o.textContent.match(/^(.*?)\s*\((\d+)\)$/);
+        return m?{name:m[1],count:m[2]}:{name:o.textContent,count:''};
+      }
+      function closeBrand(){ if(brandWrap){brandWrap.classList.remove('open');
+        if(brandBtn) brandBtn.setAttribute('aria-expanded','false');} }
+      function syncBrandUI(){
+        if(!brandBtn) return;
+        var lb=brandLabel(activeBrand);
+        brandBtn.querySelector('.ubb-label').textContent=lb.name;
+        brandBtn.querySelector('.ubb-count').textContent=lb.count;
+        brandBtn.classList.toggle('active',activeBrand!=='semua');
+        if(brandOpts) Array.prototype.forEach.call(brandOpts.querySelectorAll('.ubp-opt'),function(b){
+          var on=b.getAttribute('data-value')===activeBrand;
+          b.classList.toggle('active',on);
+          b.setAttribute('aria-selected',on?'true':'false');
+        });
+      }
+      if(filterBar&&brandOpts){
+        Array.prototype.forEach.call(filterBar.options,function(o){
+          var lb=brandLabel(o.value);
+          var b=document.createElement('button');
+          b.type='button'; b.className='ubp-opt'; b.setAttribute('role','option');
+          b.setAttribute('data-value',o.value);
+          b.innerHTML='<span class="ubp-check" aria-hidden="true">\u2713</span>'+
+            '<span class="ubp-name"></span><span class="ubp-count"></span>';
+          b.querySelector('.ubp-name').textContent=lb.name;
+          b.querySelector('.ubp-count').textContent=lb.count;
+          b.addEventListener('click',function(){
+            closeBrand();
+            if(filterBar.value!==o.value){ filterBar.value=o.value;
+              filterBar.dispatchEvent(new Event('change',{bubbles:true})); }
+            if(brandBtn) brandBtn.focus();
+          });
+          brandOpts.appendChild(b);
+        });
+      }
+      if(brandBtn&&brandWrap){
+        brandBtn.addEventListener('click',function(e){
+          e.stopPropagation();
+          var open=brandWrap.classList.toggle('open');
+          brandBtn.setAttribute('aria-expanded',open?'true':'false');
+          if(open){ var act=brandOpts&&brandOpts.querySelector('.ubp-opt.active');
+            if(act&&brandPanel) brandPanel.scrollTop=Math.max(0,act.offsetTop-70); }
+        });
+        document.addEventListener('click',function(e){
+          if(brandWrap.classList.contains('open')&&!brandWrap.contains(e.target)) closeBrand();
+        });
+        document.addEventListener('keydown',function(e){
+          if(e.key==='Escape'&&brandWrap.classList.contains('open')){ closeBrand(); brandBtn.focus(); }
+        });
+        var brandClose=document.getElementById('unlimitedBrandClose');
+        if(brandClose) brandClose.addEventListener('click',function(){ closeBrand(); brandBtn.focus(); });
+      }
       function syncChips(){
         if(!filterBar) return;
         filterBar.value=activeBrand;
-        filterBar.classList.toggle('active',activeBrand!=='semua');
+        syncBrandUI();
       }
       syncChips();
       paginate(PER_PAGE);
@@ -3159,7 +3239,7 @@
   <script src="assets/nav.js?v=2"></script>
 
 <script>
-/* akino-ui-polish v4.9.24: reveal halus saat scroll (transform/opacity saja).
+/* akino-ui-polish v4.9.25: reveal halus saat scroll (transform/opacity saja).
    Elemen hanya disembunyikan sesudah JS jalan + di bawah layar, jadi tanpa
    JS / reduced-motion konten tetap tampil normal. */
 (function(){try{
