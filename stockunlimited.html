@@ -23,11 +23,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
-    <link rel="manifest" href="/manifest.json?v=4.9.23" />
+    <link rel="manifest" href="/manifest.json?v=4.9.24" />
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<script src="firebase-init.js?v=4.9.23"></script>
+<script src="firebase-init.js?v=4.9.24"></script>
     <meta name="theme-color" content="#3B82F6" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -2392,13 +2392,13 @@
             }
         }
     </style>
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.23">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.23">
-  <script src="assets/theme-sync.js?v=4.9.23" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.24">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.24">
+  <script src="assets/theme-sync.js?v=4.9.24" defer></script>
 
   <style>
 
-    /* === Akino UI polish v4.9.23 (Kantor Web, 19 Des 2026) ===
+    /* === Akino UI polish v4.9.24 (Kantor Web, 19 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -2500,18 +2500,20 @@
         .unlimited-search input::placeholder{color:var(--fg-dim);font-weight:500}
         .unlimited-search-clear{flex:none;width:36px;height:36px;border:none;border-radius:50%;background:transparent;color:var(--fg-dim);font-size:1.1rem;cursor:pointer;display:none}
         .unlimited-search.has-text .unlimited-search-clear{display:block}
-        .unlimited-sort{display:flex;justify-content:center;gap:.4rem;margin-top:.55rem}
-        .unlimited-sort button{min-height:44px;padding:.5rem 1.1rem;border-radius:999px;border:1px solid var(--border-hover);background:var(--bg-card);color:var(--fg);font-weight:700;font-size:.88rem;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
-        .unlimited-sort button.active{background:var(--accent);color:#14141f;border-color:var(--accent)}
-        .unlimited-filter{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;padding:.6rem 0 .25rem;margin-top:.2rem}
-        .unlimited-filter button{flex:0 1 auto;min-height:40px;padding:.45rem .8rem;border-radius:999px;border:1px solid var(--border-hover);background:var(--bg-card);color:var(--fg);font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap;transition:background .18s ease,color .18s ease,border-color .18s ease}
-        @media(min-width:700px){.unlimited-filter button{min-height:44px;padding:.55rem 1rem;font-size:.9rem}}
+        .unlimited-tools{max-width:560px;margin:.7rem auto 0}
+        .unlimited-toolbar{display:flex;gap:.5rem;margin-top:.55rem;align-items:stretch}
+        .unlimited-brand{flex:1 1 auto;min-width:0;position:relative;display:flex}
+        .unlimited-brand select{flex:1;min-width:0;width:100%;min-height:48px;padding:.55rem 2.2rem .55rem .95rem;border-radius:999px;border:1px solid var(--border-hover);background:var(--bg-card);color:var(--fg);font-weight:700;font-size:.92rem;cursor:pointer;appearance:none;-webkit-appearance:none;text-overflow:ellipsis}
+        .unlimited-brand select:focus{outline:2px solid var(--accent);outline-offset:1px}
+        .unlimited-brand select.active{background:var(--accent);color:#14141f;border-color:var(--accent)}
+        .unlimited-brand::after{content:"\25BE";position:absolute;right:.95rem;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--fg-dim);font-size:.95rem}
+        .unlimited-brand:has(select.active)::after{color:#14141f}
+        .unlimited-sort{flex:none;display:flex;gap:.25rem;padding:.25rem;border:1px solid var(--border-hover);border-radius:999px;background:var(--bg-card)}
+        .unlimited-sort button{min-height:42px;padding:.45rem .85rem;border:none;border-radius:999px;background:transparent;color:var(--fg);font-weight:700;font-size:.88rem;cursor:pointer;transition:background .18s ease,color .18s ease}
+        .unlimited-sort button.active{background:var(--accent);color:#14141f}
+        @media(max-width:380px){.unlimited-sort button{padding:.45rem .6rem;font-size:.82rem}.unlimited-brand select{font-size:.86rem;padding-left:.8rem}}
         .unlimited-empty{display:none;text-align:center;color:var(--fg-dim);font-weight:600;padding:2rem 1rem;line-height:1.5}
         .unlimited-empty.show{display:block}
-        .unlimited-filter button .chip-count{opacity:.65;font-weight:600;font-size:.82em;margin-left:.3rem}
-        .unlimited-filter button:hover{border-color:var(--accent)}
-        .unlimited-filter button.active{background:var(--accent);color:#14141f;border-color:var(--accent)}
-        .unlimited-filter button.active .chip-count{opacity:.75}
         .unlimited-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.55rem;margin-top:.55rem}
         @media(min-width:700px){.unlimited-grid{grid-template-columns:repeat(3,1fr);gap:1rem}}
         @media(min-width:1000px){.unlimited-grid{grid-template-columns:repeat(4,1fr)}}
@@ -2606,33 +2608,10 @@
                     <input type="search" id="unlimitedSearch" placeholder="Cari merk, tipe, atau livery mobil..." aria-label="Cari mobil Stock Unlimited" autocomplete="off">
                     <button type="button" class="unlimited-search-clear" id="unlimitedSearchClear" aria-label="Hapus pencarian">&times;</button>
                 </label>
-                <div class="unlimited-sort" id="unlimitedSort" role="group" aria-label="Urutan mobil">
+                <div class="unlimited-toolbar"><label class="unlimited-brand"><select id="unlimitedFilter" aria-label="Filter merk mobil"><option value="semua">Semua merk (56)</option><option value="toyota">Toyota (11)</option><option value="bmw">BMW (6)</option><option value="lainnya">Lainnya (6)</option><option value="vw">VW (5)</option><option value="mazda">Mazda (3)</option><option value="mercedes-benz">Mercedes-Benz (3)</option><option value="nissan">Nissan (3)</option><option value="fiat">Fiat (2)</option><option value="ford">Ford (2)</option><option value="honda">Honda (2)</option><option value="lada">Lada (2)</option><option value="maserati">Maserati (2)</option><option value="mitsubishi">Mitsubishi (2)</option><option value="alfa-romeo">Alfa Romeo (1)</option><option value="ferrari">Ferrari (1)</option><option value="hummer">Hummer (1)</option><option value="jeep">Jeep (1)</option><option value="range-rover">Range Rover (1)</option><option value="smart">Smart (1)</option><option value="subaru">Subaru (1)</option></select></label><div class="unlimited-sort" id="unlimitedSort" role="group" aria-label="Urutan mobil">
                     <button type="button" data-sort="terbaru" class="active" aria-pressed="true">Terbaru</button>
                     <button type="button" data-sort="terlama" aria-pressed="false">Terlama</button>
-                </div>
-            </div>
-            <div class="unlimited-filter" id="unlimitedFilter" role="group" aria-label="Filter merk mobil">
-                <button type="button" data-filter="semua" class="active" aria-pressed="true">Semua<span class="chip-count">56</span></button>
-                <button type="button" data-filter="toyota" aria-pressed="false">Toyota<span class="chip-count">11</span></button>
-                <button type="button" data-filter="bmw" aria-pressed="false">BMW<span class="chip-count">6</span></button>
-                <button type="button" data-filter="lainnya" aria-pressed="false">Lainnya<span class="chip-count">6</span></button>
-                <button type="button" data-filter="vw" aria-pressed="false">VW<span class="chip-count">5</span></button>
-                <button type="button" data-filter="mazda" aria-pressed="false">Mazda<span class="chip-count">3</span></button>
-                <button type="button" data-filter="mercedes-benz" aria-pressed="false">Mercedes-Benz<span class="chip-count">3</span></button>
-                <button type="button" data-filter="nissan" aria-pressed="false">Nissan<span class="chip-count">3</span></button>
-                <button type="button" data-filter="fiat" aria-pressed="false">Fiat<span class="chip-count">2</span></button>
-                <button type="button" data-filter="ford" aria-pressed="false">Ford<span class="chip-count">2</span></button>
-                <button type="button" data-filter="honda" aria-pressed="false">Honda<span class="chip-count">2</span></button>
-                <button type="button" data-filter="lada" aria-pressed="false">Lada<span class="chip-count">2</span></button>
-                <button type="button" data-filter="maserati" aria-pressed="false">Maserati<span class="chip-count">2</span></button>
-                <button type="button" data-filter="mitsubishi" aria-pressed="false">Mitsubishi<span class="chip-count">2</span></button>
-                <button type="button" data-filter="alfa-romeo" aria-pressed="false">Alfa Romeo<span class="chip-count">1</span></button>
-                <button type="button" data-filter="ferrari" aria-pressed="false">Ferrari<span class="chip-count">1</span></button>
-                <button type="button" data-filter="hummer" aria-pressed="false">Hummer<span class="chip-count">1</span></button>
-                <button type="button" data-filter="jeep" aria-pressed="false">Jeep<span class="chip-count">1</span></button>
-                <button type="button" data-filter="range-rover" aria-pressed="false">Range Rover<span class="chip-count">1</span></button>
-                <button type="button" data-filter="smart" aria-pressed="false">Smart<span class="chip-count">1</span></button>
-                <button type="button" data-filter="subaru" aria-pressed="false">Subaru<span class="chip-count">1</span></button>
+                </div></div>
             </div>
             <div class="unlimited-grid">
                 <figure class="unlimited-card" data-brand="nissan" data-caption="Stock Unlimited #19 &middot; Nissan Skyline — Livery Fame Tribal Pink-Hitam &middot; Mesin W16 + Sirine"><div class="unlimited-photo" oncontextmenu="return false"><img src="https://res.cloudinary.com/dlwwy1f80/image/upload/w_800,c_limit,f_auto,q_auto/v1797678346/akino-stock-unlimited/qcsyrxoyxvwybpi6djph.jpg" alt="Stock Unlimited #19 Nissan Skyline — Livery Fame Tribal Pink-Hitam - Mesin W16 + Sirine" loading="lazy" draggable="false"><span class="unlimited-shield" aria-hidden="true"></span><span class="unlimited-price-badge"><strong>Rp3.000</strong> data akun &middot; <strong>Rp5.000</strong> room</span></div><figcaption>Stock Unlimited #19<span class="unlimited-car-name">Nissan Skyline — Livery Fame Tribal Pink-Hitam</span><span class="unlimited-car-spec">Mesin W16 + Sirine</span> <span class="unlimited-caption-price">Rp3.000 via data akun &middot; Rp5.000 via room</span></figcaption><div class="unlimited-actions"><a class="unlimited-order" href="order.html?service=Stock%20Unlimited%2FTidak%20Terbatas!&amp;mobil=Stock%20Unlimited%20%2319%20-%20Nissan%20Skyline%20%E2%80%94%20Livery%20Fame%20Tribal%20Pink-Hitam&amp;foto=https%3A%2F%2Fres.cloudinary.com%2Fdlwwy1f80%2Fimage%2Fupload%2Fw_800%2Cc_limit%2Cf_auto%2Cq_auto%2Fv1797678346%2Fakino-stock-unlimited%2Fqcsyrxoyxvwybpi6djph.jpg"><i class="fas fa-shopping-cart"></i> Pesan Mobil #19</a><button type="button" class="unlimited-addcart" data-add-cart="19" aria-pressed="false"><i class="fas fa-cart-plus"></i> + Keranjang</button></div></figure>
@@ -2744,7 +2723,7 @@
       var allCardsAll=Array.prototype.slice.call(grid.querySelectorAll('.unlimited-card'));
       var params0=new URLSearchParams(location.search);
       var activeBrand=params0.get('merk')||'semua';
-      if(filterBar && !filterBar.querySelector('[data-filter="'+activeBrand+'"]')) activeBrand='semua';
+      if(filterBar && !filterBar.querySelector('option[value="'+activeBrand+'"]')) activeBrand='semua';
       var activeSearch=(params0.get('cari')||'').trim().toLowerCase();
       var activeSort=params0.get('urutan')==='terlama'?'terlama':'terbaru';
       function cardText(c){
@@ -2795,8 +2774,8 @@
           btn('\u2039 Sebelumnya',page-1,page<=1,false);
           for(var i=1;i<=totalPages;i++) btn(String(i),i,false,i===page);
           btn('Berikutnya \u203a',page+1,page>=totalPages,false);
-          if(info){ var lbl=filterBar&&filterBar.querySelector('[data-filter="'+activeBrand+'"]');
-            var merkTxt=(activeBrand!=='semua'&&lbl)?' merk '+lbl.childNodes[0].textContent:'';
+          if(info){ var lbl=filterBar&&filterBar.querySelector('option[value="'+activeBrand+'"]');
+            var merkTxt=(activeBrand!=='semua'&&lbl)?' merk '+lbl.textContent.replace(/\s*\(\d+\)$/,''):'';
             var cariTxt=activeSearch?' hasil cari \u201c'+activeSearch+'\u201d':'';
             var urutTxt=activeSort==='terlama'?' \u00b7 terlama dulu':'';
             info.textContent='Halaman '+page+' dari '+totalPages+' \u00b7 '+cards.length+' foto'+merkTxt+cariTxt+urutTxt; }
@@ -2807,19 +2786,14 @@
       window.__unlimitedPaginate=paginate;
       function syncChips(){
         if(!filterBar) return;
-        Array.prototype.forEach.call(filterBar.querySelectorAll('button[data-filter]'),function(b){
-          var on=b.getAttribute('data-filter')===activeBrand;
-          b.classList.toggle('active',on);
-          b.setAttribute('aria-pressed',on?'true':'false');
-        });
+        filterBar.value=activeBrand;
+        filterBar.classList.toggle('active',activeBrand!=='semua');
       }
       syncChips();
       paginate(PER_PAGE);
       if(filterBar){
-        filterBar.addEventListener('click',function(e){
-          var b=e.target.closest('button[data-filter]');
-          if(!b) return;
-          activeBrand=b.getAttribute('data-filter');
+        filterBar.addEventListener('change',function(){
+          activeBrand=filterBar.value;
           syncChips();
           var u=new URL(location.href);
           if(activeBrand==='semua') u.searchParams.delete('merk'); else u.searchParams.set('merk',activeBrand);
@@ -3185,7 +3159,7 @@
   <script src="assets/nav.js?v=2"></script>
 
 <script>
-/* akino-ui-polish v4.9.23: reveal halus saat scroll (transform/opacity saja).
+/* akino-ui-polish v4.9.24: reveal halus saat scroll (transform/opacity saja).
    Elemen hanya disembunyikan sesudah JS jalan + di bawah layar, jadi tanpa
    JS / reduced-motion konten tetap tampil normal. */
 (function(){try{
