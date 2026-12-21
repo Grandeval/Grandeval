@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <link rel="manifest" href="/manifest.json?v=4.9.19" />
+  <link rel="manifest" href="/manifest.json?v=4.9.20" />
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.19"></script>
+  <script src="firebase-init.js?v=4.9.20"></script>
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -592,14 +592,13 @@
     }
     .hidden { display:none !important; }
   </style>
-  <link rel="stylesheet" href="jastip-cta.css">
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.19">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.19">
-  <script src="assets/theme-sync.js?v=4.9.19" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.20">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.20">
+  <script src="assets/theme-sync.js?v=4.9.20" defer></script>
 
   <style>
 
-    /* === Akino UI polish v4.9.19 (Kantor Web, 19 Des 2026) ===
+    /* === Akino UI polish v4.9.20 (Kantor Web, 19 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -775,7 +774,7 @@
 
       <div id="stockFields" class="hidden-fields">
         <div class="form-group">
-          <label>Link Stock Mobil Murah</label>
+          <label>Link Stock Unlimited</label>
           <input type="text" value="https://www.instagram.com/akinostore_" readonly style="opacity:0.6;cursor:default;">
         </div>
       </div>
@@ -797,8 +796,6 @@
       </div>
     </div>
   </div>
-
-  <section class="jastip-cta" aria-label="Layanan Jastip"><div class="jastip-cta-inner"><div class="jastip-cta-copy"><span class="jastip-cta-kicker"><i class="fas fa-box-open"></i> Layanan baru</span><h2>Jual barangmu tanpa ribet.</h2><p>Gunakan Jastip Akino Store untuk menjangkau pembeli dan mengatur transaksi dengan lebih aman.</p><div class="jastip-cta-points"><span><i class="fas fa-check-circle"></i> Biaya mulai Rp5.000</span><span><i class="fas fa-headset"></i> Dibantu admin</span></div></div><a class="jastip-cta-link" href="jastip.html">Titip Jualan <i class="fas fa-arrow-right"></i></a></div></section>
 
   <div class="social-row">
     <a href="https://www.tiktok.com/@akinolaset_?_t=8pbChkK23O6&_r=1" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
@@ -828,7 +825,7 @@
         <a href="katalog.html">Semua Katalog</a>
         <a href="wallpaper.html">Wallpaper</a>
         <a href="manga.html">Manga</a>
-        <a href="stockmobil.html">Stock Mobil</a>
+        <a href="stockunlimited.html">Stock Unlimited</a>
       </div>
       <div>
         <h4>Informasi</h4>
@@ -1618,11 +1615,10 @@
       });
     }
   </script>
-  <script src="jastip-cta.js?v=4.9.19"></script>
   <script src="assets/nav.js?v=2"></script>
 
 <script>
-/* akino-ui-polish v4.9.19: reveal halus saat scroll (transform/opacity saja).
+/* akino-ui-polish v4.9.20: reveal halus saat scroll (transform/opacity saja).
    Elemen hanya disembunyikan sesudah JS jalan + di bawah layar, jadi tanpa
    JS / reduced-motion konten tetap tampil normal. */
 (function(){try{
@@ -1649,5 +1645,6 @@
   }
 }catch(e){}})();
 </script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.20" defer></script>
 </body>
 </html>

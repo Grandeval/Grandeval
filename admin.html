@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="description" content="Panel Admin Akino Store — kelola layanan, pesanan, wallpaper, dan konten website." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <link rel="manifest" href="/manifest.json?v=4.9.19" />
+    <link rel="manifest" href="/manifest.json?v=4.9.20" />
     <meta name="theme-color" content="#3B82F6" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -35,7 +35,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 
-    <script src="firebase-init.js?v=4.9.19"></script>
+    <script src="firebase-init.js?v=4.9.20"></script>
 
     <style>
         * { margin:0; padding:0; box-sizing:border-box }
@@ -658,7 +658,7 @@
             <div class="topbar-inner">
                 <div class="topbar-brand"><i class="fas fa-shield-halved"></i> Akino Admin</div>
                 <div class="topbar-actions">
-                    <a href="stockmobil.html" target="_blank" class="tb-btn"><i class="fas fa-car"></i> Stock Mobil</a>
+                    <a href="stockunlimited.html" target="_blank" class="tb-btn"><i class="fas fa-infinity"></i> Stock Unlimited</a>
                     <a href="SosialMedia.html" target="_blank" class="tb-btn"><i class="fas fa-share-nodes"></i> Sosial Media</a>
                     <a href="microstock.html" target="_blank" class="tb-btn"><i class="fas fa-wand-magic-sparkles"></i> MetaStock AI</a>
                     <button class="tb-btn logout" onclick="doLogout()"><i class="fas fa-right-from-bracket"></i> Keluar</button>
@@ -667,157 +667,752 @@
         </div>
 
         <div class="tabs">
-            <button class="tab-btn active" onclick="switchTab('stock')"><i class="fas fa-car"></i> Stock Mobil</button>
-            <button class="tab-btn" onclick="switchTab('limited')"><i class="fas fa-star"></i> Secret Car</button>
-            <button class="tab-btn" onclick="switchTab('sosmed')"><i class="fas fa-share-nodes"></i> Sosmed</button>
+            <button class="tab-btn active" onclick="switchTab('unlimited')"><i class="fas fa-infinity"></i> Stock Unlimited</button>
+                        <button class="tab-btn" onclick="switchTab('sosmed')"><i class="fas fa-share-nodes"></i> Sosmed</button>
+        <button class="tab-btn" onclick="switchTab('pesanan')"><i class="fas fa-cart-shopping"></i> Pesanan Sosmed</button>
             <button class="tab-btn" onclick="switchTab('wallpaper')"><i class="fas fa-image"></i> Wallpaper</button>
             <button class="tab-btn" onclick="switchTab('jastip')"><i class="fas fa-box"></i> Jastip</button>
         </div>
 
-        <!-- ===== TAB STOCK ===== -->
-        <div class="tab-panel active" id="tabStock">
-            <div class="stats" id="stockStats"></div>
-            <div class="search-bar">
-                <label><i class="fas fa-search"></i> Cari Harga (Tersedia):</label>
-                <input type="number" id="searchPriceMin" placeholder="Min" min="0" step="1000" oninput="applyPriceFilter()" />
-                <span class="sep">–</span>
-                <input type="number" id="searchPriceMax" placeholder="Max" min="0" step="1000" oninput="applyPriceFilter()" />
-                <button class="clear-search" onclick="clearPriceFilter()"><i class="fas fa-times"></i> Clear</button>
-                <span class="search-result" id="searchResult">Menampilkan <strong>0</strong> item</span>
-                <button class="filter-flash-btn" id="flashFilterBtn" onclick="toggleFlashFilter()">
-                    <i class="fas fa-bolt"></i> Flash Sale
-                </button>
-            </div>
-
-            <div class="form-card">
-                <h4><i class="fas fa-plus-circle"></i> Tambah Stock</h4>
-                <div class="fr">
-                    <label>Link Post Instagram</label>
-                    <input type="text" id="addUrl" placeholder="https://www.instagram.com/p/XXXXXX/" />
-                    <div class="hint"><i class="fas fa-info-circle"></i> Buka post → 3 titik → Copy Link</div>
-                </div>
-                <div class="fr">
-                    <label>Harga</label>
-                    <select id="addPriceSelect" onchange="updatePriceInput()">
-                        <option value="Rp 3.000" selected>Rp 3.000</option>
-                        <option value="Rp 4.000">Rp 4.000</option>
-                        <option value="Rp 5.000">Rp 5.000</option>
-                        <option value="Rp 10.000">Rp 10.000</option>
-                        <option value="Rp 15.000">Rp 15.000</option>
-                        <option value="Rp 20.000">Rp 20.000</option>
-                        <option value="custom">✏️ Custom</option>
-                    </select>
-                    <input type="text" id="addPrice" placeholder="Rp 3.000" style="margin-top:0.3rem;display:none;" />
-                </div>
-                <div class="fr">
-                    <label>Keterangan / Caption</label>
-                    <select id="addDescSelect" onchange="updateDescInput()">
-                        <option value="1" selected>🔥 Gratis Request Spek Mesin Standard W16 ‼️</option>
-                        <option value="2">🔥 ... + Gratis Sirine/Police Sirine ‼️</option>
-                        <option value="3">🔥 ... + Alis+Kaliper On + Velg Bakar/Chrome + Nama</option>
-                        <option value="4">🔥 ... + Alis+Kaliper On + Velg Bakar/Chrome + Nama + Sirine</option>
-                        <option value="custom">✏️ Custom</option>
-                    </select>
-                    <textarea id="addDesc" rows="3" placeholder="Nama mobil, jenis layanan, keterangan..."></textarea>
-                </div>
-                <div class="form-msg" id="addMsg"></div>
-                <div class="form-actions-row">
-                    <button class="btn-primary" id="addBtn" onclick="addStock()"><i class="fas fa-plus"></i> Tambah Stock</button>
-                    <button class="btn-primary batch-btn" onclick="openBatchAddModal()"><i class="fas fa-layer-group"></i> Tambah Batch</button>
-                </div>
-            </div>
-
-            <div class="edit-card" id="editCard" style="display:none">
-                <h4><i class="fas fa-pen-to-square"></i> Edit Harga</h4>
-                <div class="fr"><label>Item</label><input type="text" id="editName" readonly /></div>
-                <div class="fr"><label>Harga Saat Ini</label><input type="text" id="editOld" readonly style="color:var(--muted);text-decoration:line-through;opacity:.45" /></div>
-                <div class="fr"><label>Harga Baru</label><input type="text" id="editNew" placeholder="Masukkan harga baru..." onkeydown="if(event.key==='Enter')savePrice()" /></div>
-                <div class="ea"><button class="btn-save" onclick="savePrice()"><i class="fas fa-check"></i> Simpan</button><button class="btn-cancel" onclick="cancelPrice()"><i class="fas fa-xmark"></i> Batal</button></div>
-            </div>
-
-            <div class="edit-card" id="editDescCard" style="display:none;border-color:rgba(96,165,250,.3);background:rgba(96,165,250,.04)">
-                <h4 style="color:#60a5fa"><i class="fas fa-pen-to-square"></i> Edit Deskripsi</h4>
-                <div class="fr"><label>Item</label><input type="text" id="editDescName" readonly /></div>
-                <div class="fr"><label>Deskripsi Saat Ini</label><textarea id="editDescOld" readonly style="color:var(--muted);opacity:.6;min-height:50px;resize:none"></textarea></div>
-                <div class="fr"><label>Deskripsi Baru</label><textarea id="editDescNew" placeholder="Masukkan deskripsi baru..." style="min-height:70px" onkeydown="if(event.key==='Enter'&&event.shiftKey){event.preventDefault();saveDesc()}"></textarea></div>
-                <div class="ea"><button class="btn-save" onclick="saveDesc()" style="background:#60a5fa;color:#0a0a0f"><i class="fas fa-check"></i> Simpan</button><button class="btn-cancel" onclick="cancelDescEdit()"><i class="fas fa-xmark"></i> Batal</button></div>
-            </div>
-
-            <div class="batch-bar empty" id="batchBar">
-                <label class="bb-select-all">
-                    <input type="checkbox" id="selectAllCheck" onchange="toggleSelectAll()" />
-                    <span>Semua</span>
-                </label>
-                <span class="bb-count" id="batchCount">Terpilih <strong>0</strong></span>
-                <span class="bb-divider"></span>
-                <button class="bb-btn bb-price" id="batchPriceBtn" onclick="batchEditPrice()" disabled>
-                    <i class="fas fa-pen"></i> Edit Harga
-                </button>
-                <button class="bb-btn bb-desc" id="batchDescBtn" onclick="batchEditDesc()" disabled>
-                    <i class="fas fa-align-left"></i> Edit Deskripsi
-                </button>
-                <button class="bb-btn bb-sold" id="batchSoldBtn" onclick="batchMarkSold()" disabled>
-                    <i class="fas fa-tag"></i> Tandai Terjual
-                </button>
-                <button class="bb-btn bb-hot" id="batchHotBtn" onclick="batchToggleHot()" disabled>
-                    <i class="fas fa-fire"></i> Hot Stock
-                </button>
-                <button class="bb-btn bb-flash" id="batchFlashBtn" onclick="startAutoFlashSale()" disabled>
-                    <i class="fas fa-bolt"></i> Auto Flash Sale
-                </button>
-                <button class="bb-clear" onclick="clearAllSelected()" title="Hapus semua pilihan">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-
-            <div class="sec-title"><i class="fas fa-check-circle"></i> Tersedia <span class="count" id="cntAvail">0</span></div>
-            <div id="listAvail"></div>
-            <div id="pagAvail"></div>
-            <hr class="divider" />
-
-            <div class="sec-title" style="color:#f87171"><i class="fas fa-tag"></i> Terjual <span class="count" id="cntSold" style="background:rgba(248,113,113,.12);color:#f87171">0</span></div>
-            <div id="listSold"></div>
-            <div id="pagSold"></div>
-            <hr class="divider" />
-
-            <div class="sec-title" style="color:var(--muted)"><i class="fas fa-trash"></i> Dihapus <span class="count" id="cntDel" style="background:rgba(255,255,255,.05);color:var(--muted)">0</span></div>
-            <div id="listDel"></div>
-            <div id="pagDel"></div>
-        </div>
-
-        <!-- ===== TAB LIMITED ===== -->
-        <div class="tab-panel" id="tabLimited">
-            <div class="stats" id="secretStats"></div>
-            <div class="form-card">
-                <h4><i class="fas fa-plus-circle"></i> Tambah Secret Car</h4>
-                <div class="fr"><label>Nama Mobil</label><input type="text" id="scAddName" placeholder="Mercedes Benz W124" /><div class="hint">Nama mobil yang akan ditampilkan di halaman stock</div></div>
-                <div class="fr"><label>Link Post Instagram</label><input type="text" id="scAddUrl" placeholder="https://www.instagram.com/p/XXXXXX/" /><div class="hint">Buka post → 3 titik → Copy Link</div></div>
-                <div class="form-msg" id="scAddMsg"></div>
-                <button class="btn-primary" id="scAddBtn" onclick="addSecretCar()"><i class="fas fa-plus"></i> Tambah Secret Car</button>
-            </div>
-            <div class="edit-card" id="scEditCard" style="display:none">
-                <h4><i class="fas fa-pen-to-square"></i> Edit Nama Mobil</h4>
-                <div class="fr"><label>URL Instagram</label><input type="text" id="scEditUrl" readonly style="opacity:.45;font-size:.72rem" /></div>
-                <div class="fr"><label>Nama Saat Ini</label><input type="text" id="scEditOld" readonly style="color:var(--muted);text-decoration:line-through;opacity:.45" /></div>
-                <div class="fr"><label>Nama Baru</label><input type="text" id="scEditNew" placeholder="Masukkan nama baru..." onkeydown="if(event.key==='Enter')saveSecretName()" /></div>
-                <div class="ea"><button class="btn-save" onclick="saveSecretName()"><i class="fas fa-check"></i> Simpan</button><button class="btn-cancel" onclick="cancelSecretEdit()"><i class="fas fa-xmark"></i> Batal</button></div>
-            </div>
-            <div class="sec-title"><i class="fas fa-star" style="color:#a855f7"></i> Tersedia <span class="count" id="scCntAvail" style="background:rgba(168,85,247,.12);color:#a855f7">0</span></div>
-            <div id="scListAvail"></div>
-            <div id="pagScAvail"></div>
-            <hr class="divider" />
-            <div class="sec-title" style="color:var(--muted)"><i class="fas fa-trash"></i> Dihapus <span class="count" id="scCntDel" style="background:rgba(255,255,255,.05);color:var(--muted)">0</span></div>
-            <div id="scListDel"></div>
-        </div>
-
-        <!-- ===== TAB SOSMED ===== -->
+        <!-- ===== TAB STOCK UNLIMITED ===== -->
+<div class="tab-panel active" id="tabUnlimited">
+  <div class="form-card">
+    <h4><i class="fas fa-infinity"></i> Tambah Mobil Stock Unlimited</h4>
+    <p style="font-size:.8rem;opacity:.75;margin:.4rem 0 .8rem">Foto diupload ke Cloudinary, data tersimpan ke Firestore
+    <code>stockUnlimitedCars</code>, mobil langsung tampil paling depan di galeri Stock Unlimited.
+    Harga tetap Rp3.000 via data akun / Rp5.000 via room, Mesin W16 + Sirine.</p>
+    <div class="fr"><label>Foto mobil</label><input type="file" id="suFile" accept="image/*"></div>
+    <div class="fr"><label>URL foto (terisi otomatis sesudah upload, atau tempel manual)</label>
+      <input type="text" id="suPhoto" placeholder="https://res.cloudinary.com/..."></div>
+    <div class="fr"><label>Merk</label>
+      <select id="suBrand"><option value="toyota">Toyota</option><option value="bmw">BMW</option>
+      <option value="nissan">Nissan</option><option value="mazda">Mazda</option><option value="ferrari">Ferrari</option>
+      <option value="maserati">Maserati</option><option value="vw">VW</option><option value="alfa-romeo">Alfa Romeo</option>
+      <option value="range-rover">Range Rover</option><option value="lainnya">Lainnya</option></select></div>
+    <div class="fr"><label>Nama mobil (merk + type)</label><input type="text" id="suName" placeholder="Toyota Supra MK4"></div>
+    <div class="fr"><label>Livery</label><input type="text" id="suLivery" placeholder="Livery Anime Pink"></div>
+    <div class="form-msg" id="suMsg"></div>
+    <button class="btn-primary" id="suAddBtn" onclick="suAddCar()"><i class="fas fa-plus"></i> Tambah Mobil</button>
+    <a class="btn-primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;background:transparent;border:1px solid rgba(255,255,255,.2);color:inherit" href="stockunlimited.html" target="_blank" rel="noopener">Lihat Galeri</a>
+  </div>
+  <div class="form-card"><h4><i class="fas fa-list"></i> Mobil Tambahan dari Panel</h4>
+    <div id="suList" style="font-size:.85rem">Memuat...</div></div>
+</div>
+<!-- ===== TAB SOSMED ===== -->
         <div class="tab-panel" id="tabSosmed">
             <div class="stats" id="sosmedStats"></div>
             <div class="filter-row" id="sosmedFilter"></div>
             <div id="sosmedList"></div>
         </div>
 
-        <!-- ===== TAB WALLPAPER ===== -->
+        <!-- ===== TAB PESANAN SOSMED (gabungan admin-sosmed) ===== -->
+<style> #tabPesanan h1, #tabPesanan h2, #tabPesanan h3 { font-family: 'Space Grotesk', sans-serif; } #tabPesanan .container { max-width: 1000px; margin: 0 auto; } #tabPesanan .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; flex-wrap: wrap; gap: 1rem; } #tabPesanan .btn { padding: 0.5rem 1rem; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; font-size: 0.8rem; } #tabPesanan .btn-primary { background: var(--accent); color: #000; } #tabPesanan .btn-primary:hover { opacity: 0.8; } #tabPesanan .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--fg); } #tabPesanan .btn-outline:hover { background: rgba(255,255,255,0.05); } #tabPesanan .btn:disabled { opacity: 0.5; cursor: not-allowed; } #tabPesanan .balance-widget { 
+            background: linear-gradient(135deg, rgba(255,221,87,0.1), rgba(255,221,87,0.02)); 
+            border: 1px solid rgba(255,221,87,0.3); 
+            border-radius: 12px; padding: 1rem; display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; 
+        } #tabPesanan .balance-info { display: flex; flex-direction: column; gap: 0.2rem; } #tabPesanan .balance-title { font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; } #tabPesanan .balance-amount { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--accent); } #tabPesanan .balance-amount.error { color: var(--danger); font-size: 1rem; font-family: 'DM Sans', sans-serif; } #tabPesanan .balance-refresh { color: var(--accent); cursor: pointer; padding: 0.5rem; border-radius: 50%; transition: 0.2s; } #tabPesanan .balance-refresh:hover { background: rgba(255,221,87,0.2); transform: rotate(90deg); } #tabPesanan .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; flex-wrap: wrap; } #tabPesanan .tab-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; font-family: 'DM Sans', sans-serif; transition: 0.2s; } #tabPesanan .tab-btn.active { background: var(--accent); color: #000; border-color: var(--accent); } #tabPesanan .tab-content { display: none; } #tabPesanan .tab-content.active { display: block; } #tabPesanan .search-filter-wrap { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 1.5rem; } #tabPesanan .search-row { display: flex; gap: 0.5rem; flex-wrap: wrap; } #tabPesanan .search-box { position: relative; flex: 1; min-width: 200px; } #tabPesanan .search-box i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--muted); } #tabPesanan .search-box input { width: 100%; padding: 0.7rem 1rem 0.7rem 2.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; color: var(--fg); font-size: 0.85rem; outline: none; transition: 0.2s; } #tabPesanan .search-box input:focus { border-color: var(--accent); } #tabPesanan .filter-row { display: flex; gap: 0.4rem; overflow-x: auto; padding-bottom: 0.2rem; scrollbar-width: none; } #tabPesanan .filter-row::-webkit-scrollbar { display: none; } #tabPesanan .filter-btn { white-space: nowrap; padding: 0.4rem 0.8rem; border-radius: 50px; background: var(--bg-card); border: 1px solid var(--border); color: var(--muted); font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: 0.2s; } #tabPesanan .filter-btn.active { background: var(--accent); color: #000; border-color: var(--accent); } #tabPesanan .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.8rem; margin-bottom: 1.5rem; } #tabPesanan .stat-box { background: var(--bg-card); border: 1px solid var(--border); padding: 0.8rem; border-radius: 10px; text-align: center; } #tabPesanan .stat-box h3 { font-size: 1.3rem; color: var(--accent); } #tabPesanan .stat-box p { font-size: 0.75rem; color: var(--muted); } #tabPesanan .bulk-bar { display: none; background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.3); padding: 0.8rem 1rem; border-radius: 10px; margin-bottom: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; } #tabPesanan .bulk-bar.active { display: flex; } #tabPesanan .bulk-info { font-size: 0.85rem; font-weight: 600; color: var(--info); } #tabPesanan .bulk-btn { background: var(--info); color: #fff; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600; border: none; cursor: pointer; transition: 0.2s; } #tabPesanan .bulk-btn:hover { background: #3b82f6; } #tabPesanan .order-list { display: flex; flex-direction: column; gap: 1rem; } #tabPesanan .order-card { background: var(--bg-card); border: 1px solid var(--border); padding: 1rem; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; } #tabPesanan .order-card.selected { border-color: var(--info); background: rgba(96,165,250,0.05); } #tabPesanan .order-left { display: flex; align-items: flex-start; gap: 0.8rem; flex: 1; min-width: 250px; } #tabPesanan .checkbox-wrap { display: flex; align-items: center; justify-content: center; padding-top: 0.2rem; } #tabPesanan .checkbox-wrap input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; } #tabPesanan .order-info { flex: 1; } #tabPesanan .order-info h4 { font-size: 0.95rem; margin-bottom: 0.2rem; line-height: 1.3; } #tabPesanan .order-meta { font-size: 0.78rem; color: var(--muted); display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem; } #tabPesanan .order-meta a { color: var(--accent); text-decoration: none; word-break: break-all; } #tabPesanan .wa-link { color: var(--success); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 600; } #tabPesanan .wa-link:hover { text-decoration: underline; } #tabPesanan .profit-text { color: #4ade80; font-weight: 600; font-size: 0.75rem; background: rgba(74,222,128,0.1); padding: 0.1rem 0.4rem; border-radius: 4px; } #tabPesanan .admin-note { font-size: 0.75rem; color: #fbbf24; background: rgba(251,191,36,0.1); padding: 0.2rem 0.5rem; border-radius: 4px; margin-top: 0.4rem; display: inline-block; } #tabPesanan .status-badge { padding: 0.2rem 0.6rem; border-radius: 50px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; } #tabPesanan .status-pending { background: rgba(255,221,87,0.1); color: var(--accent); } #tabPesanan .status-processing { background: rgba(96,165,250,0.1); color: var(--info); } #tabPesanan .status-completed { background: rgba(74,222,128,0.1); color: var(--success); } #tabPesanan .status-cancelled { background: rgba(248,113,113,0.1); color: var(--danger); } #tabPesanan .actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; } #tabPesanan .btn-process { background: rgba(74,222,128,0.15); color: var(--success); border: 1px solid rgba(74,222,128,0.3); } #tabPesanan .btn-process:hover { background: var(--success); color: #000; } #tabPesanan .btn-sm { padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.7rem; border: 1px solid transparent; display: inline-flex; align-items: center; gap: 0.3rem; cursor: pointer; font-weight: 600; } #tabPesanan .btn-refill { background: rgba(96,165,250,0.1); color: var(--info); border-color: rgba(96,165,250,0.3); } #tabPesanan .btn-refill:hover { background: var(--info); color: #fff; } #tabPesanan .btn-cancel { background: rgba(248,113,113,0.1); color: var(--danger); border-color: rgba(248,113,113,0.3); } #tabPesanan .btn-cancel:hover { background: var(--danger); color: #fff; } #tabPesanan .btn-note { background: rgba(251,191,36,0.1); color: #fbbf24; border-color: rgba(251,191,36,0.3); } #tabPesanan .btn-note:hover { background: #fbbf24; color: #000; } #tabPesanan .pagination { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.5rem; } #tabPesanan .page-btn { padding: 0.5rem 1rem; border-radius: 6px; background: var(--bg-card); border: 1px solid var(--border); color: var(--fg); cursor: pointer; font-weight: 600; font-size: 0.8rem; transition: 0.2s; } #tabPesanan .page-btn:hover:not(:disabled) { background: rgba(255,255,255,0.1); } #tabPesanan .page-btn:disabled { opacity: 0.3; cursor: not-allowed; } #tabPesanan .page-info { font-size: 0.8rem; color: var(--muted); font-weight: 600; } #tabPesanan #login-section { text-align: center; margin-top: 20vh; } #tabPesanan .hidden { display: none !important; } #tabPesanan .code-box { width: 100%; height: 350px; background: #1e1e1e; color: #d4d4d4; font-family: monospace; padding: 1rem; border-radius: 8px; border: 1px solid var(--border); margin-top: 1rem; resize: vertical; font-size: 0.85rem; }
+
+        @media (max-width: 768px) {
+            
+            .container { padding: 0; } #tabPesanan .header { flex-direction: column; align-items: stretch; gap: 0.8rem; margin-bottom: 1rem; } #tabPesanan .header h2 { font-size: 1.1rem; text-align: center; } #tabPesanan .header > div { display: flex; width: 100%; gap: 0.4rem; } #tabPesanan .header .btn { flex: 1; font-size: 0.75rem; padding: 0.6rem 0.2rem; border-radius: 6px; } #tabPesanan .balance-widget { padding: 0.8rem; margin-bottom: 1rem; border-radius: 8px; } #tabPesanan .balance-amount { font-size: 1.2rem; } #tabPesanan .tabs { gap: 0.3rem; padding-bottom: 0.8rem; margin-bottom: 1rem; } #tabPesanan .tab-btn { flex: 1; font-size: 0.75rem; padding: 0.6rem 0.2rem; text-align: center; } #tabPesanan .stats { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-bottom: 1.2rem; } #tabPesanan .stat-box { padding: 0.6rem; border-radius: 8px; } #tabPesanan .stat-box h3 { font-size: 1.2rem; } #tabPesanan .stat-box p { font-size: 0.65rem; } #tabPesanan .order-card { flex-direction: column; align-items: stretch; padding: 0.8rem; gap: 0.8rem; } #tabPesanan .order-left { min-width: 100%; } #tabPesanan .order-info h4 { font-size: 0.85rem; line-height: 1.3; margin-bottom: 0.4rem; } #tabPesanan .order-meta { font-size: 0.7rem; flex-direction: column; gap: 0.3rem; margin-top: 0.3rem; } #tabPesanan .order-meta span { display: flex; align-items: flex-start; gap: 0.4rem; } #tabPesanan .status-badge { font-size: 0.6rem; padding: 0.15rem 0.5rem; } #tabPesanan .actions { width: 100%; flex-direction: column; gap: 0.5rem; } #tabPesanan .btn-process { width: 100%; justify-content: center; padding: 0.7rem; font-size: 0.8rem; margin-top: 0.3rem; } #tabPesanan .actions > div { display: flex; width: 100%; gap: 0.5rem; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 0.5rem; border-radius: 6px; } #tabPesanan .btn-sm { flex: 1; justify-content: center; padding: 0.4rem; font-size: 0.75rem; } #tabPesanan .code-box { height: 250px; font-size: 0.7rem; } #tabPesanan .tab-content h3 { font-size: 1rem; } #tabPesanan .tab-content p { font-size: 0.75rem; } #tabPesanan #btn-generate, #tabPesanan .btn-outline[onclick="copyCode()"] { width: 100%; font-size: 0.8rem; } #tabPesanan .bulk-bar { flex-direction: column; align-items: stretch; text-align: center; }
+        }
+    </style>
+<div class="tab-panel" id="tabPesanan">
+
+        <div class="header">
+            <h2><i class="fas fa-share-nodes"></i> Admin Sosmed</h2>
+            <div>
+                <button class="btn btn-outline" onclick="exportCSV()" id="btnExport"><i class="fas fa-file-csv"></i> Export</button>
+                <button class="btn btn-outline" onclick="syncOrderStatuses()" id="btnSync"><i class="fas fa-sync"></i> Sync</button>
+                <button class="btn btn-outline" onclick="logoutAdmin()"><i class="fas fa-sign-out-alt"></i> Keluar</button>
+            </div>
+        </div>
+
+        <div class="balance-widget">
+            <div class="balance-info">
+                <span class="balance-title">Saldo SMM Panel</span>
+                <span class="balance-amount" id="smmBalance">Memuat...</span>
+            </div>
+            <div class="balance-refresh" onclick="fetchBalance()" title="Refresh Saldo">
+                <i class="fas fa-rotate-right"></i>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchSosmedTab('orders')"><i class="fas fa-list"></i> Pesanan Masuk</button>
+            <button class="tab-btn" onclick="switchSosmedTab('generator')"><i class="fas fa-code"></i> Generate Harga Web (+30%)</button>
+        </div>
+
+        <div id="tab-orders" class="tab-content active">
+            <div class="search-filter-wrap">
+                <div class="search-row">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Cari Order ID / Nama / No WA..." oninput="handleSearch(this.value)">
+                    </div>
+                    <select id="dateFilter" onchange="handleDateFilter(this.value)" style="padding:0.7rem; background:var(--bg-card); border:1px solid var(--border); border-radius:10px; color:var(--fg); outline:none;">
+                        <option value="all">Semua Waktu</option>
+                        <option value="today">Hari Ini</option>
+                        <option value="7days">7 Hari Terakhir</option>
+                        <option value="30days">30 Hari Terakhir</option>
+                    </select>
+                </div>
+                <div class="filter-row" id="filterTabs">
+                    <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">Semua</button>
+                    <button class="filter-btn" data-filter="pending" onclick="setFilter('pending')">Pending</button>
+                    <button class="filter-btn" data-filter="processing" onclick="setFilter('processing')">Proses</button>
+                    <button class="filter-btn" data-filter="completed" onclick="setFilter('completed')">Selesai</button>
+                    <button class="filter-btn" data-filter="cancelled" onclick="setFilter('cancelled')">Batal</button>
+                </div>
+            </div>
+
+            <div class="bulk-bar" id="bulkBar">
+                <div class="bulk-info"><span id="selectedCount">0</span> Pesanan Terpilih</div>
+                <button class="bulk-btn" onclick="bulkProcess()"><i class="fas fa-play"></i> Proses Semua Terpilih</button>
+            </div>
+
+            <div class="stats" id="stats-container"></div>
+            <div class="order-list" id="order-list"></div>
+            
+            <div class="pagination" id="pagination">
+                <button class="page-btn" onclick="changePage(-1)" id="prevPage"><i class="fas fa-chevron-left"></i> Sebelumnya</button>
+                <span class="page-info" id="pageInfo">Halaman 1 dari 1</span>
+                <button class="page-btn" onclick="changePage(1)" id="nextPage">Selanjutnya <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div id="tab-generator" class="tab-content">
+            <div style="background: var(--bg-card); padding: 1.5rem 1rem; border-radius: 12px; border: 1px solid var(--border);">
+                <h3>Generate Kode untuk SosialMedia.html</h3>
+                <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.5;">
+                    Klik tombol di bawah untuk mengambil semua layanan dari SMM Panel, menaikkan harganya 30%, dan menghasilkan kode untuk ditempel di <code>SosialMedia.html</code>. 
+                    <br><br><i>(API Key Anda tetap aman di Worker Cloudflare dan tidak bocor ke halaman user)</i>.
+                </p>
+                <button class="btn btn-primary" id="btn-generate" onclick="generateFrontendCode()" style="width: 100%;"><i class="fas fa-magic"></i> Tarik API & Generate Kode</button>
+                <textarea id="code-output" class="code-box" readonly placeholder="Kode akan muncul di sini..."></textarea>
+                <button class="btn btn-outline" style="margin-top: 1rem; width: 100%;" onclick="copyCode()"><i class="fas fa-copy"></i> Salin Kode</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="notifSound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+
+    
+</div>
+<script>(function(){
+
+
+        // PERBAIKAN TYPO URL WORKER (tsalonikabagas)
+        const SMM_API_URL = 'https://sosmed.tsalonikabagas.workers.dev/'; 
+        const ADMIN_UID = "g2wfEDQ6niUfI3UEjRFh4GUtxvp1";
+
+        let balanceInterval, syncInterval;
+        let allOrdersData = [];
+        let filteredOrdersData = [];
+        
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let currentDateFilter = 'all';
+        
+        let currentPage = 1;
+        const itemsPerPage = 10;
+        
+        let selectedOrders = new Set();
+        let isInitialLoad = true;
+
+        function loginAdmin() {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            auth.signInWithPopup(provider).catch(err => alert('Login gagal: ' + err.message));
+        }
+        
+        function logoutAdmin() {
+            if(balanceInterval) clearInterval(balanceInterval);
+            if(syncInterval) clearInterval(syncInterval);
+            auth.signOut();
+        }
+
+        auth.onAuthStateChanged(user => {
+            if (user && user.uid === ADMIN_UID) {
+                
+                
+                loadOrders();
+                fetchBalance();
+                
+                if(balanceInterval) clearInterval(balanceInterval);
+                balanceInterval = setInterval(fetchBalance, 5 * 60 * 1000);
+                
+                if(syncInterval) clearInterval(syncInterval);
+                syncInterval = setInterval(syncOrderStatuses, 15 * 60 * 1000);
+                
+                setTimeout(syncOrderStatuses, 3000); 
+            } else {
+                
+                document.getElementById('login-section').classList.remove('hidden');
+                
+                document.getElementById('dashboard-section').classList.add('hidden');
+                if(balanceInterval) clearInterval(balanceInterval);
+                if(syncInterval) clearInterval(syncInterval);
+            }
+        });
+
+        function switchSosmedTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            if(tabName === 'orders') {
+                document.querySelector('.tab-btn:nth-child(1)').classList.add('active');
+                document.getElementById('tab-orders').classList.add('active');
+            } else {
+                document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
+                document.getElementById('tab-generator').classList.add('active');
+            }
+        }
+
+        function handleSearch(val) {
+            currentSearch = val.toLowerCase().trim();
+            currentPage = 1;
+            applyFilters();
+        }
+
+        function handleDateFilter(val) {
+            currentDateFilter = val;
+            currentPage = 1;
+            applyFilters();
+        }
+
+        function setFilter(status) {
+            currentFilter = status;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.filter-btn[data-filter="${status}"]`).classList.add('active');
+            currentPage = 1;
+            applyFilters();
+        }
+
+        function formatWALink(phone) {
+            if (!phone) return '#';
+            let p = phone.replace(/\D/g, '');
+            if (p.startsWith('0')) p = '62' + p.substring(1);
+            else if (p.startsWith('8')) p = '62' + p;
+            return `https://wa.me/${p}`;
+        }
+
+        // PERBAIKAN FUNGSI BALANCE AGAR MENAMPILKAN ERROR ASLI DARI API
+        async function fetchBalance() {
+            const el = document.getElementById('smmBalance');
+            if(!el) return;
+            try {
+                const response = await fetch(SMM_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'balance' })
+                });
+                
+                const text = await response.text();
+                let result;
+                try { result = JSON.parse(text); } catch(e) { throw new Error('Respon tidak valid (Bukan JSON). Cek URL Worker.'); }
+
+                if (result.balance) {
+                    const numBalance = parseFloat(result.balance);
+                    el.textContent = 'Rp ' + numBalance.toLocaleString('id-ID');
+                    el.classList.remove('error');
+                } else if (result.error) {
+                    el.textContent = 'Error: ' + result.error;
+                    el.classList.add('error');
+                } else {
+                    el.textContent = 'Gagal ambil saldo (Unknown)';
+                    el.classList.add('error');
+                }
+            } catch (error) {
+                console.error('Balance error:', error);
+                el.textContent = 'Error: ' + error.message;
+                el.classList.add('error');
+            }
+        }
+
+        function loadOrders() {
+            const listEl = document.getElementById('order-list');
+            listEl.innerHTML = '<p style="text-align:center; color:var(--muted); font-size:0.8rem; margin-top:1rem;"><i class="fas fa-spinner fa-spin"></i> Memuat pesanan...</p>';
+
+            db.collection("orders").orderBy("createdAt", "desc").onSnapshot(snapshot => {
+                
+                if (!isInitialLoad) {
+                    snapshot.docChanges().forEach(change => {
+                        if (change.type === "added") {
+                            const data = change.doc.data();
+                            if (data.status === 'pending' || data.status === 'paid') {
+                                playNotificationSound();
+                            }
+                        }
+                    });
+                }
+
+                allOrdersData = [];
+                let stats = { pending: 0, processing: 0, completed: 0, cancelled: 0 };
+
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    data.id = doc.id;
+                    allOrdersData.push(data);
+                    if (stats[data.status] !== undefined) stats[data.status]++;
+                });
+
+                document.getElementById('stats-container').innerHTML = `
+                    <div class="stat-box"><h3>${stats.pending}</h3><p>Pending</p></div>
+                    <div class="stat-box"><h3>${stats.processing}</h3><p>Processing</p></div>
+                    <div class="stat-box"><h3>${stats.completed}</h3><p>Selesai</p></div>
+                    <div class="stat-box"><h3>${stats.cancelled}</h3><p>Batal</p></div>
+                `;
+
+                applyFilters();
+                isInitialLoad = false;
+            });
+        }
+
+        function applyFilters() {
+            let filtered = allOrdersData;
+            
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(o => o.status === currentFilter);
+            }
+            if (currentSearch) {
+                filtered = filtered.filter(o => 
+                    (o.orderId && o.orderId.toLowerCase().includes(currentSearch)) ||
+                    (o.customerName && o.customerName.toLowerCase().includes(currentSearch)) ||
+                    (o.customerWA && o.customerWA.includes(currentSearch))
+                );
+            }
+            if (currentDateFilter !== 'all') {
+                const now = new Date();
+                let startDate = new Date();
+                if (currentDateFilter === 'today') {
+                    startDate.setHours(0, 0, 0, 0);
+                } else if (currentDateFilter === '7days') {
+                    startDate.setDate(now.getDate() - 7);
+                } else if (currentDateFilter === '30days') {
+                    startDate.setDate(now.getDate() - 30);
+                }
+                filtered = filtered.filter(o => {
+                    if (!o.createdAt) return false;
+                    const orderDate = new Date(o.createdAt.seconds * 1000);
+                    return orderDate >= startDate;
+                });
+            }
+            
+            filteredOrdersData = filtered;
+            renderPagination();
+            renderOrders();
+        }
+
+        function renderOrders() {
+            const listEl = document.getElementById('order-list');
+            
+            if (!filteredOrdersData.length) {
+                listEl.innerHTML = '<p style="text-align:center; color:var(--muted); font-size:0.8rem; margin-top:1rem;">Tidak ada pesanan yang cocok.</p>';
+                return;
+            }
+
+            const startIdx = (currentPage - 1) * itemsPerPage;
+            const endIdx = startIdx + itemsPerPage;
+            const pageData = filteredOrdersData.slice(startIdx, endIdx);
+
+            let html = '';
+            pageData.forEach(data => {
+                const id = data.id;
+                const date = data.createdAt ? new Date(data.createdAt.seconds * 1000).toLocaleString('id-ID') : '-';
+                const isSelected = selectedOrders.has(id);
+                
+                let badgeClass = 'status-pending';
+                if (data.status === 'processing') badgeClass = 'status-processing';
+                if (data.status === 'completed') badgeClass = 'status-completed';
+                if (data.status === 'cancelled') badgeClass = 'status-cancelled';
+
+                let actionBtn = '';
+                if (data.status === 'pending' || data.status === 'paid') {
+                    actionBtn = `<button class="btn btn-process" onclick="processToSMM('${id}', ${data.serviceId}, '${data.link}', ${data.quantity})"><i class="fas fa-play"></i> Proses ke SMM</button>`;
+                } else if (data.status === 'processing' || data.status === 'completed') {
+                    actionBtn = `
+                        <div style="display:flex; flex-direction:column; gap:0.4rem; width:100%;">
+                            <span style="color:var(--muted); font-size:0.7rem; text-align:center;">SMM ID: ${data.smmOrderId || '-'}</span>
+                            <div style="display:flex; gap:0.5rem;">
+                                <button class="btn-sm btn-refill" onclick="refillOrder('${id}', '${data.smmOrderId}')"><i class="fas fa-rotate-left"></i> Refill</button>
+                                <button class="btn-sm btn-cancel" onclick="cancelOrder('${id}', '${data.smmOrderId}')"><i class="fas fa-ban"></i> Cancel</button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                const profit = data.total - (data.total / 1.3);
+                const adminNote = data.adminNote ? `<div class="admin-note"><i class="fas fa-sticky-note"></i> ${data.adminNote}</div>` : '';
+
+                html += `
+                    <div class="order-card ${isSelected ? 'selected' : ''}">
+                        <div class="order-left">
+                            <div class="checkbox-wrap">
+                                <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleSelect('${id}')">
+                            </div>
+                            <div class="order-info">
+                                <h4>${data.serviceName || 'Layanan Tidak Diketahui'}</h4>
+                                <div class="order-meta">
+                                    <span><i class="fas fa-user"></i> ${data.customerName}</span>
+                                    <span><i class="fab fa-whatsapp"></i> <a href="${formatWALink(data.customerWA)}" target="_blank" class="wa-link">${data.customerWA}</a></span>
+                                    <span><i class="fas fa-hashtag"></i> ${data.quantity.toLocaleString('id-ID')} Unit</span>
+                                </div>
+                                <div class="order-meta">
+                                    <span style="color:var(--accent)"><i class="fas fa-money-bill"></i> Total: Rp ${(data.total || 0).toLocaleString('id-ID')}</span>
+                                    <span class="profit-text"><i class="fas fa-chart-line"></i> Profit: Rp ${Math.ceil(profit).toLocaleString('id-ID')}</span>
+                                </div>
+                                <div class="order-meta">
+                                    <span><i class="fas fa-link"></i> <a href="${data.link}" target="_blank">${data.link}</a></span>
+                                </div>
+                                <div class="order-meta">
+                                    <span><i class="fas fa-clock"></i> ${date}</span>
+                                    <span class="status-badge ${badgeClass}">${data.status}</span>
+                                    <button class="btn-sm btn-note" onclick="editNote('${id}', '${data.adminNote || ''}')"><i class="fas fa-pen"></i> Note</button>
+                                </div>
+                                ${adminNote}
+                            </div>
+                        </div>
+                        <div class="actions">
+                            ${actionBtn}
+                        </div>
+                    </div>
+                `;
+            });
+
+            listEl.innerHTML = html;
+            updateBulkBar();
+        }
+
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredOrdersData.length / itemsPerPage) || 1;
+            if(currentPage > totalPages) currentPage = totalPages;
+            
+            document.getElementById('pageInfo').textContent = `Halaman ${currentPage} dari ${totalPages}`;
+            document.getElementById('prevPage').disabled = (currentPage === 1);
+            document.getElementById('nextPage').disabled = (currentPage === totalPages);
+        }
+
+        function changePage(direction) {
+            const totalPages = Math.ceil(filteredOrdersData.length / itemsPerPage) || 1;
+            currentPage += direction;
+            if (currentPage < 1) currentPage = 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+            renderOrders();
+            renderPagination();
+        }
+
+        function toggleSelect(id) {
+            if (selectedOrders.has(id)) selectedOrders.delete(id);
+            else selectedOrders.add(id);
+            renderOrders();
+        }
+
+        function updateBulkBar() {
+            const bar = document.getElementById('bulkBar');
+            const count = selectedOrders.size;
+            document.getElementById('selectedCount').textContent = count;
+            if (count > 0) bar.classList.add('active');
+            else bar.classList.remove('active');
+        }
+
+        function playNotificationSound() {
+            const audio = document.getElementById('notifSound');
+            audio.play().catch(e => console.log('Audio play failed:', e));
+            document.title = '🔔 Pesanan Baru! - Admin Sosmed';
+            setTimeout(() => { document.title = 'Admin Sosmed - Akino Store'; }, 5000);
+        }
+
+        async function processToSMM(docId, serviceId, link, quantity) {
+            if (!confirm('Pastikan pembayaran user sudah masuk.\n\nProses pesanan ini ke SMM Panel sekarang?')) return;
+
+            let btn = null;
+            try { btn = event.target.closest('button'); btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>...'; } catch(e){}
+            
+            try {
+                const response = await fetch(SMM_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'add', service: serviceId, link: link, quantity: quantity })
+                });
+                const result = await response.json();
+
+                if (result.order) {
+                    await db.collection("orders").doc(docId).update({
+                        status: 'processing',
+                        smmOrderId: result.order,
+                        processedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    alert(`✅ BERHASIL! SMM ID: ${result.order}`);
+                    fetchBalance();
+                } else {
+                    alert(`❌ GAGAL: ${result.error || 'Cek saldo SMM Panel.'}`);
+                }
+            } catch (error) {
+                console.error(error);
+                alert(`❌ ERROR JARINGAN: ${error.message}`);
+            } finally {
+                if(btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-play"></i> Proses ke SMM'; }
+            }
+        }
+
+        async function bulkProcess() {
+            const toProcess = Array.from(selectedOrders);
+            const validOrders = allOrdersData.filter(o => toProcess.includes(o.id) && (o.status === 'pending' || o.status === 'paid'));
+            
+            if (!validOrders.length) return alert('Tidak ada pesanan Pending yang dipilih.');
+            if (!confirm(`Proses ${validOrders.length} pesanan sekaligus ke SMM Panel?`)) return;
+
+            let success = 0, failed = 0;
+            for (const order of validOrders) {
+                try {
+                    const response = await fetch(SMM_API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ action: 'add', service: order.serviceId, link: order.link, quantity: order.quantity })
+                    });
+                    const result = await response.json();
+                    
+                    if (result.order) {
+                        await db.collection("orders").doc(order.id).update({
+                            status: 'processing',
+                            smmOrderId: result.order,
+                            processedAt: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+                        success++;
+                    } else {
+                        failed++;
+                    }
+                } catch (e) {
+                    failed++;
+                }
+            }
+            
+            selectedOrders.clear();
+            updateBulkBar();
+            fetchBalance();
+            alert(`✅ Selesai! Berhasil: ${success}, Gagal: ${failed}`);
+        }
+
+        async function editNote(docId, currentNote) {
+            const newNote = prompt("Masukkan catatan admin untuk pesanan ini:", currentNote);
+            if (newNote !== null && newNote !== currentNote) {
+                await db.collection("orders").doc(docId).update({ adminNote: newNote });
+            }
+        }
+
+        // PERBAIKAN FUNGSI CANCEL SESUAI SS DOKUMENTASI API
+        async function cancelOrder(docId, smmOrderId) {
+            if (!smmOrderId) return alert('Order ID SMM tidak ditemukan.');
+            if (!confirm('Yakin batalkan pesanan ini? Pastikan saldo akan dikembalikan oleh SMM Panel.')) return;
+
+            try {
+                const response = await fetch(SMM_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'cancel', orders: smmOrderId })
+                });
+                const result = await response.json();
+                
+                // Cek jika respon berupa array (sesuai SS API) dan tidak ada properti 'error'
+                let isSuccess = false;
+                let errMsg = '';
+
+                if (Array.isArray(result) && result.length > 0) {
+                    if (result[0].cancel && !result[0].cancel.error) {
+                        isSuccess = true;
+                    } else if (result[0].cancel && result[0].cancel.error) {
+                        errMsg = result[0].cancel.error;
+                    }
+                } else if (result.cancel && !result.cancel.error) {
+                     isSuccess = true;
+                } else if (result.error) {
+                    errMsg = result.error;
+                }
+
+                if (isSuccess) {
+                    await db.collection("orders").doc(docId).update({ status: 'cancelled' });
+                    alert('✅ Pesanan dibatalkan.');
+                    fetchBalance();
+                } else {
+                    alert('❌ Gagal Cancel: ' + (errMsg || JSON.stringify(result)));
+                }
+            } catch (error) {
+                alert('❌ Error jaringan.');
+            }
+        }
+
+        // PERBAIKAN FUNGSI REFILL SESUAI SS DOKUMENTASI API
+        async function refillOrder(docId, smmOrderId) {
+            if (!smmOrderId) return alert('Order ID SMM tidak ditemukan.');
+            if (!confirm('Ajukan refill untuk pesanan ini? (Hanya untuk layanan bergaransi)')) return;
+
+            try {
+                const response = await fetch(SMM_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'refill', order: smmOrderId })
+                });
+                const result = await response.json();
+                
+                // Cek respon {"refill": "78421"} atau {"error": "..."}
+                if (result && result.refill && !result.error) {
+                    alert('✅ Permintaan refill dikirim.');
+                } else {
+                    alert('❌ Gagal Refill: ' + (result.error || JSON.stringify(result)));
+                }
+            } catch (error) {
+                alert('❌ Error jaringan.');
+            }
+        }
+
+        async function syncOrderStatuses() {
+            const btnSync = document.getElementById('btnSync');
+            if(btnSync) { btnSync.disabled = true; btnSync.innerHTML = '<i class="fas fa-spinner fa-spin"></i>'; }
+
+            try {
+                const snapshot = await db.collection("orders").where("status", "==", "processing").get();
+                if (snapshot.empty) {
+                    if(btnSync) { btnSync.innerHTML = '<i class="fas fa-check"></i> Sync'; btnSync.disabled = false; }
+                    return;
+                }
+
+                let updatedCount = 0;
+                for (const doc of snapshot.docs) {
+                    const data = doc.data();
+                    if (!data.smmOrderId) continue;
+
+                    const response = await fetch(SMM_API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ action: 'status', order: data.smmOrderId })
+                    });
+                    const result = await response.json();
+
+                    if (result.status) {
+                        let newStatus = null;
+                        if (result.status === 'Completed' || result.status === 'completed') newStatus = 'completed';
+                        else if (result.status === 'Canceled' || result.status === 'Cancelled' || result.status === 'canceled') newStatus = 'cancelled';
+
+                        if (newStatus) {
+                            await db.collection("orders").doc(doc.id).update({
+                                status: newStatus,
+                                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                            });
+                            updatedCount++;
+                        }
+                    }
+                }
+
+                if(btnSync) { btnSync.innerHTML = '<i class="fas fa-check"></i> Sync'; btnSync.disabled = false; }
+                if (updatedCount > 0) alert(`✅ ${updatedCount} pesanan diupdate.`);
+
+            } catch (error) {
+                if(btnSync) { btnSync.innerHTML = '<i class="fas fa-sync"></i> Sync'; btnSync.disabled = false; }
+            }
+        }
+
+        function exportCSV() {
+            if (!filteredOrdersData.length) return alert('Tidak ada data untuk di-export.');
+            
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "Order ID,Tanggal,Nama,WA,Layanan,Jumlah,Total,Status\n";
+
+            filteredOrdersData.forEach(function(row) {
+                const date = row.createdAt ? new Date(row.createdAt.seconds * 1000).toLocaleString('id-ID') : '-';
+                csvContent += `"${row.orderId}","${date}","${row.customerName}","${row.customerWA}","${row.serviceName}",${row.quantity},${row.total},"${row.status}"\n`;
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `Pesanan_Sosmed_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        async function generateFrontendCode() {
+            const btn = document.getElementById('btn-generate');
+            const output = document.getElementById('code-output');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menarik Data...';
+            output.value = 'Menghubungi Worker Cloudflare...';
+
+            try {
+                const response = await fetch(SMM_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'services' })
+                });
+
+                const rawServices = await response.json();
+                
+                if (Array.isArray(rawServices)) {
+                    output.value = 'Memproses harga +30%...';
+                    
+                    const formattedServices = rawServices.map(srv => {
+                        const originalRate = parseFloat(srv.rate);
+                        const markedUpRate = Math.ceil(originalRate * 1.3);
+
+                        let category = srv.category.toLowerCase();
+                        if (category.includes('instagram')) category = 'instagram';
+                        else if (category.includes('tiktok')) category = 'tiktok';
+                        else if (category.includes('youtube')) category = 'youtube';
+                        else if (category.includes('facebook')) category = 'facebook';
+                        else if (category.includes('telegram')) category = 'telegram';
+                        else if (category.includes('twitter')) category = 'twitter';
+                        else if (category.includes('shopee')) category = 'shopee';
+                        else if (category.includes('spotify')) category = 'spotify';
+                        else category = 'lainnya';
+
+                        return {
+                            id: parseInt(srv.service),
+                            category: category,
+                            name: srv.name,
+                            min: parseInt(srv.min),
+                            max: parseInt(srv.max),
+                            rate: markedUpRate,
+                            tags: [] 
+                        };
+                    });
+
+                    const finalCode = `var SERVICES = ${JSON.stringify(formattedServices, null, 2)};`;
+                    output.value = finalCode;
+                    alert('✅ Berhasil! Silakan klik "Salin Kode" dan tempel di SosialMedia.html');
+                } else {
+                    output.value = 'Gagal: Respon API tidak valid. ' + JSON.stringify(rawServices);
+                }
+            } catch (error) {
+                console.error(error);
+                output.value = 'Error: ' + error.message;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-magic"></i> Tarik API & Generate Kode';
+            }
+        }
+
+        function copyCode() {
+            const output = document.getElementById('code-output');
+            if (!output.value) return;
+            output.select();
+            document.execCommand('copy');
+            alert('Kode berhasil disalin!');
+        }
+    
+window.bulkProcess=bulkProcess;
+window.changePage=changePage;
+window.copyCode=copyCode;
+window.exportCSV=exportCSV;
+window.fetchBalance=fetchBalance;
+window.generateFrontendCode=generateFrontendCode;
+window.logoutAdmin=logoutAdmin;
+window.setFilter=setFilter;
+window.switchSosmedTab=switchSosmedTab;
+window.syncOrderStatuses=syncOrderStatuses;
+
+})();</script>
+<!-- ===== TAB WALLPAPER ===== -->
         <div class="tab-panel" id="tabWallpaper">
             <div class="stats" id="wpStats"></div>
             <div class="form-card" id="uploadForm">
@@ -1075,7 +1670,7 @@
         function showDashboard() {
             document.getElementById('loginWrap').style.display = 'none';
             document.getElementById('dash').classList.add('active');
-            if (window.initStock) window.initStock();
+            if (window.suLoadCars) window.suLoadCars();
             if (window.loadWallpapers) setTimeout(window.loadWallpapers, 300);
             if (window.renderPinQueue) setTimeout(window.renderPinQueue, 400);
             loadJastip();
@@ -1143,18 +1738,14 @@
         }
 
         function switchTab(tab) {
-            var idx = tab === 'stock' ? 0 : tab === 'limited' ? 1 : tab === 'sosmed' ? 2 : tab === 'wallpaper' ? 3 : 4;
+            var order = ['unlimited', 'sosmed', 'pesanan', 'wallpaper', 'jastip'];
+            var idx = order.indexOf(tab); if (idx < 0) idx = 0;
             document.querySelectorAll('.tab-btn').forEach(function(b, i) { b.classList.toggle('active', i === idx) });
-            document.getElementById('tabStock').classList.toggle('active', tab === 'stock');
-            document.getElementById('tabLimited').classList.toggle('active', tab === 'limited');
+            document.getElementById('tabUnlimited').classList.toggle('active', tab === 'unlimited');
             document.getElementById('tabSosmed').classList.toggle('active', tab === 'sosmed');
+            document.getElementById('tabPesanan').classList.toggle('active', tab === 'pesanan');
             document.getElementById('tabWallpaper').classList.toggle('active', tab === 'wallpaper');
             document.getElementById('tabJastip').classList.toggle('active', tab === 'jastip');
-            if (tab === 'wallpaper') {
-                setTimeout(window.loadWallpapers, 200);
-                setTimeout(window.renderPinQueue, 300);
-            }
-            if (tab === 'jastip') loadJastip();
         }
 
         // ============================================================
@@ -1457,1419 +2048,69 @@
         window.onOrderUpdated = function() { toast('Status pesanan berhasil diupdate', 'ok') };
         window.onOrderUpdateError = function(err) { toast('Gagal update: ' + err, 'err') };
 
+        (function(){
         // ============================================================
-        // 4. STOCK
+        // STOCK UNLIMITED — tambah mobil dari panel admin gabungan
         // ============================================================
-        (function() {
-            if (typeof db === 'undefined') {
-                console.error('db tidak tersedia!');
-                return;
-            }
-            var SOLD_HOURS = 24,
-                POSTS = [],
-                editIdx = null,
-                soldTimer = null;
-            var editDescIdx = null;
-            var selectedItems = new Set();
-
-            function getStoredPage(key, defaultPage) {
-                var stored = sessionStorage.getItem('admin_' + key);
-                if (stored !== null) { var val = parseInt(stored, 10); if (!isNaN(val) && val > 0) return val; }
-                return defaultPage;
-            }
-
-            function setStoredPage(key, page) { sessionStorage.setItem('admin_' + key, page); }
-            var currentPage = getStoredPage('availPage', 1);
-            var soldPage = getStoredPage('soldPage', 1);
-            var deletedPage = getStoredPage('deletedPage', 1);
-            var priceFilterMin = '';
-            var priceFilterMax = '';
-            var flashFilterActive = false;
-            var searchDebounceTimer = null;
-
-            function getPerPage() { return window.isMobile() ? 5 : 10 }
-
-            function escL(t) { var d = document.createElement('div');
-                d.textContent = t; return d.innerHTML }
-
-            function firstLine(d) { return d.split('\n')[0].trim() }
-
-            function getEP(p) { return p.editedPrice || p.price }
-
-            function toMs(t) { if (!t) return 0; if (typeof t === 'number') return t; if (t.seconds) return t.seconds * 1000;
-                return new Date(t).getTime() }
-
-            function parsePriceFromString(str) { if (!str) return 0; var num = parseInt(str.replace(/[^0-9]/g, '')); return isNaN(
-                    num) ? 0 : num }
-
-            function isPriceInRange(item, min, max) {
-                var price = getEP(item) || item.price || '0';
-                var numPrice = parsePriceFromString(price);
-                if (min !== '' && numPrice < parseInt(min)) return false;
-                if (max !== '' && numPrice > parseInt(max)) return false;
-                return true;
-            }
-
-            function filterAvailByPrice(availList) {
-                var min = document.getElementById('searchPriceMin').value;
-                var max = document.getElementById('searchPriceMax').value;
-                priceFilterMin = min;
-                priceFilterMax = max;
-                if (min === '' && max === '') return availList;
-                return availList.filter(function(p) { return isPriceInRange(p, min, max) });
-            }
-
-            function filterByFlash(posts) {
-                if (!flashFilterActive) return posts;
-                return posts.filter(function(p) { return p.discount === true });
-            }
-
-            window.toggleFlashFilter = function() {
-                flashFilterActive = !flashFilterActive;
-                var btn = document.getElementById('flashFilterBtn');
-                btn.classList.toggle('active');
-                btn.innerHTML = flashFilterActive ? '<i class="fas fa-bolt"></i> 🔥 Flash Sale' :
-                    '<i class="fas fa-bolt"></i> Flash Sale';
-                currentPage = 1;
-                soldPage = 1;
-                deletedPage = 1;
-                setStoredPage('availPage', 1);
-                setStoredPage('soldPage', 1);
-                setStoredPage('deletedPage', 1);
-                renderStock();
-            };
-
-            window.applyPriceFilter = function() {
-                clearTimeout(searchDebounceTimer);
-                searchDebounceTimer = setTimeout(function() {
-                    currentPage = 1;
-                    setStoredPage('availPage', 1);
-                    renderStock();
-                }, 500);
-            };
-
-            window.clearPriceFilter = function() {
-                document.getElementById('searchPriceMin').value = '';
-                document.getElementById('searchPriceMax').value = '';
-                priceFilterMin = '';
-                priceFilterMax = '';
-                currentPage = 1;
-                setStoredPage('availPage', 1);
-                renderStock();
-            };
-
-            function formatFlashRemaining(p) {
-                if (!p.discount || !p.flashSaleEnd) return '';
-                var rem = Math.max(0, toMs(p.flashSaleEnd) - Date.now());
-                if (rem <= 0) return '';
-                var hours = Math.floor(rem / 3600000);
-                var minutes = Math.floor((rem % 3600000) / 60000);
-                return '⏳ ' + hours + 'j ' + String(minutes).padStart(2, '0') + 'm';
-            }
-
-            function formatSoldRemaining(soldAt) {
-                var rem = SOLD_HOURS * 3600000 - (Date.now() - toMs(soldAt));
-                if (rem <= 0) return '⏳ Segera dihapus';
-                var hours = Math.floor(rem / 3600000);
-                var minutes = Math.floor((rem % 3600000) / 60000);
-                return '⏳ ' + hours + 'j ' + String(minutes).padStart(2, '0') + 'm';
-            }
-
-            function getDiscountedPriceDisplay(post) {
-                if (!post.discount) return null;
-                return post.discountedPrice || '';
-            }
-
-            function renderPag(elId, total, page, pp, fn) {
-                var el = document.getElementById(elId);
-                if (!el) return;
-                var tp = Math.ceil(total / pp);
-                if (tp <= 1) { el.innerHTML = ''; return }
-                el.innerHTML = '<div class="pagination"><button class="pg-btn" ' + (page <= 1 ? 'disabled' : '') +
-                    ' onclick="window.' + fn + '(' + (page - 1) + ')"><i class="fas fa-chevron-left"></i></button><span class="pg-info">' +
-                    page + '/' + tp + '</span><button class="pg-btn" ' + (page >= tp ? 'disabled' : '') +
-                    ' onclick="window.' + fn + '(' + (page + 1) + ')"><i class="fas fa-chevron-right"></i></button></div>';
-            }
-
-            window.initStock = function() { startSoldTimer() };
-            window.destroyStockTimer = function() { if (soldTimer) { clearInterval(soldTimer);
-                    soldTimer = null } };
-
-            window.stockGoPage = function(p) { currentPage = p;
-                setStoredPage('availPage', p);
-                renderStock() };
-            window.soldGoPage = function(p) { soldPage = p;
-                setStoredPage('soldPage', p);
-                renderStock() };
-            window.deletedGoPage = function(p) { deletedPage = p;
-                setStoredPage('deletedPage', p);
-                renderStock() };
-
-            function getAvailableItems() {
-                var allAvail = POSTS.filter(p => p.status === 'available');
-                return filterByFlash(filterAvailByPrice(allAvail));
-            }
-
-            function getSelectedAvailableItems() {
-                var avail = getAvailableItems();
-                return avail.filter(p => selectedItems.has(p.id));
-            }
-
-            function updateBatchBar() {
-                var avail = getAvailableItems();
-                var selected = getSelectedAvailableItems();
-                var count = selected.length;
-                var total = avail.length;
-                var bar = document.getElementById('batchBar');
-                var checkAll = document.getElementById('selectAllCheck');
-
-                document.getElementById('batchCount').innerHTML = 'Terpilih <strong>' + count + '</strong>';
-
-                var priceBtn = document.getElementById('batchPriceBtn');
-                var descBtn = document.getElementById('batchDescBtn');
-                var soldBtn = document.getElementById('batchSoldBtn');
-                var hotBtn = document.getElementById('batchHotBtn');
-                var flashBtn = document.getElementById('batchFlashBtn');
-
-                var disabled = count === 0;
-                priceBtn.disabled = disabled;
-                descBtn.disabled = disabled;
-                soldBtn.disabled = disabled;
-                hotBtn.disabled = disabled;
-
-                flashBtn.disabled = (total === 0);
-
-                if (total > 0) {
-                    checkAll.checked = (count === total);
-                    checkAll.indeterminate = (count > 0 && count < total);
-                } else {
-                    checkAll.checked = false;
-                    checkAll.indeterminate = false;
-                }
-
-                bar.classList.toggle('empty', total === 0);
-            }
-
-            window.toggleItemSelection = function(id) {
-                if (selectedItems.has(id)) { selectedItems.delete(id); } else { selectedItems.add(id); }
-                var wrap = document.querySelector('.item-wrap[data-id="' + id + '"]');
-                if (wrap) {
-                    var cb = wrap.querySelector('.item-check input[type="checkbox"]');
-                    if (cb) { cb.checked = selectedItems.has(id); }
-                    wrap.classList.toggle('selected', selectedItems.has(id));
-                }
-                var avail = getAvailableItems();
-                var checkAll = document.getElementById('selectAllCheck');
-                if (avail.length > 0) {
-                    var selCount = avail.filter(p => selectedItems.has(p.id)).length;
-                    checkAll.checked = (selCount === avail.length);
-                    checkAll.indeterminate = (selCount > 0 && selCount < avail.length);
-                } else {
-                    checkAll.checked = false;
-                    checkAll.indeterminate = false;
-                }
-                updateBatchBar();
-            };
-
-            window.toggleSelectAll = function() {
-                var avail = getAvailableItems();
-                var checked = document.getElementById('selectAllCheck').checked;
-                if (checked) {
-                    avail.forEach(function(p) { selectedItems.add(p.id) });
-                } else {
-                    avail.forEach(function(p) { selectedItems.delete(p.id) });
-                }
-                renderStock();
-                updateBatchBar();
-            };
-
-            window.clearAllSelected = function() {
-                selectedItems.clear();
-                renderStock();
-                updateBatchBar();
-                toast('Semua pilihan dibersihkan', 'info');
-            };
-
-            var batchActionType = null;
-
-            function openBatchModal(title, desc, label, isTextarea, placeholder, actionType) {
-                var modal = document.getElementById('batchModal');
-                document.getElementById('modalTitle').innerHTML = title;
-                document.getElementById('modalDesc').textContent = desc;
-                var count = getSelectedAvailableItems().length;
-                document.getElementById('modalCount').innerHTML = 'Terpilih <strong>' + count + '</strong> item';
-
-                var input = document.getElementById('modalFieldInput');
-                var textarea = document.getElementById('modalFieldTextarea');
-                var labelEl = document.getElementById('modalFieldLabel');
-
-                labelEl.textContent = label;
-                if (isTextarea) {
-                    input.style.display = 'none';
-                    textarea.style.display = 'block';
-                    textarea.placeholder = placeholder || 'Masukkan deskripsi baru...';
-                    textarea.value = '';
-                    textarea.focus();
-                } else {
-                    input.style.display = 'block';
-                    textarea.style.display = 'none';
-                    input.placeholder = placeholder || 'Masukkan nilai...';
-                    input.value = '';
-                    input.focus();
-                }
-
-                batchActionType = actionType;
-                modal.classList.add('active');
-
-                var confirmBtn = document.getElementById('modalConfirmBtn');
-                if (actionType === 'sold') {
-                    confirmBtn.className = 'btn-confirm danger';
-                    confirmBtn.innerHTML = '<i class="fas fa-tag"></i> Tandai Terjual';
-                } else {
-                    confirmBtn.className = 'btn-confirm';
-                    confirmBtn.innerHTML = '<i class="fas fa-check"></i> Simpan';
-                }
-            }
-
-            window.closeBatchModal = function() {
-                document.getElementById('batchModal').classList.remove('active');
-                batchActionType = null;
-            };
-
-            window.confirmBatchAction = function() {
-                if (!batchActionType) return;
-                var selected = getSelectedAvailableItems();
-                if (selected.length === 0) { toast('Tidak ada item yang dipilih.', 'err');
-                    closeBatchModal(); return }
-
-                if (batchActionType === 'price') {
-                    var input = document.getElementById('modalFieldInput');
-                    var val = input.value.trim();
-                    if (!val) { toast('Harga tidak boleh kosong.', 'err'); return }
-                    var num = parsePriceFromString(val);
-                    if (num === 0 && val !== '0') { toast('Format harga tidak valid. Contoh: Rp 15.000 atau 15000', 'err'); return }
-                    var formatted = 'Rp ' + num.toLocaleString('id-ID');
-                    batchUpdatePrice(selected, formatted);
-                } else if (batchActionType === 'desc') {
-                    var textarea = document.getElementById('modalFieldTextarea');
-                    var val = textarea.value.trim();
-                    if (!val) { toast('Deskripsi tidak boleh kosong.', 'err'); return }
-                    batchUpdateDesc(selected, val);
-                } else if (batchActionType === 'sold') {
-                    batchMarkSoldConfirm(selected);
-                }
-            };
-
-            async function batchUpdatePrice(items, newPrice) {
-                var btn = document.getElementById('modalConfirmBtn');
-                btn.disabled = true;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
-                try {
-                    var count = 0;
-                    for (var item of items) {
-                        await db.collection("carStock").doc(item.id).update({ editedPrice: newPrice });
-                        count++;
-                    }
-                    toast('✅ ' + count + ' item harga berhasil diupdate ke ' + newPrice, 'ok');
-                    selectedItems.clear();
-                    closeBatchModal();
-                    renderStock();
-                    updateBatchBar();
-                } catch (err) {
-                    toast('Gagal: ' + err.message, 'err');
-                } finally {
-                    btn.disabled = false;
-                    btn.innerHTML = '<i class="fas fa-check"></i> Simpan';
-                }
-            }
-
-            async function batchUpdateDesc(items, newDesc) {
-                var btn = document.getElementById('modalConfirmBtn');
-                btn.disabled = true;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
-                try {
-                    var count = 0;
-                    for (var item of items) {
-                        await db.collection("carStock").doc(item.id).update({ desc: newDesc });
-                        count++;
-                    }
-                    toast('✅ ' + count + ' item deskripsi berhasil diupdate', 'ok');
-                    selectedItems.clear();
-                    closeBatchModal();
-                    renderStock();
-                    updateBatchBar();
-                } catch (err) {
-                    toast('Gagal: ' + err.message, 'err');
-                } finally {
-                    btn.disabled = false;
-                    btn.innerHTML = '<i class="fas fa-check"></i> Simpan';
-                }
-            }
-
-            function batchMarkSoldConfirm(items) {
-                if (items.length === 0) return;
-                var names = items.map(function(p) { return firstLine(p.desc) }).slice(0, 5);
-                var more = items.length > 5 ? ' (+' + (items.length - 5) + ' lainnya)' : '';
-                var msg = 'Tandai ' + items.length + ' item sebagai TERJUAL?\n\n' + names.join('\n') + more;
-                if (confirm(msg)) {
-                    batchMarkSold(items);
-                } else {
-                    closeBatchModal();
-                }
-            }
-
-            async function batchMarkSold(items) {
-                var btn = document.getElementById('modalConfirmBtn');
-                btn.disabled = true;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
-                try {
-                    var count = 0;
-                    for (var item of items) {
-                        await db.collection("carStock").doc(item.id).update({
-                            status: 'sold',
-                            soldAt: Date.now(),
-                            discount: false,
-                            discountedPrice: "",
-                            flashSaleEnd: null
-                        });
-                        count++;
-                    }
-                    toast('✅ ' + count + ' item ditandai terjual', 'ok');
-                    selectedItems.clear();
-                    closeBatchModal();
-                    renderStock();
-                    updateBatchBar();
-                } catch (err) {
-                    toast('Gagal: ' + err.message, 'err');
-                } finally {
-                    btn.disabled = false;
-                    btn.innerHTML = '<i class="fas fa-check"></i> Simpan';
-                }
-            }
-
-            window.batchToggleHot = function() {
-                var selected = getSelectedAvailableItems();
-                if (selected.length === 0) { toast('Pilih item terlebih dahulu.', 'err'); return }
-                var msg = 'Tandai ' + selected.length + ' item sebagai HOT STOCK?\n\nMobil Hot Stock akan muncul di atas daftar dengan badge 🔥 HOT.';
-                if (confirm(msg)) {
-                    var btn = document.getElementById('batchHotBtn');
-                    btn.disabled = true;
-                    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
-                    batchSetHot(selected, true);
-                }
-            };
-
-            async function batchSetHot(items, isHot) {
-                try {
-                    var count = 0;
-                    for (var item of items) {
-                        await db.collection("carStock").doc(item.id).update({ isHot: isHot });
-                        count++;
-                    }
-                    toast('✅ ' + count + ' item ditandai sebagai Hot Stock!', 'ok');
-                    selectedItems.clear();
-                    renderStock();
-                    updateBatchBar();
-                } catch (err) {
-                    toast('Gagal: ' + err.message, 'err');
-                } finally {
-                    var btn = document.getElementById('batchHotBtn');
-                    btn.disabled = false;
-                    btn.innerHTML = '<i class="fas fa-fire"></i> Hot Stock';
-                }
-            }
-
-            window.startAutoFlashSale = async function() {
-                const availableItems = POSTS.filter(p => p.status === 'available' && p.discount !== true);
-                if (availableItems.length === 0) {
-                    toast('Tidak ada stock tersedia untuk flash sale.', 'err');
-                    return;
-                }
-                const shuffled = availableItems.sort(() => 0.5 - Math.random());
-                const selected = shuffled.slice(0, 10);
-                const now = Date.now();
-                const flashDuration = 24 * 60 * 60 * 1000;
-                const endTime = now + flashDuration;
-
-                const btn = document.getElementById('batchFlashBtn');
-                btn.disabled = true;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
-
-                let successCount = 0;
-                let failCount = 0;
-
-                for (const item of selected) {
-                    const originalPrice = item.editedPrice || item.price || '';
-                    let discounted = '';
-                    if (originalPrice) {
-                        const num = parseInt(originalPrice.replace(/[^0-9]/g, '')) || 0;
-                        if (num > 0) {
-                            discounted = 'Rp ' + Math.round(num * 0.8).toLocaleString('id-ID');
-                        }
-                    }
-                    try {
-                        await db.collection("carStock").doc(item.id).update({
-                            discount: true,
-                            flashSaleEnd: new Date(endTime),
-                            originalPrice: originalPrice,
-                            discountedPrice: discounted
-                        });
-                        successCount++;
-                    } catch (e) {
-                        failCount++;
-                        console.error('Gagal update', item.id, e);
-                    }
-                }
-
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-bolt"></i> Auto Flash Sale';
-
-                if (successCount > 0) {
-                    toast(`🔥 ${successCount} item berhasil dijadikan flash sale (durasi 24 jam)`, 'ok');
-                    if (failCount > 0) {
-                        toast(`⚠️ ${failCount} item gagal`, 'err');
-                    }
-                    renderStock();
-                } else {
-                    toast('Gagal memulai flash sale', 'err');
-                }
-            };
-
-            window.batchEditPrice = function() {
-                var selected = getSelectedAvailableItems();
-                if (selected.length === 0) { toast('Pilih item terlebih dahulu.', 'err'); return }
-                openBatchModal(
-                    '<i class="fas fa-pen"></i> Batch Edit Harga',
-                    'Ubah harga untuk ' + selected.length + ' item terpilih sekaligus.',
-                    'Harga Baru',
-                    false,
-                    'Contoh: Rp 15.000 atau 15000',
-                    'price'
-                );
-            };
-
-            window.batchEditDesc = function() {
-                var selected = getSelectedAvailableItems();
-                if (selected.length === 0) { toast('Pilih item terlebih dahulu.', 'err'); return }
-                openBatchModal(
-                    '<i class="fas fa-align-left"></i> Batch Edit Deskripsi',
-                    'Ubah deskripsi untuk ' + selected.length + ' item terpilih sekaligus.',
-                    'Deskripsi Baru',
-                    true,
-                    'Masukkan deskripsi baru...',
-                    'desc'
-                );
-            };
-
-            window.batchMarkSold = function() {
-                var selected = getSelectedAvailableItems();
-                if (selected.length === 0) { toast('Pilih item terlebih dahulu.', 'err'); return }
-                batchMarkSoldConfirm(selected);
-            };
-
-            var batchRowCounter = 0;
-
-            window.addBatchRow = function(urlVal, priceVal, descTemplateVal, descCustomVal) {
-                var tbody = document.getElementById('batchTableBody');
-                var tr = document.createElement('tr');
-                tr.className = 'batch-row';
-                var idx = batchRowCounter++;
-
-                var tdUrl = document.createElement('td');
-                tdUrl.className = 'batch-url';
-                var inpUrl = document.createElement('input');
-                inpUrl.type = 'text';
-                inpUrl.placeholder = 'https://www.instagram.com/p/...';
-                inpUrl.value = urlVal || '';
-                inpUrl.dataset.idx = idx;
-                inpUrl.addEventListener('input', updateBatchPreview);
-                tdUrl.appendChild(inpUrl);
-                tr.appendChild(tdUrl);
-
-                var tdPrice = document.createElement('td');
-                tdPrice.className = 'batch-price';
-                var selPrice = document.createElement('select');
-                var priceOptions = ['Rp 3.000', 'Rp 4.000', 'Rp 5.000', 'Rp 10.000', 'Rp 15.000', 'Rp 20.000',
-                    'custom'
-                ];
-                priceOptions.forEach(function(val) {
-                    var opt = document.createElement('option');
-                    opt.value = val;
-                    opt.textContent = val === 'custom' ? '✏️ Custom' : val;
-                    if (val === (priceVal || 'Rp 3.000')) opt.selected = true;
-                    selPrice.appendChild(opt);
+        window.suLoadCars = function() {
+            var el = document.getElementById('suList'); if (!el) return;
+            db.collection('stockUnlimitedCars').orderBy('addedAt', 'desc').limit(50).get()
+              .then(function(snap) {
+                if (snap.empty) { el.textContent = 'Belum ada mobil tambahan dari panel. Galeri menampilkan 57 mobil bawaan.'; return; }
+                el.innerHTML = '';
+                snap.forEach(function(doc) {
+                    var c = doc.data();
+                    var row = document.createElement('div');
+                    row.style.cssText = 'display:flex;gap:.6rem;align-items:center;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.07)';
+                    row.innerHTML = '<img src="" alt="" style="width:52px;height:52px;object-fit:cover;border-radius:8px">' +
+                      '<span style="flex:1"></span>' +
+                      '<button class="btn btn-outline" type="button">Nonaktifkan</button>';
+                    row.querySelector('img').src = c.photoUrl || '';
+                    row.querySelector('span').textContent = (c.name || '') + (c.livery ? ' — ' + c.livery : '') +
+                      (c.active === false ? ' (nonaktif)' : '');
+                    row.querySelector('button').onclick = function() {
+                        db.collection('stockUnlimitedCars').doc(doc.id).update({ active: false })
+                          .then(window.suLoadCars).catch(function(e) { alert('Gagal: ' + e.message); });
+                    };
+                    el.appendChild(row);
                 });
-                selPrice.dataset.idx = idx;
-                selPrice.addEventListener('change', function() {
-                    var customDiv = this.parentElement.querySelector('.batch-price-custom');
-                    if (this.value === 'custom') {
-                        customDiv.style.display = 'block';
-                        customDiv.querySelector('input').focus();
-                    } else {
-                        customDiv.style.display = 'none';
-                    }
-                    updateBatchPreview();
-                });
-                tdPrice.appendChild(selPrice);
-                var customDiv = document.createElement('div');
-                customDiv.className = 'batch-price-custom';
-                var customInput = document.createElement('input');
-                customInput.type = 'text';
-                customInput.placeholder = 'Rp 3.000';
-                customInput.value = '';
-                customInput.dataset.idx = idx;
-                customInput.addEventListener('input', updateBatchPreview);
-                customDiv.appendChild(customInput);
-                tdPrice.appendChild(customDiv);
-                if (priceVal && !priceOptions.includes(priceVal)) {
-                    selPrice.value = 'custom';
-                    customDiv.style.display = 'block';
-                    customInput.value = priceVal;
+              }).catch(function(e) { el.textContent = 'Gagal memuat: ' + e.message; });
+        };
+        window.suAddCar = async function() {
+            var msg = document.getElementById('suMsg');
+            var show = function(txt, ok) { msg.textContent = txt; msg.className = 'form-msg show ' + (ok ? 'ok' : 'err'); };
+            var name = document.getElementById('suName').value.trim();
+            var livery = document.getElementById('suLivery').value.trim();
+            var brand = document.getElementById('suBrand').value;
+            var photo = document.getElementById('suPhoto').value.trim();
+            var file = document.getElementById('suFile').files[0];
+            if (!name) { show('Nama mobil wajib diisi.', false); return; }
+            try {
+                if (file) {
+                    show('Mengupload foto ke Cloudinary...', true);
+                    var fd = new FormData();
+                    fd.append('file', file);
+                    fd.append('upload_preset', 'wallpaper_upload');
+                    fd.append('folder', 'akino-stock-unlimited');
+                    var res = await fetch('https://api.cloudinary.com/v1_1/dlwwy1f80/image/upload', { method: 'POST', body: fd });
+                    var data = await res.json();
+                    if (!res.ok || !data.secure_url) throw new Error((data.error && data.error.message) || 'Upload gagal');
+                    photo = data.secure_url;
+                    document.getElementById('suPhoto').value = photo;
                 }
-                tr.appendChild(tdPrice);
-
-                var tdDesc = document.createElement('td');
-                tdDesc.className = 'batch-desc';
-                var selDesc = document.createElement('select');
-                var descOptions = [
-                    { value: '1', label: '🔥 Gratis Request Spek Mesin Standard W16 ‼️' },
-                    { value: '2', label: '🔥 ... + Gratis Sirine/Police Sirine ‼️' },
-                    { value: '3', label: '🔥 ... + Alis+Kaliper On + Velg Bakar/Chrome + Nama' },
-                    { value: '4', label: '🔥 ... + Alis+Kaliper On + Velg Bakar/Chrome + Nama + Sirine' },
-                    { value: 'custom', label: '✏️ Custom' }
-                ];
-                var defaultDescVal = descTemplateVal || '1';
-                descOptions.forEach(function(opt) {
-                    var option = document.createElement('option');
-                    option.value = opt.value;
-                    option.textContent = opt.label;
-                    if (opt.value === defaultDescVal) option.selected = true;
-                    selDesc.appendChild(option);
+                if (!photo) { show('Pilih foto atau isi URL foto dulu.', false); return; }
+                await db.collection('stockUnlimitedCars').add({
+                    name: name, livery: livery, brand: brand, photoUrl: photo,
+                    active: true, addedAt: Date.now()
                 });
-                selDesc.dataset.idx = idx;
-                selDesc.addEventListener('change', function() {
-                    var customDiv = this.parentElement.querySelector('.batch-desc-custom');
-                    if (this.value === 'custom') {
-                        customDiv.style.display = 'block';
-                        customDiv.querySelector('textarea').focus();
-                    } else {
-                        customDiv.style.display = 'none';
-                    }
-                    updateBatchPreview();
-                });
-                tdDesc.appendChild(selDesc);
-
-                var customDescDiv = document.createElement('div');
-                customDescDiv.className = 'batch-desc-custom';
-                var customTextarea = document.createElement('textarea');
-                customTextarea.rows = 1;
-                customTextarea.placeholder = 'Masukkan deskripsi custom...';
-                customTextarea.value = descCustomVal || '';
-                customTextarea.dataset.idx = idx;
-                customTextarea.addEventListener('input', function() {
-                    this.style.height = 'auto';
-                    this.style.height = this.scrollHeight + 'px';
-                    updateBatchPreview();
-                });
-                customDescDiv.appendChild(customTextarea);
-                tdDesc.appendChild(customDescDiv);
-
-                if (descCustomVal) {
-                    selDesc.value = 'custom';
-                    customDescDiv.style.display = 'block';
-                    customTextarea.value = descCustomVal;
-                }
-
-                tr.appendChild(tdDesc);
-
-                var tdStatus = document.createElement('td');
-                tdStatus.className = 'batch-status';
-                var statusSpan = document.createElement('span');
-                statusSpan.textContent = '⬜';
-                tdStatus.appendChild(statusSpan);
-                tr.appendChild(tdStatus);
-
-                var tdAction = document.createElement('td');
-                tdAction.className = 'batch-actions';
-                var delBtn = document.createElement('button');
-                delBtn.innerHTML = '<i class="fas fa-times"></i>';
-                delBtn.title = 'Hapus baris';
-                delBtn.addEventListener('click', function() {
-                    if (document.getElementById('batchTableBody').children.length > 1) {
-                        tr.remove();
-                        updateBatchPreview();
-                    } else {
-                        toast('Minimal 1 baris', 'info');
-                    }
-                });
-                tdAction.appendChild(delBtn);
-                tr.appendChild(tdAction);
-
-                tbody.appendChild(tr);
-                updateBatchPreview();
-                if (customTextarea.value) {
-                    setTimeout(function() {
-                        customTextarea.style.height = 'auto';
-                        customTextarea.style.height = customTextarea.scrollHeight + 'px';
-                    }, 50);
-                }
-                return tr;
-            };
-
-            window.addMultipleRows = function(n) {
-                for (var i = 0; i < n; i++) addBatchRow();
-            };
-
-            window.clearBatchRows = function() {
-                var tbody = document.getElementById('batchTableBody');
-                while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
-                addBatchRow();
-                updateBatchPreview();
-            };
-
-            function getBatchDefaultPrice() {
-                var sel = document.getElementById('batchDefaultPrice');
-                if (sel.value === 'custom') {
-                    var custom = document.getElementById('batchDefaultPriceCustom').value.trim();
-                    return custom || 'Rp 3.000';
-                }
-                return sel.value;
-            }
-
-            function getBatchDefaultDesc() {
-                var sel = document.getElementById('batchDefaultDesc');
-                if (sel.value === 'custom') {
-                    var custom = document.getElementById('batchDefaultDescCustom').value.trim();
-                    return custom || DESC_TEMPLATES['1'];
-                }
-                return DESC_TEMPLATES[sel.value] || DESC_TEMPLATES['1'];
-            }
-
-            window.updateBatchPreview = function() {
-                var rows = document.querySelectorAll('#batchTableBody .batch-row');
-                var total = rows.length;
-                var valid = 0;
-                var invalid = 0;
-
-                rows.forEach(function(tr) {
-                    var url = tr.querySelector('.batch-url input').value.trim();
-                    var code = window.getIgCode(url);
-                    var statusSpan = tr.querySelector('.batch-status span');
-                    var isValid = !!code && url.length > 0;
-                    if (isValid) {
-                        statusSpan.textContent = '✅';
-                        statusSpan.className = 'valid';
-                        valid++;
-                        tr.classList.remove('batch-row-invalid');
-                    } else {
-                        statusSpan.textContent = url ? '❌' : '⬜';
-                        statusSpan.className = 'invalid';
-                        invalid++;
-                        tr.classList.add('batch-row-invalid');
-                    }
-                });
-
-                document.getElementById('batchTotal').textContent = total;
-                document.getElementById('batchValid').textContent = valid;
-                document.getElementById('batchInvalid').textContent = invalid;
-
-                var msg = document.getElementById('batchAddMsg');
-                if (valid === 0 && total > 0) {
-                    msg.style.display = 'flex';
-                    msg.className = 'form-msg err show';
-                    msg.innerHTML = '<i class="fas fa-exclamation-circle"></i> Tidak ada item yang valid. Periksa URL Instagram.';
-                    document.getElementById('batchAddConfirmBtn').disabled = true;
-                } else if (invalid > 0 && valid > 0) {
-                    msg.style.display = 'flex';
-                    msg.className = 'form-msg err show';
-                    msg.innerHTML = '<i class="fas fa-exclamation-triangle"></i> ' + invalid +
-                        ' item tidak valid (link Instagram salah), ' + valid + ' item siap ditambahkan.';
-                    document.getElementById('batchAddConfirmBtn').disabled = false;
-                } else if (valid > 0 && invalid === 0) {
-                    msg.style.display = 'flex';
-                    msg.className = 'form-msg ok show';
-                    msg.innerHTML = '<i class="fas fa-check-circle"></i> ' + valid +
-                        ' item valid, siap ditambahkan!';
-                    document.getElementById('batchAddConfirmBtn').disabled = false;
-                } else {
-                    msg.style.display = 'none';
-                    document.getElementById('batchAddConfirmBtn').disabled = true;
-                }
-            };
-
-            window.openBatchAddModal = function() {
-                document.getElementById('batchAddModal').classList.add('active');
-                document.getElementById('batchAddMsg').style.display = 'none';
-                if (document.querySelectorAll('#batchTableBody .batch-row').length === 0) {
-                    addBatchRow();
-                }
-                updateBatchPreview();
-                document.querySelectorAll('#batchTableBody .batch-price select').forEach(function(sel) {
-                    var customDiv = sel.parentElement.querySelector('.batch-price-custom');
-                    if (sel.value === 'custom') {
-                        customDiv.style.display = 'block';
-                    } else {
-                        customDiv.style.display = 'none';
-                    }
-                });
-                document.querySelectorAll('#batchTableBody .batch-desc select').forEach(function(sel) {
-                    var customDiv = sel.parentElement.querySelector('.batch-desc-custom');
-                    if (sel.value === 'custom') {
-                        customDiv.style.display = 'block';
-                    } else {
-                        customDiv.style.display = 'none';
-                    }
-                });
-            };
-
-            window.closeBatchAddModal = function() {
-                document.getElementById('batchAddModal').classList.remove('active');
-            };
-
-            document.addEventListener('DOMContentLoaded', function() {
-                document.getElementById('batchDefaultPrice').addEventListener('change', function() {
-                    var customInput = document.getElementById('batchDefaultPriceCustom');
-                    if (this.value === 'custom') {
-                        customInput.style.display = 'block';
-                        customInput.focus();
-                    } else {
-                        customInput.style.display = 'none';
-                    }
-                    updateBatchPreview();
-                });
-                document.getElementById('batchDefaultDesc').addEventListener('change', function() {
-                    var customArea = document.getElementById('batchDefaultDescCustom');
-                    if (this.value === 'custom') {
-                        customArea.style.display = 'block';
-                        customArea.focus();
-                    } else {
-                        customArea.style.display = 'none';
-                    }
-                    updateBatchPreview();
-                });
-                document.getElementById('batchDefaultPriceCustom').addEventListener('input', updateBatchPreview);
-                document.getElementById('batchDefaultDescCustom').addEventListener('input', updateBatchPreview);
-            });
-
-            window.confirmBatchAdd = async function() {
-                var rows = document.querySelectorAll('#batchTableBody .batch-row');
-                var items = [];
-                var validItems = [];
-                rows.forEach(function(tr) {
-                    var url = tr.querySelector('.batch-url input').value.trim();
-                    var priceSelect = tr.querySelector('.batch-price select');
-                    var price = priceSelect.value;
-                    if (price === 'custom') {
-                        var custom = tr.querySelector('.batch-price-custom input').value.trim();
-                        if (custom) price = custom;
-                        else price = getBatchDefaultPrice();
-                    }
-                    var descSelect = tr.querySelector('.batch-desc select');
-                    var descVal = descSelect.value;
-                    var desc = '';
-                    if (descVal === 'custom') {
-                        var customTextarea = tr.querySelector('.batch-desc-custom textarea');
-                        desc = customTextarea.value.trim();
-                        if (!desc) desc = getBatchDefaultDesc();
-                    } else {
-                        desc = DESC_TEMPLATES[descVal] || getBatchDefaultDesc();
-                    }
-                    var code = window.getIgCode(url);
-                    var isValid = !!code && url.length > 0;
-                    items.push({ url: url, price: price, desc: desc, code: code, isValid: isValid });
-                    if (isValid) validItems.push({ url: url, price: price, desc: desc, code: code });
-                });
-
-                if (validItems.length === 0) {
-                    toast('Tidak ada item valid untuk ditambahkan.', 'err');
-                    return;
-                }
-
-                var existingCodes = new Set();
-                POSTS.forEach(function(p) {
-                    var code = window.getIgCode(p.url);
-                    if (code) existingCodes.add(code);
-                });
-
-                var duplicates = validItems.filter(function(item) { return existingCodes.has(item.code) });
-                if (duplicates.length > 0) {
-                    var dupUrls = duplicates.map(function(d) { return d.url }).slice(0, 3);
-                    var msg = duplicates.length + ' item sudah ada di database:\n' + dupUrls.join('\n') +
-                        (duplicates.length > 3 ? '\n...dan lainnya' : '') +
-                        '\n\nLanjutkan menambahkan ' + (validItems.length - duplicates.length) + ' item lainnya?';
-                    if (!confirm(msg)) {
-                        return;
-                    }
-                    validItems = validItems.filter(function(item) { return !existingCodes.has(item.code) });
-                    if (validItems.length === 0) {
-                        toast('Semua item sudah ada, tidak ada yang ditambahkan.', 'info');
-                        return;
-                    }
-                }
-
-                var btn = document.getElementById('batchAddConfirmBtn');
-                btn.disabled = true;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menambahkan ' + validItems.length + ' item...';
-
-                var successCount = 0;
-                var failCount = 0;
-                var errors = [];
-
-                try {
-                    for (var i = 0; i < validItems.length; i++) {
-                        var item = validItems[i];
-                        try {
-                            await db.collection("carStock").add({
-                                url: item.url,
-                                price: item.price,
-                                desc: item.desc,
-                                addedAt: Date.now(),
-                                status: "available",
-                                soldAt: null,
-                                editedPrice: "",
-                                discount: false,
-                                discountedPrice: "",
-                                flashSaleEnd: null,
-                                originalPrice: "",
-                                isHot: false
-                            });
-                            successCount++;
-                        } catch (err) {
-                            failCount++;
-                            errors.push('#' + (i + 1) + ': ' + err.message);
-                        }
-                    }
-
-                    var msgEl = document.getElementById('batchAddMsg');
-                    if (successCount > 0 && failCount === 0) {
-                        msgEl.style.display = 'flex';
-                        msgEl.className = 'form-msg ok show';
-                        msgEl.innerHTML = '<i class="fas fa-check-circle"></i> Berhasil menambahkan ' + successCount +
-                            ' item!';
-                        toast('✅ ' + successCount + ' item berhasil ditambahkan!', 'ok');
-                        var tbody = document.getElementById('batchTableBody');
-                        while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
-                        addBatchRow();
-                        updateBatchPreview();
-                        setTimeout(function() { msgEl.style.display = 'none' }, 3000);
-                        currentPage = 1;
-                        setStoredPage('availPage', 1);
-                        renderStock();
-                    } else if (successCount > 0 && failCount > 0) {
-                        msgEl.style.display = 'flex';
-                        msgEl.className = 'form-msg err show';
-                        msgEl.innerHTML = '<i class="fas fa-exclamation-triangle"></i> ' + successCount +
-                            ' berhasil, ' + failCount + ' gagal. ' + errors.join('; ');
-                        toast('⚠️ ' + successCount + ' berhasil, ' + failCount + ' gagal', 'err');
-                    } else {
-                        msgEl.style.display = 'flex';
-                        msgEl.className = 'form-msg err show';
-                        msgEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> Gagal total: ' + errors.join(
-                        '; ');
-                        toast('❌ Gagal menambahkan item', 'err');
-                    }
-
-                    if (successCount > 0) {
-                        renderStock();
-                    }
-
-                } catch (err) {
-                    toast('Error: ' + err.message, 'err');
-                } finally {
-                    btn.disabled = false;
-                    btn.innerHTML = '<i class="fas fa-check"></i> Tambah Semua';
-                    updateBatchPreview();
-                }
-            };
-
-            window.toggleHotStock = async function(docId) {
-                var post = POSTS.find(p => p.id === docId);
-                if (!post) return;
-                var newStatus = !post.isHot;
-                try {
-                    await db.collection("carStock").doc(docId).update({ isHot: newStatus });
-                    toast(newStatus ? '🔥 Ditandai sebagai Hot Stock!' : 'Hot Stock dibatalkan', newStatus ? 'ok' :
-                    'info');
-                    renderStock();
-                } catch (err) {
-                    toast('Gagal: ' + err.message, 'err');
-                }
-            };
-
-            function renderStock() {
-                var PER_PAGE = getPerPage();
-                var allAvail = POSTS.filter(p => p.status === 'available');
-                var allSold = POSTS.filter(p => p.status === 'sold');
-                var allDel = POSTS.filter(p => p.status === 'deleted');
-
-                var soldList = filterByFlash(allSold);
-                var delList = filterByFlash(allDel);
-                var avail = filterByFlash(filterAvailByPrice(allAvail));
-
-                var totalFiltered = avail.length;
-                var totalAvail = allAvail.length;
-                var flashInfo = flashFilterActive ? ' (🔥 Flash Sale aktif)' : '';
-                document.getElementById('searchResult').innerHTML = totalFiltered > 0 ?
-                    'Menampilkan <strong>' + totalFiltered + '</strong> dari <strong>' + totalAvail +
-                    '</strong> mobil tersedia' + flashInfo :
-                    'Tidak ada hasil' + flashInfo;
-
-                var flashCount = avail.filter(p => p.discount === true && p.status === 'available').length;
-                var hotCount = avail.filter(p => p.isHot === true && p.status === 'available').length;
-
-                document.getElementById('stockStats').innerHTML =
-                    '<div class="stat-card"><div class="sv yellow">' + POSTS.length +
-                    '</div><div class="sl">Total</div></div>' +
-                    '<div class="stat-card"><div class="sv green">' + avail.length +
-                    '</div><div class="sl">Tersedia</div></div>' +
-                    '<div class="stat-card"><div class="sv red">' + soldList.length +
-                    '</div><div class="sl">Terjual</div></div>' +
-                    '<div class="stat-card"><div class="sv blue">' + delList.length +
-                    '</div><div class="sl">Dihapus</div></div>' +
-                    '<div class="stat-card"><div class="sv orange">' + flashCount +
-                    '</div><div class="sl">🔥 Flash Sale</div></div>' +
-                    '<div class="stat-card"><div class="sv hot">' + hotCount +
-                    '</div><div class="sl">🔥 Hot Stock</div></div>';
-                document.getElementById('cntAvail').textContent = avail.length;
-                document.getElementById('cntSold').textContent = soldList.length;
-                document.getElementById('cntDel').textContent = delList.length;
-
-                var tp = Math.ceil(avail.length / PER_PAGE);
-                if (currentPage > tp) currentPage = Math.max(1, tp);
-                setStoredPage('availPage', currentPage);
-                var start = (currentPage - 1) * PER_PAGE;
-                var pageItems = avail.slice(start, start + PER_PAGE);
-
-                var ha = '';
-                if (!avail.length) ha = '<div class="empty"><i class="fas fa-car-side"></i>Tidak ada stock tersedia.</div>';
-                pageItems.forEach(function(p) {
-                    var price = getEP(p),
-                        hasEdit = !!p.editedPrice,
-                        code = window.getIgCode(p.url);
-                    var isFlash = p.discount === true;
-                    var isHot = p.isHot === true;
-                    var flashClass = isFlash ? ' flash' : '';
-                    var hotClass = isHot ? ' hot' : '';
-                    var flashBadge = isFlash ?
-                        ' <span class="flash-badge-sm"><i class="fas fa-bolt"></i> FLASH</span>' :
-                        '';
-                    var discountPrice = getDiscountedPriceDisplay(p);
-                    var priceDisplay = price;
-                    if (discountPrice) {
-                        priceDisplay = '<span class="discount-price">' + escL(discountPrice) +
-                            '</span> <span class="original-strike">' + escL(price) + '</span>';
-                    }
-                    var flashTimer = formatFlashRemaining(p);
-                    var timerHtml = flashTimer ? ' <span class="timer-remaining">' + flashTimer + '</span>' : '';
-                    var checked = selectedItems.has(p.id) ? 'checked' : '';
-                    var hotBtnStyle = isHot ? 'background:#ff6b6b;color:#fff;border-color:#ff6b6b;' :
-                        'color:#ff6b6b;border-color:var(--border);';
-
-                    ha += '<div class="item-wrap' + (selectedItems.has(p.id) ? ' selected' : '') + '" data-id="' + p
-                        .id +
-                        '">' +
-                        '<div class="item-check"><input type="checkbox" ' + checked +
-                        ' onchange="toggleItemSelection(\'' + p.id + '\')" /></div>' +
-                        '<div class="item' + flashClass + hotClass + '">' +
-                        '<a href="' + escL(p.url) +
-                        '" target="_blank" rel="noopener noreferrer" class="item-thumb link" title="Buka di Instagram">' +
-                        window.getThumbHtml(code) + '</a>' +
-                        '<div class="item-info"><div class="ii-price">' + priceDisplay + flashBadge +
-                        (isHot ? ' <span class="flash-badge-sm" style="background:rgba(255,107,107,0.15);color:#ff6b6b"><i class="fas fa-fire"></i> HOT</span>' :
-                            '') +
-                        '</div><div class="ii-desc">' + escL(firstLine(p.desc)) +
-                        '</div><div class="ii-link"><i class="fab fa-instagram"></i> <a href="' + escL(p.url) +
-                        '" target="_blank" rel="noopener noreferrer">' + escL(window.shortIgUrl(p.url)) +
-                        '</a></div>' + (hasEdit ? '<div class="ii-status"><span class="edited"><i class="fas fa-pen" style="font-size:.5rem"></i> Harga di-edit</span></div>' :
-                            '') +
-                        '<div class="ii-status">' + timerHtml +
-                        '</div></div><div class="item-actions">' +
-                        '<button class="btn-sm btn-edit" data-id="' + p.id +
-                        '" title="Edit Harga"><i class="fas fa-pen"></i></button>' +
-                        '<button class="btn-sm btn-edit-desc" data-id="' + p.id +
-                        '" title="Edit Deskripsi" style="color:#60a5fa"><i class="fas fa-align-left"></i></button>' +
-                        '<button class="btn-sm btn-sold" data-id="' + p.id +
-                        '" title="Tandai Terjual" style="color:#f87171"><i class="fas fa-tag"></i></button>' +
-                        '<button class="btn-sm btn-hot' + (isHot ? ' active' : '') + '" data-id="' + p.id +
-                        '" title="Toggle Hot Stock" style="' + hotBtnStyle +
-                        '"><i class="fas fa-fire"></i></button>' +
-                        '</div></div></div>';
-                });
-                var la = document.getElementById('listAvail');
-                la.innerHTML = ha;
-
-                document.querySelectorAll('#listAvail .btn-edit').forEach(function(btn) {
-                    btn.addEventListener('click', function() { startPriceEdit(btn.getAttribute('data-id')) });
-                });
-                document.querySelectorAll('#listAvail .btn-edit-desc').forEach(function(btn) {
-                    btn.addEventListener('click', function() { startDescEdit(btn.getAttribute('data-id')) });
-                });
-                document.querySelectorAll('#listAvail .btn-sold').forEach(function(btn) {
-                    btn.addEventListener('click', function() {
-                        var id = btn.getAttribute('data-id');
-                        var p = POSTS.find(function(x) { return x.id === id });
-                        if (p && confirm('Tandai "' + firstLine(p.desc) + '" sebagai TERJUAL?')) {
-                            toggleSold(id, true);
-                        }
-                    });
-                });
-                document.querySelectorAll('#listAvail .btn-hot').forEach(function(btn) {
-                    btn.addEventListener('click', function() {
-                        var id = btn.getAttribute('data-id');
-                        window.toggleHotStock(id);
-                    });
-                });
-
-                renderPag('pagAvail', avail.length, currentPage, PER_PAGE, 'stockGoPage');
-
-                var tpSold = Math.ceil(soldList.length / PER_PAGE);
-                if (soldPage > tpSold) soldPage = Math.max(1, tpSold);
-                setStoredPage('soldPage', soldPage);
-                var startSold = (soldPage - 1) * PER_PAGE;
-                var pageSold = soldList.slice(startSold, startSold + PER_PAGE);
-                var hs = '';
-                if (!soldList.length) hs = '<div class="empty"><i class="fas fa-tag"></i>Tidak ada stock terjual.</div>';
-                pageSold.forEach(function(p) {
-                    var price = getEP(p);
-                    var code = window.getIgCode(p.url);
-                    var soldTimerText = formatSoldRemaining(p.soldAt);
-                    var isFlash = p.discount === true;
-                    var flashClass = isFlash ? ' flash' : '';
-                    hs += '<div class="item sold' + flashClass +
-                        '"><a href="' + escL(p.url) +
-                        '" target="_blank" rel="noopener noreferrer" class="item-thumb link" title="Buka di Instagram">' +
-                        window.getThumbHtml(code) +
-                        '</a><div class="item-info sold"><div class="ii-price">' + escL(
-                            price) +
-                        '</div><div class="ii-desc">' + escL(firstLine(p.desc)) +
-                        '</div><div class="ii-link"><i class="fab fa-instagram"></i> <a href="' + escL(p
-                            .url) +
-                        '" target="_blank" rel="noopener noreferrer">' + escL(window.shortIgUrl(p.url)) +
-                        '</a></div><div class="ii-status"><span class="timer"><i class="fas fa-clock" style="font-size:.5rem"></i> ' +
-                        soldTimerText +
-                        '</span></div></div><div class="item-actions"><button class="btn-sm btn-unsold" data-id="' +
-                        p
-                        .id + '" title="Batalkan Terjual"><i class="fas fa-rotate-left"></i></button></div></div>';
-                });
-                var ls = document.getElementById('listSold');
-                ls.innerHTML = hs;
-                ls.querySelectorAll('.btn-unsold').forEach(function(btn) { btn.addEventListener('click',
-                    function() {
-                        toggleSold(btn.getAttribute('data-id'), false)
-                    }) });
-                renderPag('pagSold', soldList.length, soldPage, PER_PAGE, 'soldGoPage');
-
-                var tpDel = Math.ceil(delList.length / PER_PAGE);
-                if (deletedPage > tpDel) deletedPage = Math.max(1, tpDel);
-                setStoredPage('deletedPage', deletedPage);
-                var startDel = (deletedPage - 1) * PER_PAGE;
-                var pageDel = delList.slice(startDel, startDel + PER_PAGE);
-                var hd = '';
-                if (!delList.length) hd = '<div class="empty"><i class="fas fa-trash"></i>Tidak ada stock dihapus.</div>';
-                pageDel.forEach(function(p) {
-                    var price = getEP(p),
-                        code = window.getIgCode(p.url);
-                    var isFlash = p.discount === true;
-                    var flashClass = isFlash ? ' flash' : '';
-                    hd += '<div class="item' + flashClass +
-                        '" style="opacity:.45"><div class="item-thumb">' + window.getThumbHtml(
-                        code) +
-                        '</div><div class="item-info deleted"><div class="ii-price">' + escL(price) +
-                        '</div><div class="ii-desc">' + escL(firstLine(p.desc)) +
-                        '</div><div class="ii-link"><i class="fab fa-instagram"></i> <a href="' + escL(p
-                            .url) +
-                        '" target="_blank" rel="noopener noreferrer">' + escL(window.shortIgUrl(p.url)) +
-                        '</a></div></div><div class="item-actions"><button class="btn-sm btn-restore" data-id="' +
-                        p
-                        .id + '" title="Pulihkan"><i class="fas fa-rotate-left"></i></button></div></div>';
-                });
-                var ld = document.getElementById('listDel');
-                ld.innerHTML = hd;
-                ld.querySelectorAll('.btn-restore').forEach(function(btn) { btn.addEventListener('click',
-                    function() {
-                        restorePost(btn.getAttribute('data-id'))
-                    }) });
-                renderPag('pagDel', delList.length, deletedPage, PER_PAGE, 'deletedGoPage');
-
-                updateBatchBar();
-            }
-
-            function startSoldTimer() {
-                if (soldTimer) clearInterval(soldTimer);
-                soldTimer = setInterval(function() {
-                    document.querySelectorAll('.item.sold .timer').forEach(function(el) {
-                        var parent = el.closest('.item');
-                        if (!parent) return;
-                        var unsoldBtn = parent.querySelector('.btn-unsold');
-                        if (!unsoldBtn) return;
-                        var id = unsoldBtn.getAttribute('data-id');
-                        var post = POSTS.find(p => p.id === id);
-                        if (!post || !post.soldAt) return;
-                        el.innerHTML = '<i class="fas fa-clock" style="font-size:.5rem"></i> ' +
-                            formatSoldRemaining(
-                                post.soldAt);
-                    });
-                }, 1000);
-            }
-
-            window.addStock = async function() {
-                var url = document.getElementById('addUrl').value.trim();
-                var priceInput = document.getElementById('addPrice');
-                var price = priceInput.value.trim() || document.getElementById('addPriceSelect').value;
-                var desc = document.getElementById('addDesc').value.trim();
-                var msg = document.getElementById('addMsg');
-                msg.className = 'form-msg';
-                msg.style.display = 'none';
-                if (!url || !price || !desc) { msg.className = 'form-msg err show';
-                    msg.innerHTML = '<i class="fas fa-exclamation-circle"></i> Semua field wajib diisi.'; return }
-                var code = window.getIgCode(url);
-                if (!code) { msg.className = 'form-msg err show';
-                    msg.innerHTML = '<i class="fas fa-exclamation-circle"></i> Link Instagram tidak valid.'; return }
-                if (POSTS.some(function(p) { return window.getIgCode(p.url) === code })) { msg.className =
-                        'form-msg err show';
-                    msg.innerHTML = '<i class="fas fa-exclamation-circle"></i> Post ini sudah ada.'; return }
-                var btn = document.getElementById('addBtn');
-                btn.disabled = true;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
-                try {
-                    await db.collection("carStock").add({
-                        url: url,
-                        price: price,
-                        desc: desc,
-                        addedAt: Date.now(),
-                        status: "available",
-                        soldAt: null,
-                        editedPrice: "",
-                        discount: false,
-                        discountedPrice: "",
-                        flashSaleEnd: null,
-                        originalPrice: "",
-                        isHot: false
-                    });
-                    msg.className = 'form-msg ok show';
-                    msg.innerHTML = '<i class="fas fa-check-circle"></i> Stock berhasil ditambahkan!';
-                    document.getElementById('addUrl').value = '';
-                    document.getElementById('addPriceSelect').value = 'Rp 3.000';
-                    document.getElementById('addPrice').value = 'Rp 3.000';
-                    document.getElementById('addPrice').style.display = 'none';
-                    document.getElementById('addDescSelect').value = '1';
-                    document.getElementById('addDesc').value = DESC_TEMPLATES['1'];
-                    currentPage = 1;
-                    setStoredPage('availPage', 1);
-                    setTimeout(function() { msg.style.display = 'none' }, 3000)
-                } catch (err) {
-                    msg.className = 'form-msg err show';
-                    msg.innerHTML = '<i class="fas fa-exclamation-circle"></i> Gagal: ' + err.message
-                } finally { btn.disabled = false;
-                    btn.innerHTML = '<i class="fas fa-plus"></i> Tambah Stock' }
-            };
-
-            async function toggleSold(docId, sold) { try { if (sold) { await db.collection("carStock").doc(docId)
-                        .update({ status: 'sold',
-                            soldAt: Date.now(), discount: false, discountedPrice: "", flashSaleEnd: null });
-                    toast('Ditandai terjual', 'info') } else { await db.collection("carStock").doc(docId)
-                        .update({ status: 'available',
-                            soldAt: null });
-                    toast('Dibatalkan dari terjual', 'ok') } } catch (err) { toast('Gagal: ' + err.message,
-                    'err') } }
-
-            async function restorePost(docId) { try { await db.collection("carStock").doc(docId).update({ status: 'available' });
-                    toast('Stock dipulihkan', 'ok') } catch (err) { toast('Gagal: ' + err.message, 'err') } }
-
-            var resizeTimer;
-            window.addEventListener('resize', function() { clearTimeout(resizeTimer);
-                resizeTimer = setTimeout(function() { renderStock() }, 300) });
-
-            db.collection("carStock").orderBy("addedAt", "desc").onSnapshot((snap) => {
-                POSTS = [];
-                snap.forEach((d) => POSTS.push({ id: d.id, ...d.data() }));
-                var now = Date.now();
-                POSTS.forEach(function(p) {
-                    if (p.discount === true && p.flashSaleEnd && now > toMs(p.flashSaleEnd)) {
-                        db.collection("carStock").doc(p.id).update({ discount: false, discountedPrice: "",
-                            flashSaleEnd: null }).catch(function() {});
-                    }
-                    if (p.status === 'sold' && p.soldAt) {
-                        if (now - toMs(p.soldAt) > SOLD_HOURS * 3600000) {
-                            db.collection("carStock").doc(p.id).update({ status: 'deleted', soldAt: null })
-                                .catch(
-                                    function() {});
-                        }
-                    }
-                    if (p.isHot === undefined) p.isHot = false;
-                });
-                var existingIds = new Set(POSTS.map(p => p.id));
-                for (var id of selectedItems) {
-                    if (!existingIds.has(id)) selectedItems.delete(id);
-                }
-                renderStock();
-                startSoldTimer();
-            }, (err) => { console.error("Stock listener error:", err) });
-
-            // ============================================================
-            // SECRET CAR
-            // ============================================================
-            var CARS = [],
-                scEditIdx = null,
-                scPage = 1;
-
-            function getScPerPage() { return window.isMobile() ? 5 : 10 }
-            window.scGoPage = function(p) { scPage = p;
-                renderSecretCars() };
-
-            function renderSecretCars() {
-                var PER_PAGE = getScPerPage();
-                var avail = [],
-                    delList = [];
-                CARS.forEach(function(c) { if (c.status === 'deleted') delList.push(c);
-                    else avail.push(c) });
-                document.getElementById('secretStats').innerHTML =
-                    '<div class="stat-card"><div class="sv purple">' + CARS.length +
-                    '</div><div class="sl">Total</div></div><div class="stat-card"><div class="sv green">' + avail
-                    .length +
-                    '</div><div class="sl">Tersedia</div></div><div class="stat-card"><div class="sv blue">' +
-                    delList.length +
-                    '</div><div class="sl">Dihapus</div></div>';
-                document.getElementById('scCntAvail').textContent = avail.length;
-                document.getElementById('scCntDel').textContent = delList.length;
-                var tp = Math.ceil(avail.length / PER_PAGE);
-                if (scPage > tp) scPage = Math.max(1, tp);
-                var start = (scPage - 1) * PER_PAGE,
-                    pageItems = avail.slice(start, start + PER_PAGE);
-                var ha = '';
-                if (!avail.length) ha = '<div class="empty"><i class="fas fa-star"></i>Belum ada secret car tersedia.</div>';
-                pageItems.forEach(function(c) { var code = window.getIgCode(c.url);
-                    ha += '<div class="item"><a href="' + escL(c.url) +
-                        '" target="_blank" rel="noopener noreferrer" class="item-thumb link sc-b" title="Buka di Instagram">' +
-                        window.getThumbHtml(code) +
-                        '</a><div class="item-info"><div class="ii-price" style="color:#c084fc">' +
-                        escL(c.name) + '</div><div class="ii-desc">' + escL(c.url) +
-                        '</div><div class="ii-link"><i class="fab fa-instagram"></i> <a href="' + escL(c
-                            .url) +
-                        '" target="_blank" rel="noopener noreferrer">' + escL(window.shortIgUrl(c.url)) +
-                        '</a></div>' + (code ? '<div class="ii-status"><span style="color:var(--muted)"><i class="fab fa-instagram" style="font-size:.5rem"></i> Post ID: ' +
-                            code + '</span></div>' :
-                            '<div class="ii-status"><span style="color:#f87171"><i class="fas fa-exclamation-triangle" style="font-size:.5rem"></i> Link tidak valid</span></div>'
-                            ) +
-                        '</div><div class="item-actions"><button class="btn-sm btn-edit" data-id="' + c
-                        .id +
-                        '" title="Edit Nama"><i class="fas fa-pen"></i></button><button class="btn-sm btn-del" data-id="' +
-                        c.id + '" title="Hapus"><i class="fas fa-trash"></i></button></div></div>' });
-                var la = document.getElementById('scListAvail');
-                la.innerHTML = ha;
-                la.querySelectorAll('[data-id]').forEach(function(btn) { var id = btn.getAttribute('data-id'); if (
-                        btn
-                        .classList.contains('btn-edit')) btn.addEventListener('click', function() {
-                        startSecretEdit(
-                            id)
-                    }); else if (btn.classList.contains('btn-del')) btn.addEventListener('click',
-                        function() { deleteSecretCar(id) }) });
-                var tpA = Math.ceil(avail.length / PER_PAGE);
-                if (tpA <= 1) document.getElementById('pagScAvail').innerHTML = '';
-                else document.getElementById('pagScAvail').innerHTML = '<div class="pagination"><button class="pg-btn" ' +
-                    (scPage <=
-                        1 ? 'disabled' : '') + ' onclick="window.scGoPage(' + (scPage - 1) +
-                    ')"><i class="fas fa-chevron-left"></i></button><span class="pg-info">' + scPage + '/' + tpA +
-                    '</span><button class="pg-btn" ' + (scPage >= tpA ? 'disabled' : '') +
-                    ' onclick="window.scGoPage(' + (scPage +
-                        1) + ')"><i class="fas fa-chevron-right"></i></button></div>';
-                var hd = '';
-                if (!delList.length) hd =
-                    '<div class="empty"><i class="fas fa-trash"></i>Tidak ada secret car dihapus.</div>';
-                delList.forEach(function(c) { var code = window.getIgCode(c.url);
-                    hd += '<div class="item" style="opacity:.45"><div class="item-thumb sc-b">' + window
-                        .getThumbHtml(
-                            code) + '</div><div class="item-info deleted"><div class="ii-price">' + escL(
-                        c.name) +
-                        '</div><div class="ii-desc">' + escL(c.url) +
-                        '</div><div class="ii-link"><i class="fab fa-instagram"></i> <a href="' + escL(c
-                            .url) +
-                        '" target="_blank" rel="noopener noreferrer">' + escL(window.shortIgUrl(c.url)) +
-                        '</a></div></div><div class="item-actions"><button class="btn-sm btn-restore" data-id="' +
-                        c
-                        .id + '" title="Pulihkan"><i class="fas fa-rotate-left"></i></button></div></div>' });
-                var ld = document.getElementById('scListDel');
-                ld.innerHTML = hd;
-                ld.querySelectorAll('.btn-restore').forEach(function(btn) { btn.addEventListener('click',
-                    function() {
-                        restoreSecretCar(btn.getAttribute('data-id'))
-                    }) });
-            }
-
-            window.addSecretCar = async function() {
-                var name = document.getElementById('scAddName').value.trim(),
-                    url = document.getElementById('scAddUrl').value.trim(),
-                    msg = document.getElementById('scAddMsg');
-                msg.className = 'form-msg';
-                msg.style.display = 'none';
-                if (!name) { msg.className = 'form-msg err show';
-                    msg.innerHTML = '<i class="fas fa-exclamation-circle"></i> Nama mobil wajib diisi.'; return }
-                if (!url) { msg.className = 'form-msg err show';
-                    msg.innerHTML = '<i class="fas fa-exclamation-circle"></i> Link Instagram wajib diisi.'; return }
-                var code = window.getIgCode(url);
-                if (!code) { msg.className = 'form-msg err show';
-                    msg.innerHTML = '<i class="fas fa-exclamation-circle"></i> Link Instagram tidak valid.'; return }
-                if (CARS.some(function(c) { return window.getIgCode(c.url) === code && c.status !== 'deleted' })) { msg
-                        .className = 'form-msg err show';
-                    msg.innerHTML =
-                        '<i class="fas fa-exclamation-circle"></i> Post ini sudah ada di daftar Secret Car.'; return }
-                var btn = document.getElementById('scAddBtn');
-                btn.disabled = true;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
-                try { await db.collection("secretCars").add({ name: name, url: url, addedAt: Date.now(),
-                        status: "available" });
-                    msg.className = 'form-msg ok show';
-                    msg.innerHTML = '<i class="fas fa-check-circle"></i> Secret car berhasil ditambahkan!';
-                    document.getElementById('scAddName').value = '';
-                    document.getElementById('scAddUrl').value = '';
-                    scPage = 1;
-                    setTimeout(function() { msg.style.display = 'none' }, 3000) } catch (err) { msg
-                        .className =
-                        'form-msg err show';
-                    msg.innerHTML = '<i class="fas fa-exclamation-circle"></i> Gagal: ' + err.message } finally { btn
-                        .disabled = false;
-                    btn.innerHTML = '<i class="fas fa-plus"></i> Tambah Secret Car' }
-            };
-
-            function startSecretEdit(docId) { scEditIdx = docId; var car = CARS.find(function(c) { return c.id ===
-                    docId }); if (!
-                    car) return;
-                document.getElementById('scEditCard').style.display = '';
-                document.getElementById('scEditUrl').value = car.url;
-                document.getElementById('scEditOld').value = car.name;
-                document.getElementById('scEditNew').value = '';
-                document.getElementById('scEditNew').placeholder = car.name;
-                setTimeout(function() { document.getElementById('scEditNew').focus() }, 100);
-                document.getElementById('scEditCard').scrollIntoView({ behavior: 'smooth', block: 'center' }) }
-            window.saveSecretName = async function() { var v = document.getElementById('scEditNew').value.trim(); if (!
-                    v) { document
-                        .getElementById('scEditNew').style.borderColor = '#f87171';
-                    setTimeout(function() { document.getElementById('scEditNew').style.borderColor = '' },
-                        1500); return } if (!
-                    scEditIdx) return; try { await db.collection("secretCars").doc(scEditIdx).update({ name: v });
-                    scEditIdx = null;
-                    document.getElementById('scEditCard').style.display = 'none';
-                    toast('Nama secret car berhasil diubah', 'ok') } catch (err) { toast('Gagal mengubah nama',
-                        'err') } };
-            window.cancelSecretEdit = function() { scEditIdx = null;
-                document.getElementById('scEditCard').style.display = 'none';
-                document.getElementById('scEditNew').style.borderColor = '' };
-
-            async function deleteSecretCar(docId) { try { await db.collection("secretCars").doc(docId).update({ status: 'deleted' });
-                    toast('Secret car dihapus', 'err') } catch (err) { toast('Gagal: ' + err.message, 'err') } }
-
-            async function restoreSecretCar(docId) { try { await db.collection("secretCars").doc(docId).update({ status: 'available' });
-                    toast('Secret car dipulihkan', 'ok') } catch (err) { toast('Gagal: ' + err.message, 'err') } }
-
-            var scResizeTimer;
-            window.addEventListener('resize', function() { clearTimeout(scResizeTimer);
-                scResizeTimer = setTimeout(function() { scPage = 1;
-                    renderSecretCars() }, 300) });
-            db.collection("secretCars").orderBy("addedAt", "desc").onSnapshot((snap) => { CARS = [];
-                snap.forEach((d) => CARS.push({ id: d.id, ...d.data() }));
-                renderSecretCars() }, (err) => { console.error("Secret cars listener error:", err) });
-
-            // ============================================================
+                show('Mobil tersimpan dan langsung tampil di galeri Stock Unlimited.', true);
+                document.getElementById('suName').value = '';
+                document.getElementById('suLivery').value = '';
+                document.getElementById('suFile').value = '';
+                window.suLoadCars();
+            } catch (e) { show('Gagal: ' + e.message, false); }
+        };
+        // ============================================================
             // SOSMED
             // ============================================================
             var ORDERS_COL = "orders";

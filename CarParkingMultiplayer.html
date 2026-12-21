@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <link rel="manifest" href="/manifest.json?v=4.9.19" />
+  <link rel="manifest" href="/manifest.json?v=4.9.20" />
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.19"></script>
+  <script src="firebase-init.js?v=4.9.20"></script>
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -707,14 +707,13 @@
       .service-card img { height:160px; }
     }
   </style>
-  <link rel="stylesheet" href="jastip-cta.css">
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.19">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.19">
-  <script src="assets/theme-sync.js?v=4.9.19" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.20">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.20">
+  <script src="assets/theme-sync.js?v=4.9.20" defer></script>
 
   <style>
 
-    /* === Akino UI polish v4.9.19 (Kantor Web, 19 Des 2026) ===
+    /* === Akino UI polish v4.9.20 (Kantor Web, 19 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -888,8 +887,6 @@
     </div>
   </section>
 
-  <section class="jastip-cta" aria-label="Layanan Jastip"><div class="jastip-cta-inner"><div class="jastip-cta-copy"><span class="jastip-cta-kicker"><i class="fas fa-box-open"></i> Layanan baru Akino Store</span><h2>Punya item game atau barang koleksi?</h2><p>Titipkan untuk dijual dengan jangkauan lebih luas dan proses yang lebih aman.</p><div class="jastip-cta-points"><span><i class="fas fa-check-circle"></i> Tampil sampai laku</span><span><i class="fas fa-bolt"></i> Cepat dipasang</span></div></div><a class="jastip-cta-link" href="jastip.html">Titip Sekarang <i class="fas fa-arrow-right"></i></a></div></section>
-
   <div class="social-row">
     <a href="https://www.tiktok.com/@akinolaset_?_t=8pbChkK23O6&_r=1" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
     <a href="https://www.instagram.com/akinostore_?igsh=MWxqbGpham5ocjhyOA==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
@@ -918,7 +915,7 @@
         <a href="katalog.html">Semua Katalog</a>
         <a href="wallpaper.html">Wallpaper</a>
         <a href="manga.html">Manga</a>
-        <a href="stockmobil.html">Stock Mobil</a>
+        <a href="stockunlimited.html">Stock Unlimited</a>
       </div>
       <div>
         <h4>Informasi</h4>
@@ -1191,7 +1188,6 @@
       // === LIVERY & STOCK ===
       { name: "Request Livery Mobil", price: 20000, image: "20240911_123629_0000.png", desc: "Desain livery sesuai request", note: "Tergantung tingkat kesulitan", kategori: "Livery", priceRange: true },
       { name: "Stock Unlimited/Tidak Terbatas!", price: 3000, image: "https://res.cloudinary.com/qdbqjpcw/image/upload/w_800,c_limit,f_auto,q_auto/v1797601615/akino-stock-unlimited/lbwsnrqztjia4quqhowj.jpg", desc: "Stock mobil unlimited/tidak terbatas, mesin W16 + sirine. <span class='highlight'>3rb via data akun, 5rb via room.</span>", note: "Barang yang sudah dibeli bukan tanggung jawab kami!", kategori: "Lainnya", priceLogin: 3000, priceRoom: 5000, cpm410: true, gallery: "stockunlimited.html" },
-      { name: "Stock Mobil Murah dan Secret Car", price: 0, image: "20240911_125134_0000.png", desc: "Pilih sendiri mobil dari stok", note: "", kategori: "Lainnya", isSpecial: true },
 
       // === PEMBARUAN CPM 1 VERSI GAME 4.10.0 ===
       { name: "Lepas Bumper / Trondol", price: 3000, image: "20240911_122743_0000.png", desc: "Lepas bumper / trondol. <span class='highlight'>3rb via data akun, 5rb via room.</span>", note: "", kategori: "Lainnya", priceLogin: 3000, priceRoom: 5000, cpm410: true },
@@ -1404,7 +1400,7 @@
         const waLink = `https://wa.me/6289687163314?text=${encodeURIComponent(waMsg)}`;
         let btnHtml = '';
         if (service.isSpecial) {
-          btnHtml = `<a href="stockmobil.html" class="btn-order" style="margin-top:0.5rem;"><i class="fas fa-car"></i> Lihat Stock</a>`;
+          btnHtml = `<a href="stockunlimited.html" class="btn-order" style="margin-top:0.5rem;"><i class="fas fa-car"></i> Lihat Stock Unlimited</a>`;
         } else if (isError) {
           btnHtml = `
             <div class="btn-order-group">
@@ -1798,11 +1794,10 @@
       });
     }
   </script>
-  <script src="jastip-cta.js?v=4.9.19"></script>
   <script src="assets/nav.js?v=2"></script>
 
 <script>
-/* akino-ui-polish v4.9.19: reveal halus saat scroll (transform/opacity saja).
+/* akino-ui-polish v4.9.20: reveal halus saat scroll (transform/opacity saja).
    Elemen hanya disembunyikan sesudah JS jalan + di bawah layar, jadi tanpa
    JS / reduced-motion konten tetap tampil normal. */
 (function(){try{
@@ -1973,5 +1968,6 @@
 })();
 </script>
 
+<script src="assets/stock-unlimited-ad.js?v=4.9.20" defer></script>
 </body>
 </html>
