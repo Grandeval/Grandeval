@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Ribuan judul manga, manhwa, dan manhua terjemahan Indonesia &amp; Inggris. Baca gratis, bookmark, dan komentar.">
   <meta name="twitter:image" content="https://akinoch.my.id/assets/preview/catalog-manga.webp">
   <meta name="description" content="Baca manga, manhwa, dan manhua terjemahan Indonesia. Ribuan judul gratis dengan bookmark dan komentar." />
-  <link rel="manifest" href="/manifest.json?v=4.9.17" />
+  <link rel="manifest" href="/manifest.json?v=4.9.18" />
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -35,7 +35,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.17"></script>
+  <script src="firebase-init.js?v=4.9.18"></script>
   <style>
     :root {
       --bg-primary: #0f0f0f;
@@ -1089,10 +1089,55 @@
       .latest-item .thumb { flex:0 0 40px; width:40px; height:56px; }
       .latest-item .detail h4 { font-size:0.65rem; }
     }
+  
+    /* === Akino UI polish v4.9.18 (Kantor Web, 21 Des 2026) ===
+       Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
+       Hanya transform/opacity; hormati prefers-reduced-motion. */
+    html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+    body{line-height:1.6;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent}
+    h1,h2,h3{line-height:1.18;text-wrap:balance}
+    p{text-wrap:pretty}
+    img{max-width:100%}
+    ::selection{background:#ffdd57;color:#14141f}
+    :focus-visible{outline:2px solid #ffdd57;outline-offset:2px;border-radius:6px}
+    .navbar .nav-links a,.navbar .nav-menu a,.navbar nav a{min-height:44px;display:inline-flex;align-items:center}
+    .navbar .nav-brand,.navbar .logo{min-height:44px;display:inline-flex;align-items:center}
+    .theme-toggle,.theme-btn{width:44px;height:44px;min-width:44px}
+    .hamburger,.menu-toggle{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+    .breadcrumb{font-size:.78rem;line-height:1.5}
+    .breadcrumb a{display:inline-flex;align-items:center;min-height:36px;padding:.3rem .2rem}
+    .footer-grid>div>a,.footer a{display:flex;align-items:center;min-height:38px;padding:.35rem 0;line-height:1.35}
+    @keyframes akFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .page-hero h1,.hero-content h1,.about-hero h1{animation:akFadeUp .6s ease both}
+    .ak-reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+    .ak-reveal.ak-in{opacity:1;transform:translateY(0)}
+    @media (hover:hover){
+      .value-card,.stat-card,.manga-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+      .value-card:hover,.stat-card:hover,.manga-card:hover{transform:translateY(-4px)}
+    }
+    button:active,.btn:active,.view-all:active{transform:scale(.98)}
+    @media (max-width:640px){
+      input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+      .ak-reveal{opacity:1;transform:none}
+    }
+
+    .nav-actions .search-toggle,.nav-actions .auth-btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.45rem .8rem;box-sizing:border-box}
+    .mature-toggle-btn{min-height:40px;padding:.45rem .7rem;box-sizing:border-box}
+    .view-all{min-height:40px;display:inline-flex;align-items:center;padding:.4rem .85rem;box-sizing:border-box}
+    @media (max-width:640px){
+      .nav-actions .search-toggle,.nav-actions .auth-btn{min-width:40px;padding:.45rem .5rem}
+      .theme-btn{width:40px;height:40px;min-width:40px}
+      .hamburger{min-width:40px;min-height:40px}
+      .mature-toggle-btn{padding:.45rem .55rem}
+    }
   </style>
-  <link rel="stylesheet" href="assets/site.css?v=4.9.17">
-  <script src="assets/theme-sync.js?v=4.9.17" defer></script>
-  <!-- v4.9.17 overrides: blok ini SETELAH semua <link> CSS agar menang atas assets/site.css -->
+  <link rel="stylesheet" href="assets/site.css?v=4.9.18">
+  <script src="assets/theme-sync.js?v=4.9.18" defer></script>
+  <!-- v4.9.18 overrides: blok ini SETELAH semua <link> CSS agar menang atas assets/site.css -->
   <style>
     :root { --fg: var(--fg-primary); --muted: var(--fg-secondary); }
     body.light-theme { --fg: #121212; --muted: #555555; }
@@ -1538,7 +1583,9 @@
     function bootOnce() {
       if (authBooted) return;
       authBooted = true;
-      fetchAllSections();
+      // Tunda satu tick: jalur mode tamu memanggil bootOnce() sinkron
+      // sebelum const sectionLoaders di bawah terdefinisi (TDZ).
+      setTimeout(() => fetchAllSections(), 0);
     }
 
     if (firebaseReady()) {
@@ -2922,7 +2969,7 @@
     const footerYear = document.getElementById('footerYear');
     if (footerYear) footerYear.textContent = String(new Date().getFullYear());
 
-    console.log('📚 Manga App Ready v4.9.17 — auto-update 5 mnt (skip bila hidden)');
+    console.log('📚 Manga App Ready v4.9.18 — auto-update 5 mnt (skip bila hidden)');
   </script>
 
   <script>
@@ -2968,6 +3015,28 @@
       });
     });
   }
+</script>
+
+<script>
+/* akino-ui-polish v4.9.18: reveal halus saat scroll (transform/opacity saja). */
+(function(){try{
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!('IntersectionObserver' in window))return;
+  var SEL='.value-card,.stat-card';
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('ak-in');io.unobserve(e.target);}
+  });},{threshold:.06,rootMargin:'0px 0px -6% 0px'});
+  function scan(){
+    document.querySelectorAll(SEL).forEach(function(el){
+      if(el.classList.contains('ak-reveal')||el.classList.contains('reveal'))return;
+      if(el.closest('.navbar,footer'))return;
+      if(el.getBoundingClientRect().top>window.innerHeight*0.92){
+        el.classList.add('ak-reveal');io.observe(el);
+      }
+    });
+  }
+  scan();
+}catch(e){}})();
 </script>
 </body>
 </html>
