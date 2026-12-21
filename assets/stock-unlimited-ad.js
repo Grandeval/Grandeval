@@ -6,7 +6,19 @@
   function insert() {
     if (document.querySelector('.stock-unlimited-ad')) return true;
     if (document.querySelector('.promo-banner a[href="stockunlimited.html"]')) return true;
-    var anchor = document.querySelector('.page-hero, .hero, .hero-slider, .browse-header, .reader-header, .profile-header, .detail-hero, .navbar, nav, header');
+    /* Jangkar dipilih menurut PRIORITAS, bukan urutan dokumen: querySelector
+       berkoma mengembalikan elemen pertama di dokumen, jadi .navbar (fixed)
+       selalu menang atas .page-hero dan iklan nyangkut terpotong di bawah
+       navbar (keluhan Bos 21 Des 2026). Iklan wajib utuh di bawah hero. */
+    var anchor = null;
+    var candidates = ['.page-hero', '.wallpaper-hero', '.hero', '.hero-slider',
+      '.browse-header', '.reader-header', '.profile-header', '.detail-hero',
+      '.catalog-intro', '.breadcrumb', 'main', 'header'];
+    for (var i = 0; i < candidates.length && !anchor; i++) {
+      var el = document.querySelector(candidates[i]);
+      if (el && !el.classList.contains('navbar')) anchor = el;
+    }
+    if (!anchor) anchor = document.querySelector('.navbar, nav');
     if (!anchor) return false;
     if (!document.getElementById('stock-unlimited-ad-css')) {
       var st = document.createElement('style');
@@ -28,6 +40,19 @@
       '<span class="sua-text"><strong>Stock Unlimited/Tidak Terbatas!</strong> Mobil Mesin W16 + Sirine mulai <strong>Rp3.000</strong> via data akun &middot; <strong>Rp5.000</strong> via room</span>' +
       '<i class="fas fa-arrow-right sua-arrow"></i></a>';
     anchor.after(ad);
+    /* Pengaman: bila tepi atas iklan masih di bawah navbar fixed/sticky
+       (halaman tanpa hero), geser turun sampai tampil utuh. */
+    var nav = document.querySelector('.navbar');
+    if (nav) {
+      var pos = window.getComputedStyle(nav).position;
+      if (pos === 'fixed' || pos === 'sticky') {
+        var navBottom = nav.getBoundingClientRect().bottom;
+        var adTop = ad.getBoundingClientRect().top;
+        if (adTop < navBottom + 8) {
+          ad.style.marginTop = (14 + (navBottom + 8 - adTop)) + 'px';
+        }
+      }
+    }
     return true;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', insert);
