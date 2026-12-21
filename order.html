@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <link rel="manifest" href="/manifest.json?v=4.9.18" />
+  <link rel="manifest" href="/manifest.json?v=4.9.19" />
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.18"></script>
+  <script src="firebase-init.js?v=4.9.19"></script>
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -593,13 +593,13 @@
     .hidden { display:none !important; }
   </style>
   <link rel="stylesheet" href="jastip-cta.css">
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.18">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.18">
-  <script src="assets/theme-sync.js?v=4.9.18" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.19">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.19">
+  <script src="assets/theme-sync.js?v=4.9.19" defer></script>
 
   <style>
 
-    /* === Akino UI polish v4.9.18 (Kantor Web, 19 Des 2026) ===
+    /* === Akino UI polish v4.9.19 (Kantor Web, 19 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -1107,7 +1107,68 @@
         .map(num => ({ num, name: STOCK_UNLIMITED_CATALOG[num].name, foto: STOCK_UNLIMITED_CATALOG[num].foto }));
     }
 
+
+    // ===== CHECKOUT KERANJANG LAYANAN CPM (batch, cpm-cart-v1) =====
+    const BATCH_UNAVAILABLE = ["Tune Up","Tune Up Suara Asli / ECU","FFA / Ghoib","FFA / Ghoib Suara Asli / ECU","Glitch","Glitch Suara Asli / ECU","Spek Brake Boost","Akun King (Suntik Rank)","Akun King + Coin + Uang","Akun King + Coin + Uang + Custom ID","Akun King + Coin + Uang + All Premium Car + Event Car","Stock Unlimited/Tidak Terbatas!","Request Livery Mobil","Stock Mobil Murah dan Secret Car"];
+    function batchItems() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('batch') !== 'layanan') return [];
+      let raw = [];
+      try { raw = JSON.parse(params.get('items') || '[]'); } catch (e) { raw = []; }
+      if (!Array.isArray(raw)) return [];
+      const seen = new Set();
+      const out = [];
+      raw.forEach(it => {
+        const name = it && typeof it.n === 'string' ? it.n : '';
+        if (!name || seen.has(name)) return;
+        if (!SERVICE_PRICES[name] || BATCH_UNAVAILABLE.includes(name)) return;
+        seen.add(name);
+        const sel = {};
+        if (it.s && typeof it.s === 'object') {
+          Object.keys(it.s).slice(0, 4).forEach(k => {
+            const v = String(it.s[k] || '').slice(0, 60);
+            if (v) sel[String(k).slice(0, 30)] = v;
+          });
+        }
+        out.push({ name, sel, data: SERVICE_PRICES[name] });
+      });
+      return out;
+    }
+    function batchHasOnlyLogin(items) {
+      return items.some(it => it.data.onlyLogin || requireLoginServices.includes(it.name));
+    }
+    function batchItemPrice(it, method) {
+      if (it.data.onlyLogin) return it.data.login;
+      return method === 'Lewat Room' ? (it.data.room != null ? it.data.room : it.data.login) : it.data.login;
+    }
+    function batchTotal(items, method) {
+      return items.reduce((sum, it) => sum + (Number(batchItemPrice(it, method)) || 0), 0);
+    }
+
     function updatePrice(method) {
+      const batch = batchItems();
+      if (batch.length) {
+        const priceVal = document.getElementById('priceValue');
+        const methodEl = document.getElementById('priceMethod');
+        const locked = batchHasOnlyLogin(batch);
+        const suffix = ' (' + batch.length + ' layanan)';
+        if (method === 'Lewat Room' && !locked) {
+          const t = batchTotal(batch, 'Lewat Room');
+          priceVal.innerHTML = formatIDR(t) + ' <span class="price-myr">' + formatMYR(t) + '</span>';
+          methodEl.textContent = 'Total via Room' + suffix;
+        } else if (method === 'Data Akun' || locked) {
+          const t = batchTotal(batch, 'Data Akun');
+          priceVal.innerHTML = formatIDR(t) + ' <span class="price-myr">' + formatMYR(t) + '</span>';
+          methodEl.textContent = (locked ? 'Total — wajib via Data Akun' : 'Total via Data Akun') + suffix;
+        } else {
+          const tl = batchTotal(batch, 'Data Akun');
+          const tr = batchTotal(batch, 'Lewat Room');
+          priceVal.innerHTML = formatIDR(tl) + ' <span class="price-myr">' + formatMYR(tl) + '</span> / ' +
+                               formatIDR(tr) + ' <span class="price-myr">' + formatMYR(tr) + '</span>';
+          methodEl.textContent = 'Total Data Akun / Room' + suffix;
+        }
+        return;
+      }
       const name = document.getElementById('selected-service').value;
       const data = SERVICE_PRICES[name];
       const priceVal = document.getElementById('priceValue');
@@ -1182,6 +1243,39 @@
     }
 
     function submitOrder() {
+      const batch = batchItems();
+      if (batch.length) {
+        const locked = batchHasOnlyLogin(batch);
+        let m = document.getElementById('login-type').value;
+        if (locked) m = 'Data Akun';
+        const p = document.getElementById('payment').value;
+        if (m !== 'Data Akun' && m !== 'Lewat Room') { showToast('⚠️ Silakan pilih metode.'); return; }
+        let msg = `Order Keranjang Layanan Car Parking Multiplayer (${batch.length} layanan)\nMetode: ${m}\nPembayaran: ${p}\n\nDaftar layanan:`;
+        batch.forEach((it, i) => {
+          const keyLabel = {type:'Pilihan',part:'Bagian',tambahan:'Tambahan'};
+          const opts = Object.keys(it.sel).map(k => (keyLabel[k]||k) + ': ' + it.sel[k]).join(', ');
+          msg += `\n${i + 1}. ${it.name}${opts ? ' (' + opts + ')' : ''} — ${formatIDR(batchItemPrice(it, m))}`;
+        });
+        msg += `\n\nTotal harga: ${formatIDR(batchTotal(batch, m))}`;
+        if (m === 'Data Akun') {
+          const email = document.getElementById('email').value.trim();
+          const pass = document.getElementById('password').value.trim();
+          if (!email || !pass) { showToast('⚠️ Mohon isi Email dan Password.'); return; }
+          msg += `\nEmail: ${email}\nPassword: ${pass}`;
+        } else {
+          const id = document.getElementById('room-id').value.trim();
+          if (!id) { showToast('⚠️ Mohon isi ID Akun.'); return; }
+          msg += `\nID Akun: ${id}`;
+        }
+        const coinFieldB = document.getElementById('coinFields');
+        if (coinFieldB.classList.contains('visible')) {
+          const coin = document.getElementById('coin-amount').value;
+          if (coin) msg += `\nJumlah Koin: ${coin}`;
+        }
+        msg += `\n\nHarap unggah foto/dokumen yang diperlukan secara manual di chat ini.`;
+        window.open(`https://api.whatsapp.com/send?phone=6289687163314&text=${encodeURIComponent(msg)}`, '_blank');
+        return;
+      }
       const s = document.getElementById('selected-service').value;
       const m = document.getElementById('login-type').value;
       const p = document.getElementById('payment').value;
@@ -1366,7 +1460,38 @@
     // Daftar layanan error (tidak tersedia)
     const errorServices = ["Tune Up", "Tune Up Suara Asli / ECU", "FFA / Ghoib", "FFA / Ghoib Suara Asli / ECU", "Glitch", "Glitch Suara Asli / ECU", "Spek Brake Boost", "Akun King (Suntik Rank)", "Akun King + Coin + Uang", "Akun King + Coin + Uang + Custom ID", "Akun King + Coin + Uang + All Premium Car + Event Car"];
 
-    if (serviceParam) {
+    const batchInit = batchItems();
+    if (batchInit.length) {
+      const locked = batchHasOnlyLogin(batchInit);
+      const label = 'Keranjang Layanan CPM — ' + batchInit.length + ' layanan: ' + batchInit.map(it => it.name).join(', ');
+      document.getElementById('serviceLabel').textContent = label;
+      document.getElementById('serviceBadge').innerHTML = '<i class="fas fa-shopping-cart"></i> ' + label;
+      document.getElementById('serviceThumbnail').style.display = 'none';
+      document.getElementById('shareSection').style.display = 'none';
+      document.querySelector('title').textContent = 'Checkout Keranjang Layanan CPM | Akino Store';
+      const loginSelect = document.getElementById('login-type');
+      if (locked) {
+        loginSelect.innerHTML = '<option value="Data Akun">Data Akun</option>';
+        loginSelect.value = 'Data Akun';
+        document.getElementById('loginFields').classList.add('visible');
+        document.getElementById('noteBox').classList.remove('hidden');
+        document.getElementById('submitBtn').disabled = false;
+        updatePrice('Data Akun');
+      } else {
+        loginSelect.innerHTML = '<option value="">-- Harap Pilih --</option><option value="Data Akun">Data Akun</option><option value="Lewat Room">Lewat Room</option>';
+        const metodeParam = params.get('metode');
+        if (metodeParam === 'login' || metodeParam === 'room') {
+          loginSelect.value = metodeParam === 'login' ? 'Data Akun' : 'Lewat Room';
+          toggleFields(loginSelect.value);
+        } else {
+          loginSelect.value = '';
+          document.getElementById('submitBtn').disabled = true;
+          updatePrice('');
+        }
+      }
+      const isCoinB = batchInit.some(it => (it.name.includes('Coin') || it.name.includes('Koin')) && !it.name.startsWith('Akun King'));
+      document.getElementById('coinFields').classList.toggle('visible', isCoinB);
+    } else if (serviceParam) {
       // Set service
       document.getElementById('selected-service').value = serviceParam;
       const cartInit = (serviceParam === 'Stock Unlimited/Tidak Terbatas!') ? keranjangItems() : [];
@@ -1493,11 +1618,11 @@
       });
     }
   </script>
-  <script src="jastip-cta.js?v=4.9.18"></script>
+  <script src="jastip-cta.js?v=4.9.19"></script>
   <script src="assets/nav.js?v=2"></script>
 
 <script>
-/* akino-ui-polish v4.9.18: reveal halus saat scroll (transform/opacity saja).
+/* akino-ui-polish v4.9.19: reveal halus saat scroll (transform/opacity saja).
    Elemen hanya disembunyikan sesudah JS jalan + di bawah layar, jadi tanpa
    JS / reduced-motion konten tetap tampil normal. */
 (function(){try{
