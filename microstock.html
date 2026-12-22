@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-  <link rel="manifest" href="/manifest.json?v=4.9.26" />
+  <link rel="manifest" href="/manifest.json?v=4.9.27" />
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="apple-touch-icon" href="https://res.cloudinary.com/d39mdjct/image/upload/w_180,h_180,c_fit/v1783493763/apk_pgxcmo.png" />
@@ -30,7 +30,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.26"></script>
+  <script src="firebase-init.js?v=4.9.27"></script>
   <style>
     :root{--bg:#07070d;--bg-card:rgba(255,255,255,0.04);--bg-card-hover:rgba(255,255,255,0.08);--bg-elevated:#0e0e18;--bg-input:rgba(255,255,255,0.03);--fg:#f0f0f5;--fg-dim:#c0c0d0;--muted:#7a7a90;--muted-light:#a0a0b8;--accent:#FFDD57;--accent-soft:rgba(255,221,87,0.12);--border:rgba(255,255,255,0.06);--border-hover:rgba(255,255,255,0.12);--radius:16px;--radius-sm:10px;--radius-lg:20px;--font-display:'Space Grotesk',sans-serif;--font-body:'DM Sans',sans-serif;--shadow-card:0 8px 32px rgba(0,0,0,0.3);--nav-bg:rgba(7,7,13,0.7);--transition:0.3s cubic-bezier(0.25,0.46,0.45,0.94);--success:#22c55e;--warning:#fb923c;--danger:#ef4444;--info:#3B82F6;}
     body.light-theme{--bg:#f5f5fa;--bg-card:rgba(0,0,0,0.03);--bg-card-hover:rgba(0,0,0,0.06);--bg-elevated:#fff;--bg-input:rgba(0,0,0,0.03);--fg:#1a1a24;--fg-dim:#3a3a4a;--muted:#5a5a70;--muted-light:#7a7a90;--border:rgba(0,0,0,0.08);--border-hover:rgba(0,0,0,0.14);--nav-bg:rgba(245,245,250,0.75);}
@@ -364,10 +364,49 @@
       .processing-banner{padding:0.7rem 0.85rem;}
       .processing-banner .pb-title{font-size:0.82rem;}
     }
+  
+    /* === Akino UI polish v4.9.27 (Kantor Web, 22 Des 2026) ===
+       Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
+       Hanya transform/opacity; hormati prefers-reduced-motion. */
+    :root{color-scheme:dark}
+    body.light,[data-theme="light"],.light-theme{color-scheme:light}
+    html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+    body{line-height:1.6;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent}
+    h1,h2,h3{line-height:1.18;text-wrap:balance}
+    p{text-wrap:pretty}
+    img{max-width:100%}
+    ::selection{background:#ffdd57;color:#14141f}
+    :focus-visible{outline:2px solid #ffdd57;outline-offset:2px;border-radius:6px}
+    .navbar .nav-links a,.navbar .nav-menu a,.navbar nav a{min-height:44px;display:inline-flex;align-items:center}
+    .navbar .nav-brand,.navbar .logo{min-height:44px;display:inline-flex;align-items:center}
+    .theme-toggle,.theme-btn,.icon-btn{width:44px;height:44px;min-width:44px;min-height:44px}
+    .hamburger,.menu-toggle{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+    .breadcrumb{font-size:.78rem;line-height:1.5}
+    .breadcrumb a{display:inline-flex;align-items:center;min-height:36px;padding:.3rem .2rem}
+    .footer-grid>div>a,.footer a{display:flex;align-items:center;min-height:38px;padding:.35rem 0;line-height:1.35}
+    select{min-height:44px}
+    @keyframes akFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .page-hero h1,.hero-content h1,.gate-card{animation:akFadeUp .6s ease both}
+    .ak-reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+    .ak-reveal.ak-in{opacity:1;transform:translateY(0)}
+    button:active,.btn:active{transform:scale(.98)}
+    @media (max-width:640px){
+      input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+      .ak-reveal{opacity:1;transform:none}
+    }
+
+    .btn-google,.btn-primary,.btn-ghost{min-height:48px}
+    .btn-toolbar,.filter-tab{min-height:40px}
+    .asset-pill{min-height:44px}
+    .social-links a,.footer-social a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
   </style>
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.26">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.26">
-  <script src="assets/theme-sync.js?v=4.9.26" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.27">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.27">
+  <script src="assets/theme-sync.js?v=4.9.27" defer></script>
 </head>
 <body>
 
@@ -1097,7 +1136,15 @@
       updateStats();
     }
 
-    firebase.auth().onAuthStateChanged((user)=>{
+    if(typeof firebase==='undefined'||!firebase.auth){
+      // SDK Firebase gagal dimuat (CDN/jaringan): tampilkan gate login
+      // + pesan jelas, jangan halaman kosong.
+      showGate('login');
+      var _gc=document.querySelector('#gateLogin .gate-card p');
+      if(_gc)_gc.textContent='Gagal memuat layanan login. Cek koneksi internet kamu, lalu muat ulang halaman ini.';
+      var _gb=document.getElementById('btnLoginGoogle');
+      if(_gb)_gb.addEventListener('click',()=>location.reload());
+    } else firebase.auth().onAuthStateChanged((user)=>{
       currentUser=user;
       if(!user){
         if(firestoreUnsubscribe){firestoreUnsubscribe();firestoreUnsubscribe=null;}
@@ -2651,6 +2698,25 @@ CRITICAL OUTPUT RULES:
     }
   </script>
   <script src="assets/nav.js?v=2"></script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.26" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.27" defer></script>
+
+<script>
+/* akino-ui-polish v4.9.27: reveal halus saat scroll (transform/opacity saja). */
+(function(){try{
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!('IntersectionObserver' in window))return;
+  var SEL='.service-card,.platform-card,.stat-card';
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('ak-in');io.unobserve(e.target);}
+  });},{threshold:.06,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll(SEL).forEach(function(el){
+    if(el.classList.contains('ak-reveal')||el.classList.contains('reveal'))return;
+    if(el.closest('.navbar,footer'))return;
+    if(el.getBoundingClientRect().top>window.innerHeight*0.92){
+      el.classList.add('ak-reveal');io.observe(el);
+    }
+  });
+}catch(e){}})();
+</script>
 </body>
 </html>
