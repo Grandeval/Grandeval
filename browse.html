@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Cari dan filter manga, manhwa, manhua berdasarkan genre, origin, status, dan lainnya.">
   <meta name="twitter:image" content="https://akinoch.my.id/assets/preview/catalog-manga.webp">
   <meta name="description" content="Cari dan filter manga, manhwa, manhua berdasarkan genre, origin, status, dan lainnya." />
-  <link rel="manifest" href="/manifest.json?v=4.9.28" />
+  <link rel="manifest" href="/manifest.json?v=4.9.29" />
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -34,7 +34,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.28"></script>
+  <script src="firebase-init.js?v=4.9.29"></script>
   <style>
     :root {
       --bg-primary: #0a0a0f;
@@ -607,13 +607,58 @@
       .search-bar .btn-search, .search-bar .btn-reset-search { font-size:0.7rem; padding:0.3rem 0.6rem; }
     }
   
-    /* akino-color-scheme v4.9.28: picker dropdown native ikut tema gelap */
+    /* akino-color-scheme v4.9.29: picker dropdown native ikut tema gelap */
     :root{color-scheme:dark}
     body.light,[data-theme="light"],.light-theme{color-scheme:light}
     select{min-height:44px}
+  
+    /* === Akino UI polish v4.9.29 (Kantor Web, 24 Des 2026) ===
+       Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
+       Hanya transform/opacity; hormati prefers-reduced-motion. */
+    :root{color-scheme:dark}
+    body.light,[data-theme="light"],.light-theme{color-scheme:light}
+    html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+    body{line-height:1.6;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent}
+    h1,h2,h3{line-height:1.18;text-wrap:balance}
+    p{text-wrap:pretty}
+    img{max-width:100%}
+    ::selection{background:#ffdd57;color:#14141f}
+    :focus-visible{outline:2px solid #ffdd57;outline-offset:2px;border-radius:6px}
+    .navbar .nav-links a,.navbar .nav-menu a,.navbar nav a{min-height:44px;display:inline-flex;align-items:center}
+    .navbar .logo{min-height:44px;display:inline-flex;align-items:center}
+    .theme-btn,.icon-btn{width:44px;height:44px;min-width:44px;min-height:44px}
+    .hamburger,.menu-toggle{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+    .nav-actions .auth-btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+    .breadcrumb a{display:inline-flex;align-items:center;min-height:36px;padding:.3rem .2rem}
+    .footer a{display:flex;align-items:center;min-height:38px;padding:.35rem 0;line-height:1.35}
+    select{min-height:44px}
+    @keyframes akFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .page-hero h1,.hero-content h1{animation:akFadeUp .6s ease both}
+    .ak-reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+    .ak-reveal.ak-in{opacity:1;transform:translateY(0)}
+    button:active,.btn:active{transform:scale(.98)}
+    @media (max-width:640px){
+      input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}
+      .nav-actions .auth-btn{min-width:44px;padding:.5rem .6rem}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+      .ak-reveal{opacity:1;transform:none}
+    }
+
+    .mature-toggle-btn{min-height:44px}
+    .back-link{min-height:44px;display:inline-flex;align-items:center}
+    .search-bar input,.search-bar .btn-search,.search-bar .btn-reset-search{min-height:44px}
+    .filter-bar .btn-filter,.filter-bar .btn-reset{min-height:44px}
+    .pagination button,.page-btn{min-height:44px;min-width:44px}
+    @media (hover:hover){
+      .manga-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+      .manga-card:hover{transform:translateY(-4px)}
+    }
   </style>
-  <link rel="stylesheet" href="assets/site.css?v=4.9.28">
-  <script src="assets/theme-sync.js?v=4.9.28" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=4.9.29">
+  <script src="assets/theme-sync.js?v=4.9.29" defer></script>
 </head>
 <body>
 
@@ -1340,6 +1385,25 @@
     });
   }
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.28" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.29" defer></script>
+
+<script>
+/* akino-ui-polish v4.9.29: reveal halus saat scroll (transform/opacity saja). */
+(function(){try{
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!('IntersectionObserver' in window))return;
+  var SEL='.manga-card,.chapter-item';
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('ak-in');io.unobserve(e.target);}
+  });},{threshold:.06,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll(SEL).forEach(function(el){
+    if(el.classList.contains('ak-reveal')||el.classList.contains('reveal'))return;
+    if(el.closest('.navbar,footer'))return;
+    if(el.getBoundingClientRect().top>window.innerHeight*0.92){
+      el.classList.add('ak-reveal');io.observe(el);
+    }
+  });
+}catch(e){}})();
+</script>
 </body>
 </html>
