@@ -23,11 +23,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
-    <link rel="manifest" href="/manifest.json?v=4.9.33" />
+    <link rel="manifest" href="/manifest.json?v=4.9.34" />
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<script src="firebase-init.js?v=4.9.33"></script>
+<script src="firebase-init.js?v=4.9.34"></script>
     <meta name="theme-color" content="#3B82F6" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -2392,13 +2392,13 @@
             }
         }
     </style>
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.33">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.33">
-  <script src="assets/theme-sync.js?v=4.9.33" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.34">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.34">
+  <script src="assets/theme-sync.js?v=4.9.34" defer></script>
 
   <style>
 
-    /* === Akino UI polish v4.9.33 (Kantor Web, 19 Des 2026) ===
+    /* === Akino UI polish v4.9.34 (Kantor Web, 19 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -2636,7 +2636,22 @@
         .unlimited-spot-dots span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}
         .unlimited-spot-dots span.on{background:var(--accent)}
         @media(prefers-reduced-motion:reduce){.unlimited-spot-slide img{transition:none}}
-        @media(max-width:699px){.unlimited-toolbar{flex-direction:column}.unlimited-sort{width:100%}.unlimited-sort button{flex:1;padding:.45rem .3rem;font-size:.84rem}}
+
+        /* Like/dislike Stock Unlimited */
+        .unlimited-votes{display:flex;gap:.4rem;margin:0 .55rem .5rem}
+        .unlimited-vote{flex:1;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;border-radius:999px;border:1px solid var(--border-hover);background:transparent;color:var(--fg);font-weight:800;font-size:.86rem;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+        .unlimited-vote:active{transform:scale(.97)}
+        .unlimited-vote.like.on{background:#22c55e;border-color:#22c55e;color:#fff}
+        .unlimited-vote.dislike.on{background:#ef4444;border-color:#ef4444;color:#fff}
+        .unlimited-vote:disabled{opacity:.55;cursor:default}
+        .unlimited-lb-votes{display:flex;gap:.5rem;margin-top:.55rem}
+        .unlimited-lb-votes .unlimited-vote{min-height:46px;font-size:.95rem}
+        .unlimited-spot-votes{display:inline-flex;gap:.4rem}
+        .unlimited-spot-votes .unlimited-vote{flex:none;min-height:46px;padding:.55rem .8rem;background:rgba(10,10,18,.55);color:#fff;border-color:rgba(255,255,255,.6)}
+        .unlimited-spot-votes .unlimited-vote.like.on{background:#22c55e;border-color:#22c55e}
+        .unlimited-spot-votes .unlimited-vote.dislike.on{background:#ef4444;border-color:#ef4444}
+        @media(prefers-reduced-motion:reduce){.unlimited-vote{transition:none}}
+        @media(max-width:699px){.unlimited-toolbar{flex-direction:column}.unlimited-sort{width:100%}.unlimited-sort button{flex:1 1 30%;padding:.45rem .25rem;font-size:.8rem}}
     </style>
     <section class="sec" id="stock-unlimited" style="padding-top:0.5rem;padding-bottom:0.5rem">
         <div class="unlimited-wrap">
@@ -2652,6 +2667,7 @@
                             <div class="unlimited-spot-actions">
                                 <a class="unlimited-spot-order" id="unlimitedSpotOrder" href="order.html?service=Stock%20Unlimited%2FTidak%20Terbatas!"><i class="fas fa-shopping-cart" aria-hidden="true"></i> Pesan Mobil Ini</a>
                                 <button type="button" class="unlimited-spot-cart unlimited-addcart" id="unlimitedSpotCart" data-add-cart="" aria-pressed="false"><i class="fas fa-cart-plus" aria-hidden="true"></i> + Keranjang</button>
+                                <span class="unlimited-spot-votes" id="unlimitedSpotVotes"></span>
                             </div>
                         </div>
                     </div>
@@ -2671,6 +2687,8 @@
                     <button type="button" data-sort="terbagus" class="active" aria-pressed="true">Livery Terbagus</button>
                     <button type="button" data-sort="terbaru" aria-pressed="false">Terbaru</button>
                     <button type="button" data-sort="terlama" aria-pressed="false">Terlama</button>
+                    <button type="button" data-sort="suka" aria-pressed="false">&#128077; Suka Terbanyak</button>
+                    <button type="button" data-sort="tidaksuka" aria-pressed="false">&#128078; Tidak Suka Terbanyak</button>
                 </div></div>
             </div>
             <div class="unlimited-grid">
@@ -2724,6 +2742,7 @@
                 <div class="unlimited-lb-price">Via Data Akun <strong>Rp3.000</strong> &middot; Via Room <strong>Rp5.000</strong></div>
                 <a class="unlimited-lb-order" id="unlimitedLbOrder" href="#"><i class="fas fa-shopping-cart"></i> Pesan</a>
                 <button type="button" class="unlimited-lb-addcart" id="unlimitedLbAddCart"><i class="fas fa-cart-plus"></i> + Keranjang</button>
+                <div class="unlimited-lb-votes" id="unlimitedLbVotes"></div>
             </div>
         </div>
     </div>
@@ -2846,7 +2865,7 @@
       var activeBrand=params0.get('merk')||'semua';
       if(filterBar && !filterBar.querySelector('option[value="'+activeBrand+'"]')) activeBrand='semua';
       var activeSearch=(params0.get('cari')||'').trim().toLowerCase();
-      var activeSort=['terbagus','terbaru','terlama'].indexOf(params0.get('urutan'))>-1?params0.get('urutan'):'terbagus';
+      var activeSort=['terbagus','terbaru','terlama','suka','tidaksuka'].indexOf(params0.get('urutan'))>-1?params0.get('urutan'):'terbagus';
       function cardText(c){
         return ((c.getAttribute('data-caption')||'')+' '+(c.getAttribute('data-brand')||'')+' '+(c.textContent||'')).toLowerCase();
       }
@@ -2860,6 +2879,13 @@
           list=list.slice().sort(function(a,b){return (+a.getAttribute('data-rank-best')||999)-(+b.getAttribute('data-rank-best')||999);});
         } else if(activeSort==='terbaru'){
           list=list.slice().sort(function(a,b){return (+a.getAttribute('data-rank-new')||0)-(+b.getAttribute('data-rank-new')||0);});
+        } else if(activeSort==='suka'||activeSort==='tidaksuka'){
+          var key=activeSort==='suka'?'data-likes':'data-dislikes';
+          list=list.slice().sort(function(a,b){
+            var d=(+b.getAttribute(key)||0)-(+a.getAttribute(key)||0);
+            if(d) return d;
+            return (+a.getAttribute('data-rank-best')||999)-(+b.getAttribute('data-rank-best')||999);
+          });
         } else if(activeSort==='terlama'){
           /* Terlama = produk lama bekas stock mobil duluan, lalu Stock Unlimited baru. */
           list=list.filter(function(c){return c.classList.contains('unlimited-card-old');})
@@ -2902,7 +2928,7 @@
           if(info){ var lbl=filterBar&&filterBar.querySelector('option[value="'+activeBrand+'"]');
             var merkTxt=(activeBrand!=='semua'&&lbl)?' merk '+lbl.textContent.replace(/\s*\(\d+\)$/,''):'';
             var cariTxt=activeSearch?' hasil cari \u201c'+activeSearch+'\u201d':'';
-            var urutTxt=activeSort==='terlama'?' \u00b7 terlama dulu':(activeSort==='terbaru'?' \u00b7 terbaru dulu':' \u00b7 livery terbagus dulu');
+            var urutTxt=activeSort==='terlama'?' \u00b7 terlama dulu':(activeSort==='terbaru'?' \u00b7 terbaru dulu':(activeSort==='suka'?' \u00b7 suka terbanyak dulu':(activeSort==='tidaksuka'?' \u00b7 tidak suka terbanyak dulu':' \u00b7 livery terbagus dulu')));
             info.textContent='Halaman '+page+' dari '+totalPages+' \u00b7 '+cards.length+' foto'+merkTxt+cariTxt+urutTxt; }
         }
         render();
@@ -3186,6 +3212,147 @@
     </script>
 
 
+
+    <script>
+    /* Like/dislike Stock Unlimited: counter di Firestore koleksi stockUnlimitedVotes,
+       satu perangkat satu suara per stock (localStorage), bisa ganti/batal. */
+    (function(){
+      var KEY='akino-stock-unlimited-votes';
+      var mine={};
+      try{ mine=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ mine={}; }
+      var counts={}; /* id -> {likes,dislikes} */
+      window.__unlimitedVoteCounts=counts;
+      function saveMine(){ try{localStorage.setItem(KEY,JSON.stringify(mine));}catch(e){} }
+      function cardId(card){
+        var btn=card.querySelector('[data-add-cart]');
+        return btn?String(btn.getAttribute('data-add-cart')):null;
+      }
+      function makeVoteBtn(kind){
+        var b=document.createElement('button');
+        b.type='button'; b.className='unlimited-vote '+kind;
+        b.setAttribute('data-vote',kind);
+        b.innerHTML=(kind==='like'?'&#128077;':'&#128078;')+' <span class="vote-count">0</span>';
+        b.setAttribute('aria-label',kind==='like'?'Suka mobil ini':'Tidak suka mobil ini');
+        b.setAttribute('aria-pressed','false');
+        return b;
+      }
+      function paintOne(btn,id){
+        var kind=btn.getAttribute('data-vote');
+        var c=counts[id]||{likes:0,dislikes:0};
+        btn.querySelector('.vote-count').textContent=kind==='like'?c.likes:c.dislikes;
+        var on=mine[id]===kind;
+        btn.classList.toggle('on',on);
+        btn.setAttribute('aria-pressed',on?'true':'false');
+      }
+      function paintAll(){
+        document.querySelectorAll('[data-vote-for]').forEach(function(wrap){
+          var id=wrap.getAttribute('data-vote-for');
+          wrap.querySelectorAll('[data-vote]').forEach(function(b){ paintOne(b,id); });
+        });
+        document.querySelectorAll('.unlimited-card').forEach(function(card){
+          var id=cardId(card); if(!id) return;
+          var c=counts[id]||{likes:0,dislikes:0};
+          card.setAttribute('data-likes',c.likes);
+          card.setAttribute('data-dislikes',c.dislikes);
+        });
+      }
+      function vote(id,kind,btn){
+        var prev=mine[id]||null;
+        var next=(prev===kind)?null:kind;
+        var dl=(next==='like'?1:0)-(prev==='like'?1:0);
+        var dd=(next==='dislike'?1:0)-(prev==='dislike'?1:0);
+        if(!dl&&!dd) return;
+        var c=counts[id]||(counts[id]={likes:0,dislikes:0});
+        c.likes=Math.max(0,c.likes+dl); c.dislikes=Math.max(0,c.dislikes+dd);
+        if(next) mine[id]=next; else delete mine[id];
+        saveMine(); paintAll();
+        if(btn) btn.disabled=true;
+        function rollback(){
+          c.likes=Math.max(0,c.likes-dl); c.dislikes=Math.max(0,c.dislikes-dd);
+          if(prev) mine[id]=prev; else delete mine[id];
+          saveMine(); paintAll();
+          if(window.showToast) showToast('Suara gagal tersimpan, coba lagi ya','error');
+        }
+        if(!window.db||!window.firebase){ rollback(); if(btn)btn.disabled=false; return; }
+        var inc=window.firebase.firestore.FieldValue.increment;
+        window.db.collection('stockUnlimitedVotes').doc('stock-'+id)
+          .set({likes:inc(dl),dislikes:inc(dd)},{merge:true})
+          .then(function(){ if(btn)btn.disabled=false; })
+          .catch(function(){ rollback(); if(btn)btn.disabled=false; });
+      }
+      function buildWrap(id){
+        var wrap=document.createElement('div');
+        wrap.className='unlimited-votes';
+        wrap.setAttribute('data-vote-for',id);
+        ['like','dislike'].forEach(function(kind){
+          var b=makeVoteBtn(kind);
+          b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); vote(id,kind,b); });
+          wrap.appendChild(b);
+        });
+        return wrap;
+      }
+      function init(){
+        document.querySelectorAll('.unlimited-card').forEach(function(card){
+          var id=cardId(card); if(!id) return;
+          if(card.querySelector('[data-vote-for]')) return;
+          var wrap=buildWrap(id);
+          var actions=card.querySelector('.unlimited-actions');
+          if(actions) card.insertBefore(wrap,actions); else card.appendChild(wrap);
+        });
+        /* lightbox + spotlight: ikut mobil yang sedang tampil */
+        function syncDynamic(wrapEl,num){
+          if(!wrapEl) return;
+          if(wrapEl.getAttribute('data-vote-for')===String(num)) { paintAll(); return; }
+          wrapEl.innerHTML='';
+          wrapEl.setAttribute('data-vote-for',num);
+          ['like','dislike'].forEach(function(kind){
+            var b=makeVoteBtn(kind);
+            b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation();
+              vote(String(wrapEl.getAttribute('data-vote-for')),kind,b); });
+            wrapEl.appendChild(b);
+          });
+          paintAll();
+        }
+        var lbVotes=document.getElementById('unlimitedLbVotes');
+        var lbCap=document.getElementById('unlimitedLbCaption');
+        function syncLb(){
+          var m=(lbCap?lbCap.textContent:'').match(/#(\d+)/);
+          if(m) syncDynamic(lbVotes,m[1]);
+        }
+        if(lbCap&&window.MutationObserver) new MutationObserver(syncLb).observe(lbCap,{childList:true,characterData:true,subtree:true});
+        syncLb();
+        var spotVotes=document.getElementById('unlimitedSpotVotes');
+        var spotName=document.getElementById('unlimitedSpotName');
+        function syncSpot(){
+          var m=(spotName?spotName.textContent:'').match(/#(\d+)/);
+          if(m) syncDynamic(spotVotes,m[1]);
+        }
+        if(spotName&&window.MutationObserver) new MutationObserver(syncSpot).observe(spotName,{childList:true,characterData:true,subtree:true});
+        syncSpot();
+        paintAll();
+        /* muat counter dari Firestore (baca publik) */
+        fetch('https://firestore.googleapis.com/v1/projects/akinowedding-73271/databases/(default)/documents/stockUnlimitedVotes?pageSize=300')
+          .then(function(r){ return r.ok?r.json():{documents:[]}; })
+          .then(function(d){
+            (d.documents||[]).forEach(function(doc){
+              var id=doc.name.split('/').pop().replace(/^stock-/,'');
+              var f=doc.fields||{};
+              counts[id]={
+                likes:parseInt((f.likes&&f.likes.integerValue)||'0',10)||0,
+                dislikes:parseInt((f.dislikes&&f.dislikes.integerValue)||'0',10)||0
+              };
+            });
+            paintAll();
+            /* bila user sedang di sortir suka/tidak suka, urutkan ulang dengan angka asli */
+            var u=new URLSearchParams(location.search).get('urutan');
+            if((u==='suka'||u==='tidaksuka')&&window.__unlimitedPaginate) window.__unlimitedPaginate(12);
+          }).catch(function(){});
+      }
+      window.__unlimitedVotes={counts:counts,mine:function(){return mine;},paint:paintAll};
+      Promise.race([window.__unlimitedAdminCars||Promise.resolve(),new Promise(function(r){setTimeout(r,2500);})]).then(init);
+    })();
+    </script>
+
     <div class="sec-divider"><hr /></div>
     <section class="sec" aria-label="Kolom komentar">
         <div class="gb-wrap">
@@ -3342,7 +3509,7 @@
   <script src="assets/nav.js?v=2"></script>
 
 <script>
-/* akino-ui-polish v4.9.33: reveal halus saat scroll (transform/opacity saja).
+/* akino-ui-polish v4.9.34: reveal halus saat scroll (transform/opacity saja).
    Elemen hanya disembunyikan sesudah JS jalan + di bawah layar, jadi tanpa
    JS / reduced-motion konten tetap tampil normal. */
 (function(){try{
