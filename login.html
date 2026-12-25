@@ -25,7 +25,7 @@
   <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
 
   <!-- ===== PWA ===== -->
-<link rel="manifest" href="/manifest.json?v=4.9.29" />
+<link rel="manifest" href="/manifest.json?v=4.9.30" />
 <meta name="theme-color" content="#3B82F6" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -43,7 +43,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.29"></script>
+  <script src="firebase-init.js?v=4.9.30"></script>
 
   <style>
     * { margin:0; padding:0; box-sizing:border-box; }
@@ -260,6 +260,56 @@
     @media (max-width:480px) {
       .auth-container { padding:1.5rem 1rem; }
       .turnstile-wrapper .cf-turnstile { transform: scale(0.75); }
+    }
+  
+    /* === Akino UI polish v4.9.30 (Kantor Web, 25 Des 2026) ===
+       Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
+       Hanya transform/opacity; hormati prefers-reduced-motion. */
+    :root{color-scheme:dark}
+    body.light,[data-theme="light"],.light-theme{color-scheme:light}
+    html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+    body{line-height:1.6;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent}
+    h1,h2,h3{line-height:1.18;text-wrap:balance}
+    p{text-wrap:pretty}
+    img{max-width:100%}
+    ::selection{background:#ffdd57;color:#14141f}
+    :focus-visible{outline:2px solid #ffdd57;outline-offset:2px;border-radius:6px}
+    .navbar .nav-links a,.navbar .nav-menu a,.navbar nav a{min-height:44px;display:inline-flex;align-items:center}
+    .navbar .logo{min-height:44px;display:inline-flex;align-items:center}
+    .theme-btn,.icon-btn{width:44px;height:44px;min-width:44px;min-height:44px}
+    .hamburger,.menu-toggle{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+    .nav-actions .auth-btn,.auth-btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+    .footer a{display:flex;align-items:center;min-height:38px;padding:.35rem 0;line-height:1.35}
+    select{min-height:44px}
+    @keyframes akFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .page-hero h1,.hero-content h1{animation:akFadeUp .6s ease both}
+    .ak-reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+    .ak-reveal.ak-in{opacity:1;transform:translateY(0)}
+    button:active,.btn:active{transform:scale(.98)}
+    @media (max-width:640px){
+      input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}
+      .nav-actions .auth-btn,.auth-btn{min-width:44px;padding:.5rem .6rem}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+      .ak-reveal{opacity:1;transform:none}
+    }
+
+    .back-link{min-height:44px;display:inline-flex;align-items:center;padding:.4rem .2rem}
+    .tabs button{min-height:44px}
+    .btn-submit,.btn-google{min-height:48px}
+    .form-group input,.login-card input,input{min-height:48px}
+    .auth-container{animation:akFadeUp .55s ease both}
+    .divider{margin:1rem 0;color:#9a9a9a}
+    .divider::before,.divider::after{background:rgba(255,255,255,.14)}
+    .turnstile-wrapper{margin:.5rem 0 .75rem}
+    .sub{color:#b5b5b5}
+    input::placeholder{color:#8f8f8f;opacity:1}
+    @media (max-width:640px){.auth-container{padding:1.4rem 1.1rem}}
+    @media (hover:hover){
+      .btn-submit,.btn-google{transition:transform .2s ease,filter .2s ease}
+      .btn-submit:hover,.btn-google:hover{transform:translateY(-1px);filter:brightness(1.06)}
     }
   </style>
 </head>
