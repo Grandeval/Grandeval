@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <link rel="manifest" href="/manifest.json?v=4.9.35" />
+  <link rel="manifest" href="/manifest.json?v=4.9.36" />
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.35"></script>
+  <script src="firebase-init.js?v=4.9.36"></script>
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -280,6 +280,46 @@
       font-size:0.65rem;
       color:var(--muted-dim);
     }
+
+    /* LIST MOBIL TERPILIH (checkout keranjang Stock Unlimited) */
+    .selected-cars { max-width:560px; margin:0.5rem auto 1rem; padding:0 1rem; }
+    .selected-cars .sc-wrap {
+      background:var(--bg-card); border:1px solid var(--border);
+      border-radius:var(--radius); overflow:hidden;
+    }
+    .selected-cars .sc-head {
+      display:flex; justify-content:space-between; align-items:center; gap:0.75rem;
+      padding:0.75rem 1rem; border-bottom:1px solid var(--border);
+      font-family:var(--font-display); font-weight:700; font-size:0.9rem;
+    }
+    .selected-cars .sc-head .sc-count { color:var(--accent); white-space:nowrap; }
+    .selected-cars .sc-item {
+      display:flex; align-items:center; gap:0.8rem; padding:0.65rem 1rem;
+    }
+    .selected-cars .sc-item + .sc-item { border-top:1px solid var(--border); }
+    .selected-cars .sc-item img, .selected-cars .sc-item .sc-noimg {
+      width:64px; height:64px; object-fit:cover; flex-shrink:0;
+      border-radius:var(--radius-sm); background:#0a0a12;
+    }
+    .selected-cars .sc-item .sc-noimg {
+      display:flex; align-items:center; justify-content:center;
+      color:var(--muted-dim); font-size:1.2rem;
+    }
+    .selected-cars .sc-info { flex:1; min-width:0; }
+    .selected-cars .sc-name {
+      font-family:var(--font-display); font-weight:600; font-size:0.88rem; line-height:1.3;
+    }
+    .selected-cars .sc-livery { font-size:0.72rem; color:var(--muted-dim); line-height:1.35; margin-top:0.1rem; }
+    .selected-cars .sc-price {
+      font-family:var(--font-display); font-weight:700; color:var(--accent);
+      font-size:0.85rem; white-space:nowrap; text-align:right;
+    }
+    .selected-cars .sc-total {
+      display:flex; justify-content:space-between; align-items:center; gap:0.75rem;
+      padding:0.75rem 1rem; border-top:1px solid var(--border);
+      font-family:var(--font-display); font-weight:700; font-size:0.9rem;
+    }
+    .selected-cars .sc-total .sc-total-val { color:var(--accent); white-space:nowrap; }
 
     .price-display {
       background:var(--bg-card);
@@ -592,18 +632,18 @@
     }
     .hidden { display:none !important; }
   
-    /* akino-color-scheme v4.9.35: picker dropdown native ikut tema gelap */
+    /* akino-color-scheme v4.9.36: picker dropdown native ikut tema gelap */
     :root{color-scheme:dark}
     body.light,[data-theme="light"],.light-theme{color-scheme:light}
     select{min-height:44px}
   </style>
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.35">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.35">
-  <script src="assets/theme-sync.js?v=4.9.35" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.36">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.36">
+  <script src="assets/theme-sync.js?v=4.9.36" defer></script>
 
   <style>
 
-    /* === Akino UI polish v4.9.35 (Kantor Web, 19 Des 2026) ===
+    /* === Akino UI polish v4.9.36 (Kantor Web, 19 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -709,6 +749,15 @@
         <div class="thumb-price" id="thumbPrice">Rp 0</div>
         <div class="thumb-cat" id="thumbCat">Kategori</div>
       </div>
+    </div>
+  </div>
+
+  <!-- LIST MOBIL TERPILIH (keranjang Stock Unlimited) -->
+  <div class="selected-cars" id="selectedCars" style="display:none;">
+    <div class="sc-wrap">
+      <div class="sc-head"><span>Mobil yang Dipilih</span><span class="sc-count" id="selectedCarsCount"></span></div>
+      <div id="selectedCarsList"></div>
+      <div class="sc-total"><span id="selectedCarsTotalLabel">Total</span><span class="sc-total-val" id="selectedCarsTotal"></span></div>
     </div>
   </div>
 
@@ -1116,7 +1165,7 @@
           if (!/^\d+$/.test(num)) return;
           const name = String((it && it.name) || '').trim().slice(0, 140);
           const foto = String((it && it.foto) || '').trim();
-          detail[num] = { name, foto: foto.startsWith('https://res.cloudinary.com/') ? foto : '' };
+          detail[num] = { name, foto: /^https:\/\//.test(foto) ? foto : '' };
         });
       } catch (e) { /* detail rusak: katalog/fallback di bawah tetap jalan */ }
       const seen = new Set();
@@ -1128,6 +1177,59 @@
         const c = STOCK_UNLIMITED_CATALOG[num] || {};
         return { num, name: d.name || c.name || ('Mobil #' + num), foto: d.foto || c.foto || '' };
       });
+    }
+
+    // List mobil terpilih di checkout: thumbnail foto mobilnya masing-masing
+    // (bukan thumbnail generik web) + merk/tipe + livery + harga per mobil
+    // sesuai metode. Dipanggil tiap updatePrice supaya ganti metode ikut mengubah.
+    function renderSelectedCars(method) {
+      const box = document.getElementById('selectedCars');
+      if (!box) return;
+      const serviceName = document.getElementById('selected-service').value;
+      let items = (serviceName === 'Stock Unlimited/Tidak Terbatas!') ? keranjangItems() : [];
+      if (!items.length && serviceName === 'Stock Unlimited/Tidak Terbatas!') {
+        const q = new URLSearchParams(window.location.search);
+        const mobil = (q.get('mobil') || '').trim();
+        const foto = (q.get('foto') || '').trim();
+        if (mobil) items = [{ num: '', name: mobil.replace(/^Stock Unlimited\s*#\d+\s*[-—]\s*/, ''), foto: /^https:\/\//.test(foto) ? foto : '' }];
+      }
+      if (!items.length) { box.style.display = 'none'; return; }
+      const data = SERVICE_PRICES[serviceName] || { login: 3000, room: 5000 };
+      const perMobil = method === 'Data Akun' ? data.login : (method === 'Lewat Room' ? data.room : null);
+      document.getElementById('serviceThumbnail').style.display = 'none';
+      box.style.display = 'block';
+      document.getElementById('selectedCarsCount').textContent = items.length + ' mobil';
+      const list = document.getElementById('selectedCarsList');
+      list.innerHTML = '';
+      items.forEach(c => {
+        const parts = String(c.name || '').split(' — ');
+        const merk = parts[0] || ('Mobil #' + c.num);
+        const livery = parts.slice(1).join(' — ');
+        const row = document.createElement('div'); row.className = 'sc-item';
+        if (c.foto) {
+          const im = document.createElement('img');
+          im.src = c.foto; im.alt = merk; im.loading = 'lazy'; im.draggable = false;
+          im.onerror = function () { const d = document.createElement('div'); d.className = 'sc-noimg'; d.innerHTML = '<i class="fas fa-car"></i>'; im.replaceWith(d); };
+          row.appendChild(im);
+        } else {
+          const d = document.createElement('div'); d.className = 'sc-noimg'; d.innerHTML = '<i class="fas fa-car"></i>';
+          row.appendChild(d);
+        }
+        const info = document.createElement('div'); info.className = 'sc-info';
+        const nm = document.createElement('div'); nm.className = 'sc-name'; nm.textContent = merk;
+        const lv = document.createElement('div'); lv.className = 'sc-livery';
+        lv.textContent = (c.num ? '#' + c.num + ' · ' : '') + (livery || 'Mesin W16 + Sirine');
+        info.appendChild(nm); info.appendChild(lv); row.appendChild(info);
+        const pr = document.createElement('div'); pr.className = 'sc-price';
+        pr.textContent = perMobil ? formatIDR(perMobil) : (formatIDR(data.login) + ' / ' + formatIDR(data.room));
+        row.appendChild(pr);
+        list.appendChild(row);
+      });
+      document.getElementById('selectedCarsTotalLabel').textContent =
+        'Total' + (method === 'Data Akun' ? ' via Data Akun' : (method === 'Lewat Room' ? ' via Room' : ' Data Akun / Room'));
+      document.getElementById('selectedCarsTotal').textContent = perMobil
+        ? formatIDR(perMobil * items.length)
+        : (formatIDR(data.login * items.length) + ' / ' + formatIDR(data.room * items.length));
     }
 
 
@@ -1232,6 +1334,7 @@
           methodEl.textContent = 'Data Akun / Room' + qtySuffix;
         }
       }
+      renderSelectedCars(method);
     }
 
     function toggleFields(value) {
@@ -1422,6 +1525,10 @@
 
       // Kategori
       cat.textContent = SERVICE_CATEGORY[serviceName] || 'Layanan';
+
+      // Checkout keranjang Stock Unlimited: list mobil terpilih menggantikan
+      // kartu thumbnail generik di atas.
+      renderSelectedCars(document.getElementById('login-type').value);
 
       // Tampilkan share section
       document.getElementById('shareSection').style.display = 'flex';
@@ -1646,7 +1753,7 @@
   <script src="assets/nav.js?v=2"></script>
 
 <script>
-/* akino-ui-polish v4.9.35: reveal halus saat scroll (transform/opacity saja).
+/* akino-ui-polish v4.9.36: reveal halus saat scroll (transform/opacity saja).
    Elemen hanya disembunyikan sesudah JS jalan + di bawah layar, jadi tanpa
    JS / reduced-motion konten tetap tampil normal. */
 (function(){try{
@@ -1673,6 +1780,6 @@
   }
 }catch(e){}})();
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.35" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.36" defer></script>
 </body>
 </html>
