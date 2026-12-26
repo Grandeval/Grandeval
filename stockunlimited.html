@@ -23,11 +23,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
-    <link rel="manifest" href="/manifest.json?v=4.9.34" />
+    <link rel="manifest" href="/manifest.json?v=4.9.35" />
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<script src="firebase-init.js?v=4.9.34"></script>
+<script src="firebase-init.js?v=4.9.35"></script>
     <meta name="theme-color" content="#3B82F6" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -2392,13 +2392,13 @@
             }
         }
     </style>
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.34">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.34">
-  <script src="assets/theme-sync.js?v=4.9.34" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.35">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.35">
+  <script src="assets/theme-sync.js?v=4.9.35" defer></script>
 
   <style>
 
-    /* === Akino UI polish v4.9.34 (Kantor Web, 19 Des 2026) ===
+    /* === Akino UI polish v4.9.35 (Kantor Web, 19 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -3122,14 +3122,23 @@
       try{ cart=JSON.parse(localStorage.getItem(KEY)||'[]'); if(!Array.isArray(cart)) cart=[]; }catch(e){ cart=[]; }
       cart=cart.map(String).filter(function(v,i,a){return a.indexOf(v)===i;});
       var cards={};
-      document.querySelectorAll('.unlimited-card').forEach(function(card){
-        var btn=card.querySelector('[data-add-cart]'); if(!btn) return;
-        var num=btn.getAttribute('data-add-cart');
-        var img=card.querySelector('.unlimited-photo img');
-        var nameEl=card.querySelector('.unlimited-car-name');
-        cards[num]={num:num,name:nameEl?nameEl.textContent.trim():'',foto:img?img.src:((card.querySelector('a.unlimited-order')||{}).href||'')};
-      });
-      cart=cart.filter(function(num){return !!cards[num];});
+      function refreshCards(){
+        document.querySelectorAll('.unlimited-card').forEach(function(card){
+          var btn=card.querySelector('[data-add-cart]'); if(!btn) return;
+          var num=btn.getAttribute('data-add-cart');
+          if(!num) return;
+          var img=card.querySelector('.unlimited-photo img');
+          var nameEl=card.querySelector('.unlimited-car-name');
+          cards[num]={num:num,name:nameEl?nameEl.textContent.trim():'',foto:img?img.src:''};
+        });
+      }
+      refreshCards();
+      /* Mobil admin dimuat async: jangan buang isi keranjang tersimpan hanya
+         karena kartunya belum tampil; segarkan peta kartu sesudah termuat. */
+      cart=cart.filter(function(num){return /^\d+$/.test(num);});
+      if(window.__unlimitedAdminCars&&window.__unlimitedAdminCars.then){
+        window.__unlimitedAdminCars.then(function(){ refreshCards(); render(); });
+      }
       var fab=document.getElementById('unlimitedCartFab');
       var countEl=document.getElementById('unlimitedCartCount');
       var drawer=document.getElementById('unlimitedCartDrawer');
@@ -3153,7 +3162,7 @@
         else{
           itemsEl.innerHTML='';
           cart.forEach(function(num){
-            var c=cards[num]; if(!c) return;
+            var c=cards[num]||{num:num,name:'Mobil #'+num,foto:''};
             var row=document.createElement('div'); row.className='unlimited-cart-item';
             var im=document.createElement('img'); im.src=c.foto; im.alt=''; im.draggable=false;
             var nm=document.createElement('div'); nm.className='ci-name';
@@ -3176,8 +3185,12 @@
         if(i>-1) cart.splice(i,1); else cart.push(num);
         render();
       }
-      document.querySelectorAll('[data-add-cart]').forEach(function(btn){
-        btn.addEventListener('click',function(e){ e.preventDefault(); toggle(btn.getAttribute('data-add-cart')); });
+      document.addEventListener('click',function(e){
+        var btn=e.target.closest?e.target.closest('[data-add-cart]'):null;
+        if(!btn) return;
+        var num=btn.getAttribute('data-add-cart');
+        if(!num) return;
+        e.preventDefault(); refreshCards(); toggle(num);
       });
       /* tombol keranjang di lightbox: mobil yang sedang diperbesar */
       var lbBtn=document.getElementById('unlimitedLbAddCart');
@@ -3204,7 +3217,11 @@
       document.getElementById('unlimitedCartCheckout').addEventListener('click',function(){
         if(!cart.length) return;
         var method=(document.querySelector('input[name="cartMethod"]:checked')||{}).value||'login';
-        location.href='order.html?service='+encodeURIComponent('Stock Unlimited/Tidak Terbatas!')+'&keranjang='+cart.join(',')+'&metode='+method;
+        refreshCards();
+        var detail=cart.map(function(num){var c=cards[num]||{};return {num:num,name:c.name||'',foto:c.foto||''};});
+        location.href='order.html?service='+encodeURIComponent('Stock Unlimited/Tidak Terbatas!')+
+          '&keranjang='+cart.join(',')+'&metode='+method+
+          '&cartitems='+encodeURIComponent(JSON.stringify(detail));
       });
       window.__unlimitedCart={get:function(){return cart.slice();},toggle:toggle,open:openDrawer};
       render();
@@ -3509,7 +3526,7 @@
   <script src="assets/nav.js?v=2"></script>
 
 <script>
-/* akino-ui-polish v4.9.34: reveal halus saat scroll (transform/opacity saja).
+/* akino-ui-polish v4.9.35: reveal halus saat scroll (transform/opacity saja).
    Elemen hanya disembunyikan sesudah JS jalan + di bawah layar, jadi tanpa
    JS / reduced-motion konten tetap tampil normal. */
 (function(){try{
