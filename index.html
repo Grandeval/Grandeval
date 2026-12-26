@@ -22,7 +22,7 @@
   <meta name="description" content="Akino Store - Jasa digital terpercaya untuk game (Car Parking Multiplayer), sosial media, desain grafis, jastip titip jualan, dan baca manga/novel. Harga bersahabat, proses cepat, aman. 1000+ pelanggan puas.">
   <meta name="keywords" content="jasa digital, game, CPM, sosial media, design, Car Parking Multiplayer, jastip, titip jual, baca manga, novel, Akino Store, akinoch">
 
-  <link rel="manifest" href="/manifest.json?v=4.9.44">
+  <link rel="manifest" href="/manifest.json?v=4.9.45">
   <meta name="theme-color" content="#3B82F6">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1214,13 +1214,13 @@
     }
     @media (min-width:769px) { .hero { padding:7rem 2rem 4rem; } }
   </style>
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.44">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.44">
-  <script src="assets/theme-sync.js?v=4.9.44" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.45">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.45">
+  <script src="assets/theme-sync.js?v=4.9.45" defer></script>
 
   <style>
 
-    /* === Akino UI polish v4.9.44 (Kantor Web, 19 Des 2026) ===
+    /* === Akino UI polish v4.9.45 (Kantor Web, 19 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -1324,6 +1324,28 @@
       .service-media-tag{font-size:.52rem;left:.45rem;bottom:.35rem;padding:.1rem .4rem}
       .services-section,.portfolio-section,.jastip-section,.apk-section,.testimonials-section,.web-strip,.social-showcase{padding:1.5rem 1rem}
     }
+
+    /* === Home thumbnail halaman asli + hero ringkas (Bos 26 Des 2026 10:35) === */
+    .hero{padding:5.4rem 1rem 1.1rem}
+    .hero h1{font-size:clamp(1.45rem,4.6vw,2.2rem);margin-bottom:.45rem}
+    .hero p{font-size:.88rem;line-height:1.55;margin-bottom:.85rem;max-width:540px}
+    .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin-bottom:.45rem}
+    .hero-actions .btn{min-height:38px;padding:.38rem .8rem;font-size:.75rem;border-radius:999px;width:auto;max-width:none}
+    .hero-install-note{display:block;font-size:.66rem;margin-bottom:.7rem}
+    .promo-banner{max-width:500px;margin:0 auto}
+    .promo-banner a{min-height:40px;padding:.42rem .75rem;font-size:.78rem;border-radius:999px}
+    .trust-item{padding:.55rem .4rem}.trust-num{font-size:.98rem}.trust-label{font-size:.62rem}
+    .hub-thumb{aspect-ratio:13/6}
+    .hub-thumb::after{background:linear-gradient(to top,rgba(7,7,13,.35),transparent 55%)}
+    .service-media{aspect-ratio:13/6;margin-bottom:.6rem}
+    .service-media::after{background:linear-gradient(to top,rgba(7,7,13,.45),transparent 55%)}
+    .service-media-tag{top:.45rem;bottom:auto;left:.45rem;font-size:.54rem;padding:.12rem .42rem;background:rgba(0,0,0,.55)}
+    .service-media-cta{position:absolute;right:.45rem;bottom:.45rem;z-index:1;display:inline-flex;align-items:center;gap:.3rem;padding:.22rem .6rem;border-radius:999px;background:rgba(10,10,15,.72);color:#ffdd57;font-size:.64rem;font-weight:700;backdrop-filter:blur(4px)}
+    @media (max-width:640px){
+      .hero{padding:5rem 1rem 1rem}
+      .hub-thumb{width:92px;flex:0 0 92px;aspect-ratio:auto}
+      .service-media-cta{font-size:.56rem;padding:.16rem .45rem}
+    }
   </style>
 </head>
 <body>
@@ -1362,37 +1384,15 @@
       <h1>Jasa Digital &amp; <span class="accent">Baca Manga</span>, <br>Satu Tempat</h1>
       <p>Design, sosial media, mini landing page UMKM, jastip, wallpaper, manga, dan stok mobil. Pilih pintu di bawah, lalu pesan atau unduh tanpa ribet.</p>
 
-      <div class="hero-stats">
+      <div class="hero-actions">
+        <a href="#services" class="btn btn-primary"><i class="fas fa-arrow-right"></i> Lihat Layanan</a>
+        <button id="installBtn" class="btn btn-install"><i class="fas fa-download"></i> Install Aplikasi</button>
 
-        <div class="stat-item">
-
-          <span class="stat-number">1000+</span>
-
-          <span class="stat-label">Pelanggan Puas</span>
-
-        </div>
-
-        <div class="stat-item">
-
-          <span class="stat-number">99%</span>
-
-          <span class="stat-label">Kepuasan</span>
-
-        </div>
-
-        <div class="stat-item">
-
-          <span class="stat-number">5 Menit</span>
-
-          <span class="stat-label">Proses Cepat</span>
-
-        </div>
+        <button type="button" data-notif-stock class="btn btn-install"><i class="fas fa-bell"></i> Notif Update</button>
+        
 
       </div>
-
-      <div class="hero-buttons">
-        <a href="#services" class="btn btn-primary btn-large"><i class="fas fa-arrow-right"></i> Lihat Layanan</a>
-      </div>
+      <span class="hero-install-note">Notif update stock &amp; manga, biar tahu duluan tiap ada yang baru</span>
       <div class="promo-banner reveal">
 
         <a href="stockunlimited.html">
@@ -1408,14 +1408,6 @@
       </div>
 
 
-      <div class="hero-install">
-
-        <button id="installBtn" class="btn btn-install btn-large"><i class="fas fa-download"></i> Install Aplikasi</button>
-
-        <button type="button" data-notif-stock class="btn btn-install btn-large" style="margin-top:.5rem"><i class="fas fa-bell"></i> Notif Update</button>
-        <span class="hero-install-note">Notif update stock &amp; manga, biar tahu duluan tiap ada yang baru</span>
-
-      </div>
     </div>
   </section>
 
@@ -1444,7 +1436,7 @@
     </div>
     <div class="hub-grid">
       <a href="#services" class="hub-card">
-        <div class="hub-thumb hub-thumb--layanan"><span class="hub-badge">Jasa</span><i class="fas fa-handshake"></i></div>
+        <div class="hub-thumb"><img src="https://res.cloudinary.com/dlwwy1f80/image/upload/v1798256249/akino-home-thumb-cpm-20261226.webp" alt="Tampilan halaman layanan Car Parking Multiplayer" width="560" height="258" loading="lazy"><span class="hub-badge">Jasa</span></div>
         <div class="hub-body">
           <h3 class="hub-title">Layanan</h3>
           <p class="hub-desc">Design, sosial media, mini landing page UMKM, jastip, dan item game. Pesan cepat lewat WhatsApp.</p>
@@ -1452,7 +1444,7 @@
         </div>
       </a>
       <a href="katalog.html" class="hub-card">
-        <div class="hub-thumb hub-thumb--katalog"><img src="assets/preview/wallpaper-1.webp?v=2" alt="Contoh wallpaper dari katalog" width="600" height="450" loading="lazy"><span class="hub-badge">Katalog</span><i class="fas fa-images"></i></div>
+        <div class="hub-thumb"><img src="https://res.cloudinary.com/dlwwy1f80/image/upload/v1798256252/akino-home-thumb-katalog-hub-20261226.webp" alt="Tampilan halaman katalog Akino Store" width="560" height="258" loading="lazy"><span class="hub-badge">Katalog</span></div>
         <div class="hub-body">
           <h3 class="hub-title">Katalog</h3>
           <p class="hub-desc">Wallpaper, manga, dan stok mobil. Lihat, pilih, lalu unduh atau pesan.</p>
@@ -1460,7 +1452,7 @@
         </div>
       </a>
       <a href="about.html" class="hub-card">
-        <div class="hub-thumb hub-thumb--info"><img src="assets/preview/info-banner.webp?v=2" alt="Banner informasi Akino Store" width="600" height="450" loading="lazy"><span class="hub-badge">Info</span><i class="fas fa-circle-info"></i></div>
+        <div class="hub-thumb"><img src="https://res.cloudinary.com/dlwwy1f80/image/upload/v1798256248/akino-home-thumb-about-20261226.webp" alt="Tampilan halaman Tentang Kami Akino Store" width="560" height="258" loading="lazy"><span class="hub-badge">Info</span></div>
         <div class="hub-body">
           <h3 class="hub-title">Informasi</h3>
           <p class="hub-desc">Profil, cara pesan, kebijakan, dan kontak. Semua yang perlu kamu tahu.</p>
@@ -1477,119 +1469,83 @@
     </div>
     <div class="services-grid">
       <a href="CarParkingMultiplayer.html" class="service-card">
-                <div class="service-media" aria-hidden="true">
-          <div class="code-thumb code-thumb--carpark">
-            <span class="ct-kicker">Car Parking Multiplayer</span>
-            <strong class="ct-title">Mobil mod, koin, uang &amp; premium car.</strong>
-            <div class="ct-row"><i class="fas fa-car"></i><i class="fas fa-coins"></i><i class="fas fa-crown"></i><i class="fas fa-palette"></i></div>
-            <span class="ct-btn">Lihat layanan</span>
-          </div>
+                <div class="service-media">
+          <img src="https://res.cloudinary.com/dlwwy1f80/image/upload/v1798256249/akino-home-thumb-cpm-20261226.webp" alt="Tampilan halaman Car Parking Multiplayer" width="560" height="258" loading="lazy">
           <span class="service-media-tag">GAME ITEM</span>
+          <span class="service-media-cta">Lihat layanan <i class="fas fa-arrow-right"></i></span>
         </div>
         <h3>Car Parking Multiplayer</h3>
         <p>Chrome, spoiler, alis, koin, uang, dan premium car mulai Rp3.000. Proses cepat via WhatsApp.</p>
       </a>
       <a href="TOE3.html" class="service-card">
-                <div class="service-media" aria-hidden="true">
-          <div class="code-thumb code-thumb--toe3">
-            <span class="ct-kicker">Truckers of Europe 3</span>
-            <strong class="ct-title">Isi uang TOE3 mulai Rp3.000.</strong>
-            <div class="ct-row"><i class="fas fa-truck"></i><i class="fas fa-wallet"></i><i class="fas fa-envelope"></i><i class="fas fa-whatsapp"></i></div>
-            <span class="ct-btn">Isi uang</span>
-          </div>
+                <div class="service-media">
+          <img src="https://res.cloudinary.com/dlwwy1f80/image/upload/v1798256257/akino-home-thumb-toe3-20261226.webp" alt="Tampilan halaman Jasa Isi Uang TOE 3" width="560" height="258" loading="lazy">
           <span class="service-media-tag">GAME ITEM</span>
+          <span class="service-media-cta">Isi uang <i class="fas fa-arrow-right"></i></span>
         </div>
         <h3>Isi Uang TOE 3</h3>
         <p>Isi uang Truckers of Europe 3 mulai Rp3.000. Pilih jumlah, isi email game, lalu pesan otomatis lewat WhatsApp.</p>
       </a>
       <a href="SosialMedia.html" class="service-card">
-                <div class="service-media" aria-hidden="true">
-          <div class="code-thumb code-thumb--sosmed">
-            <span class="ct-kicker">Layanan Sosial Media</span>
-            <strong class="ct-title">Follower, like &amp; view naik cepat.</strong>
-            <div class="ct-row"><i class="fas fa-users"></i><i class="fas fa-heart"></i><i class="fas fa-eye"></i><i class="fas fa-play"></i></div>
-            <span class="ct-btn">Lihat layanan</span>
-          </div>
+                <div class="service-media">
+          <img src="https://res.cloudinary.com/dlwwy1f80/image/upload/v1798256255/akino-home-thumb-sosmed-20261226.webp" alt="Tampilan halaman Layanan Sosial Media" width="560" height="258" loading="lazy">
           <span class="service-media-tag">SOSMED</span>
+          <span class="service-media-cta">Lihat layanan <i class="fas fa-arrow-right"></i></span>
         </div>
         <h3>Layanan Sosial Media</h3>
         <p>Jasa follower, like, dan view untuk TikTok, Instagram, YouTube & lainnya.</p>
       </a>
       <a href="designedit.html" class="service-card">
-                <div class="service-media" aria-hidden="true">
-          <div class="code-thumb code-thumb--design">
-            <span class="ct-kicker">Jasa Desain</span>
-            <strong class="ct-title">Logo, poster &amp; feed yang rapi.</strong>
-            <div class="ct-row"><i class="fas fa-pen-nib"></i><i class="fas fa-image"></i><i class="fas fa-palette"></i><i class="fas fa-layer-group"></i></div>
-            <span class="ct-btn">Pesan desain</span>
-          </div>
+                <div class="service-media">
+          <img src="https://res.cloudinary.com/dlwwy1f80/image/upload/v1798256249/akino-home-thumb-desain-20261226.webp" alt="Tampilan halaman Design dan Edit Foto" width="560" height="258" loading="lazy">
           <span class="service-media-tag">DESAIN</span>
+          <span class="service-media-cta">Pesan desain <i class="fas fa-arrow-right"></i></span>
         </div>
         <h3>Jasa Design / Edit Foto</h3>
         <p>Desain grafis, logo, poster, edit foto, dan thumbnail. File mentah lengkap, mulai Rp 10.000.</p>
       </a>
       <a href="wallpaper.html" class="service-card">
-                <div class="service-media" aria-hidden="true">
-          <div class="code-thumb code-thumb--wallpaper">
-            <span class="ct-kicker">Wallpaper Gratis</span>
-            <strong class="ct-title">Wallpaper estetik gratis, siap unduh.</strong>
-            <div class="ct-row"><i class="fas fa-images"></i><i class="fas fa-mobile-screen"></i><i class="fas fa-desktop"></i><i class="fas fa-download"></i></div>
-            <span class="ct-btn">Buka galeri</span>
-          </div>
+                <div class="service-media">
+          <img src="https://res.cloudinary.com/dlwwy1f80/image/upload/v1798256258/akino-home-thumb-wallpaper-20261226.webp" alt="Tampilan halaman Download Wallpaper Gratis" width="560" height="258" loading="lazy">
           <span class="service-media-tag">GRATIS</span>
+          <span class="service-media-cta">Buka galeri <i class="fas fa-arrow-right"></i></span>
         </div>
         <h3>Download Wallpaper</h3>
         <p>Kumpulan wallpaper gratis berkualitas tinggi, bisa dicari dan diunduh langsung.</p>
       </a>
       <a href="manga.html" class="service-card">
-                <div class="service-media" aria-hidden="true">
-          <div class="code-thumb code-thumb--manga">
-            <span class="ct-kicker">Baca Manga Gratis</span>
-            <strong class="ct-title">Manga, manhwa &amp; manhua update tiap hari.</strong>
-            <div class="ct-row"><i class="fas fa-book-open"></i><i class="fas fa-fire"></i><i class="fas fa-bookmark"></i><i class="fas fa-language"></i></div>
-            <span class="ct-btn">Baca sekarang</span>
-          </div>
+                <div class="service-media">
+          <img src="https://res.cloudinary.com/dlwwy1f80/image/upload/v1798256254/akino-home-thumb-manga-20261226.webp" alt="Tampilan halaman Baca Manga" width="560" height="258" loading="lazy">
           <span class="service-media-tag">GRATIS</span>
+          <span class="service-media-cta">Baca sekarang <i class="fas fa-arrow-right"></i></span>
         </div>
         <h3>Baca Manga</h3>
         <p>Ribuan judul manga, manhwa, dan manhua terjemahan Indonesia &amp; Inggris. Baca gratis, bookmark, dan komentar.</p>
       </a>
       <a href="jastip.html" class="service-card jastip-card">
         <span class="badge-new">NEW</span>
-                <div class="service-media" aria-hidden="true">
-          <div class="code-thumb code-thumb--jastip">
-            <span class="ct-kicker">Jasa Titip Jual</span>
-            <strong class="ct-title">Titip barangmu, tampil sampai laku.</strong>
-            <div class="ct-row"><i class="fas fa-box-open"></i><i class="fas fa-store"></i><i class="fas fa-tag"></i><i class="fas fa-shield-halved"></i></div>
-            <span class="ct-btn">Titip sekarang</span>
-          </div>
+                <div class="service-media">
+          <img src="https://res.cloudinary.com/dlwwy1f80/image/upload/v1798256250/akino-home-thumb-jastip-20261226.webp" alt="Tampilan halaman Titip Jualan Jastip" width="560" height="258" loading="lazy">
           <span class="service-media-tag">BARU</span>
+          <span class="service-media-cta">Titip sekarang <i class="fas fa-arrow-right"></i></span>
         </div>
         <h3>Jastip — Titip Jualan</h3>
         <p>Titipkan barangmu di Akino Store. Mulai Rp 3.000 + 5%, tampil sampai laku, dibantu promosi.</p>
       </a>
       <a href="mini-landing.html" class="service-card">
-        <div class="service-media" aria-hidden="true">
-          <div class="code-thumb code-thumb--katalog">
-            <span class="ct-kicker">Katalog Digital &amp; QR Menu</span>
-            <strong class="ct-title">Katalog rapi, QR meja, pesan langsung WhatsApp.</strong>
-            <div class="ct-row"><i class="fas fa-list"></i><i class="fas fa-qrcode"></i><i class="fas fa-calendar-check"></i><i class="fab fa-whatsapp"></i></div>
-            <span class="ct-btn">Lihat 7 contoh</span>
-          </div>
+        <div class="service-media">
+          <img src="https://res.cloudinary.com/dlwwy1f80/image/upload/v1798256251/akino-home-thumb-katalog-digital-20261226.webp" alt="Tampilan halaman Katalog Digital dan QR Menu" width="560" height="258" loading="lazy">
           <span class="service-media-tag">KATALOG &amp; QR</span>
+          <span class="service-media-cta">Lihat 7 contoh <i class="fas fa-arrow-right"></i></span>
         </div>
         <h3>Katalog Digital &amp; QR Menu</h3>
         <p>Katalog digital UMKM mulai Rp 150.000 dan QR menu/pre-order F&amp;B mulai Rp 99.000, perawatan Rp 29.000/bulan.</p>
       </a>
       <a href="template-digital.html" class="service-card">
-        <div class="service-media" aria-hidden="true">
-          <div class="code-thumb code-thumb--template">
-            <span class="ct-kicker">Template Digital</span>
-            <strong class="ct-title">CV ATS, konten IG, invoice, planner, dan RAB siap pakai.</strong>
-            <div class="ct-row"><i class="fas fa-file-lines"></i><i class="fas fa-images"></i><i class="fas fa-file-invoice"></i><i class="fas fa-table-cells-large"></i></div>
-            <span class="ct-btn">Lihat 5 contoh</span>
-          </div>
+        <div class="service-media">
+          <img src="https://res.cloudinary.com/dlwwy1f80/image/upload/v1798256256/akino-home-thumb-template-20261226.webp" alt="Tampilan halaman Template Digital" width="560" height="258" loading="lazy">
           <span class="service-media-tag">TEMPLATE</span>
+          <span class="service-media-cta">Lihat 5 contoh <i class="fas fa-arrow-right"></i></span>
         </div>
         <h3>Template Digital</h3>
         <p>Template Canva, Notion, dan Excel mulai Rp 15.000. Cocok untuk CV, konten, invoice, planner, dan RAB.</p>
@@ -2138,7 +2094,7 @@
   <script src="assets/nav.js?v=2"></script>
 
 <script>
-/* akino-ui-polish v4.9.44: reveal halus saat scroll (transform/opacity saja).
+/* akino-ui-polish v4.9.45: reveal halus saat scroll (transform/opacity saja).
    Elemen hanya disembunyikan sesudah JS jalan + di bawah layar, jadi tanpa
    JS / reduced-motion konten tetap tampil normal. */
 (function(){try{
@@ -2165,7 +2121,7 @@
   }
 }catch(e){}})();
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.44" defer></script>
-<script src="/notif-stock.js?v=4.9.44" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.45" defer></script>
+<script src="/notif-stock.js?v=4.9.45" defer></script>
 </body>
 </html>
