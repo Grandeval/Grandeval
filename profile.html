@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
-  <link rel="manifest" href="/manifest.json?v=4.9.36" />
+  <link rel="manifest" href="/manifest.json?v=4.9.37" />
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -34,7 +34,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.36"></script>
+  <script src="firebase-init.js?v=4.9.37"></script>
   <style>
     * {
       margin: 0;
@@ -438,6 +438,30 @@
         padding: 2.5rem 2.5rem;
       }
     }
+  
+    /* === Akino UI polish v4.9.37 (Kantor Web, 26 Des 2026) profile ===
+       Audit HP390/PC1280: back-link 20px, tombol 33-39px, teks kosong
+       redup, tombol utama bergaris bawah. */
+    :root{color-scheme:dark}
+    html{-webkit-text-size-adjust:100%}
+    body{line-height:1.6;-webkit-tap-highlight-color:transparent}
+    h1,h2,h3{line-height:1.2;text-wrap:balance}
+    ::selection{background:#ffdd57;color:#14141f}
+    :focus-visible{outline:2px solid #ffdd57;outline-offset:2px;border-radius:6px}
+    @keyframes akFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .profile-card,.profile-container,.container{animation:akFadeUp .55s ease both}
+    .back-link{min-height:44px;display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .2rem}
+    .profile-actions .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+    .empty-state{color:#9aa3b2;line-height:1.6}
+    .history-item{min-height:56px}
+    button:active,.btn:active{transform:scale(.98)}
+    @media (hover:hover){
+      .profile-actions .btn,.history-item{transition:transform .2s ease,filter .2s ease}
+      .profile-actions .btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    }
   </style>
 </head>
 <body>
@@ -723,6 +747,6 @@
     });
   }
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.36" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.37" defer></script>
 </body>
 </html>
