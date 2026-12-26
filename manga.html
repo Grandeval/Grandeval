@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Ribuan judul manga, manhwa, dan manhua terjemahan Indonesia &amp; Inggris. Baca gratis, bookmark, dan komentar.">
   <meta name="twitter:image" content="https://akinoch.my.id/assets/preview/catalog-manga.webp">
   <meta name="description" content="Baca manga, manhwa, dan manhua terjemahan Indonesia. Ribuan judul gratis dengan bookmark dan komentar." />
-  <link rel="manifest" href="/manifest.json?v=4.9.41" />
+  <link rel="manifest" href="/manifest.json?v=4.9.42" />
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -35,7 +35,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.41"></script>
+  <script src="firebase-init.js?v=4.9.42"></script>
   <style>
     :root {
       --bg-primary: #0f0f0f;
@@ -1090,7 +1090,7 @@
       .latest-item .detail h4 { font-size:0.65rem; }
     }
   
-    /* === Akino UI polish v4.9.41 (Kantor Web, 21 Des 2026) ===
+    /* === Akino UI polish v4.9.42 (Kantor Web, 21 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -1135,9 +1135,9 @@
       .mature-toggle-btn{padding:.45rem .55rem}
     }
   </style>
-  <link rel="stylesheet" href="assets/site.css?v=4.9.41">
-  <script src="assets/theme-sync.js?v=4.9.41" defer></script>
-  <!-- v4.9.41 overrides: blok ini SETELAH semua <link> CSS agar menang atas assets/site.css -->
+  <link rel="stylesheet" href="assets/site.css?v=4.9.42">
+  <script src="assets/theme-sync.js?v=4.9.42" defer></script>
+  <!-- v4.9.42 overrides: blok ini SETELAH semua <link> CSS agar menang atas assets/site.css -->
   <style>
     :root { --fg: var(--fg-primary); --muted: var(--fg-secondary); }
     body.light-theme { --fg: #121212; --muted: #555555; }
@@ -1203,7 +1203,7 @@
       .manga-card .read-btn { opacity: 1; transform: none; }
     }
   
-    /* === Akino UI polish v4.9.41 (Kantor Web, 26 Des 2026) manga ===
+    /* === Akino UI polish v4.9.42 (Kantor Web, 26 Des 2026) manga ===
        Audit HP390/PC1280: retry 25px, view-all 40px, label bottom-nav
        8,8px, meta kartu HP 8px. Nav atas HP tetap 40px agar tidak overflow. */
     .retry-btn{min-height:44px;padding:.6rem 1.3rem;display:inline-flex;align-items:center;justify-content:center}
@@ -2983,7 +2983,7 @@
     const footerYear = document.getElementById('footerYear');
     if (footerYear) footerYear.textContent = String(new Date().getFullYear());
 
-    console.log('📚 Manga App Ready v4.9.41 — auto-update 5 mnt (skip bila hidden)');
+    console.log('📚 Manga App Ready v4.9.42 — auto-update 5 mnt (skip bila hidden)');
   </script>
 
   <script>
@@ -3032,7 +3032,7 @@
 </script>
 
 <script>
-/* akino-ui-polish v4.9.41: reveal halus saat scroll (transform/opacity saja). */
+/* akino-ui-polish v4.9.42: reveal halus saat scroll (transform/opacity saja). */
 (function(){try{
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!('IntersectionObserver' in window))return;
@@ -3052,6 +3052,6 @@
   scan();
 }catch(e){}})();
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.41" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.42" defer></script>
 </body>
 </html>
