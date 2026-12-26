@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <link rel="manifest" href="/manifest.json?v=4.9.45" />
+  <link rel="manifest" href="/manifest.json?v=4.9.46" />
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.45"></script>
+  <script src="firebase-init.js?v=4.9.46"></script>
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -450,6 +450,16 @@
       gap:0.4rem;
     }
     .order-form .warning-msg i { font-size:0.9rem; }
+    /* Preset koin CPM (Bos 26 Des 2026): chip kecil rapi + custom + note world sale */
+    .coin-presets{display:flex;flex-wrap:wrap;gap:.4rem;margin:.15rem 0 .55rem}
+    .coin-chip{min-height:40px;padding:.45rem .8rem;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--fg);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+    .coin-chip.active{background:var(--accent,#FFDD57);border-color:var(--accent,#FFDD57);color:#14141f}
+    .coin-chip:focus-visible{outline:2px solid var(--accent,#FFDD57);outline-offset:2px}
+    #coinCustomWrap{display:none}
+    #coinCustomWrap.show{display:block}
+    #coinWorldSaleNote{display:none}
+    #coinWorldSaleNote.show{display:flex}
+
     .note-box {
       background:rgba(255,221,87,0.06);
       border:1px solid rgba(255,221,87,0.15);
@@ -632,18 +642,18 @@
     }
     .hidden { display:none !important; }
   
-    /* akino-color-scheme v4.9.45: picker dropdown native ikut tema gelap */
+    /* akino-color-scheme v4.9.46: picker dropdown native ikut tema gelap */
     :root{color-scheme:dark}
     body.light,[data-theme="light"],.light-theme{color-scheme:light}
     select{min-height:44px}
   </style>
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.45">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.45">
-  <script src="assets/theme-sync.js?v=4.9.45" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.46">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.46">
+  <script src="assets/theme-sync.js?v=4.9.46" defer></script>
 
   <style>
 
-    /* === Akino UI polish v4.9.45 (Kantor Web, 19 Des 2026) ===
+    /* === Akino UI polish v4.9.46 (Kantor Web, 19 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -806,11 +816,22 @@
 
       <div id="coinFields" class="hidden-fields">
         <div class="form-group">
-          <label for="coin-amount">Jumlah Koin yang diinginkan <span class="required">*</span></label>
-          <input type="number" id="coin-amount" min="0" max="500000" value="30000" step="1000">
-          <small>Maksimal 500.000</small>
-          <div class="warning-msg">
-            <i class="fas fa-exclamation-triangle"></i> Koin di atas 30.000 tidak bisa akses World Sale!
+          <label>Jumlah Koin yang diinginkan <span class="required">*</span></label>
+          <div class="coin-presets" role="group" aria-label="Pilihan jumlah koin">
+            <button type="button" class="coin-chip active" data-coin="30000" aria-pressed="true">30.000</button>
+            <button type="button" class="coin-chip" data-coin="50000" aria-pressed="false">50.000</button>
+            <button type="button" class="coin-chip" data-coin="100000" aria-pressed="false">100.000</button>
+            <button type="button" class="coin-chip" data-coin="200000" aria-pressed="false">200.000</button>
+            <button type="button" class="coin-chip" data-coin="500000" aria-pressed="false">500.000</button>
+            <button type="button" class="coin-chip" data-coin="custom" aria-pressed="false">Custom</button>
+          </div>
+          <div id="coinCustomWrap">
+            <label for="coin-amount">Isi sendiri jumlah koin</label>
+            <input type="number" id="coin-amount" min="0" max="500000" value="30000" step="1000" inputmode="numeric">
+            <small>Maksimal 500.000</small>
+          </div>
+          <div class="warning-msg" id="coinWorldSaleNote">
+            <i class="fas fa-exclamation-triangle"></i><span>(lebih dari 30rb tidak bisa akses world sale)</span>
           </div>
         </div>
       </div>
@@ -1396,7 +1417,7 @@
         const coinFieldB = document.getElementById('coinFields');
         if (coinFieldB.classList.contains('visible')) {
           const coin = document.getElementById('coin-amount').value;
-          if (coin) msg += `\nJumlah Koin: ${coin}`;
+          if (coin) msg += `\nJumlah Koin: ${Number(coin).toLocaleString('id-ID')}`;
         }
         msg += `\n\nHarap unggah foto/dokumen yang diperlukan secara manual di chat ini.`;
         window.open(`https://api.whatsapp.com/send?phone=6289687163314&text=${encodeURIComponent(msg)}`, '_blank');
@@ -1471,7 +1492,7 @@
         const coinField = document.getElementById('coinFields');
         if (coinField.classList.contains('visible')) {
           const coin = document.getElementById('coin-amount').value;
-          if (coin) msg += `\nJumlah Koin: ${coin}`;
+          if (coin) msg += `\nJumlah Koin: ${Number(coin).toLocaleString('id-ID')}`;
         }
       }
 
@@ -1753,7 +1774,7 @@
   <script src="assets/nav.js?v=2"></script>
 
 <script>
-/* akino-ui-polish v4.9.45: reveal halus saat scroll (transform/opacity saja).
+/* akino-ui-polish v4.9.46: reveal halus saat scroll (transform/opacity saja).
    Elemen hanya disembunyikan sesudah JS jalan + di bawah layar, jadi tanpa
    JS / reduced-motion konten tetap tampil normal. */
 (function(){try{
@@ -1780,7 +1801,33 @@
   }
 }catch(e){}})();
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.45" defer></script>
-<script src="/notif-stock.js?v=4.9.45" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.46" defer></script>
+<script src="/notif-stock.js?v=4.9.46" defer></script>
+
+<script>
+/* Preset koin CPM: chip 30rb-500rb + custom; note world sale hanya >30.000 */
+(function(){
+  var input=document.getElementById('coin-amount');
+  var wrap=document.getElementById('coinCustomWrap');
+  var note=document.getElementById('coinWorldSaleNote');
+  var chips=[].slice.call(document.querySelectorAll('.coin-chip'));
+  if(!input||!chips.length) return;
+  function sync(){
+    var v=Number(input.value)||0;
+    note.classList.toggle('show',v>30000);
+    chips.forEach(function(c){
+      var on=c.dataset.coin==='custom'?wrap.classList.contains('show'):(!wrap.classList.contains('show')&&Number(c.dataset.coin)===v);
+      c.classList.toggle('active',on); c.setAttribute('aria-pressed',on?'true':'false');
+    });
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    if(c.dataset.coin==='custom'){wrap.classList.add('show');input.focus();input.select();}
+    else{wrap.classList.remove('show');input.value=c.dataset.coin;}
+    sync();
+  });});
+  input.addEventListener('input',sync);
+  sync();
+})();
+</script>
 </body>
 </html>
