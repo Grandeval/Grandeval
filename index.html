@@ -22,7 +22,7 @@
   <meta name="description" content="Akino Store - Jasa digital terpercaya untuk game (Car Parking Multiplayer), sosial media, desain grafis, jastip titip jualan, dan baca manga/novel. Harga bersahabat, proses cepat, aman. 1000+ pelanggan puas.">
   <meta name="keywords" content="jasa digital, game, CPM, sosial media, design, Car Parking Multiplayer, jastip, titip jual, baca manga, novel, Akino Store, akinoch">
 
-  <link rel="manifest" href="/manifest.json?v=4.9.43">
+  <link rel="manifest" href="/manifest.json?v=4.9.44">
   <meta name="theme-color" content="#3B82F6">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1214,13 +1214,13 @@
     }
     @media (min-width:769px) { .hero { padding:7rem 2rem 4rem; } }
   </style>
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.43">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.43">
-  <script src="assets/theme-sync.js?v=4.9.43" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.44">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.44">
+  <script src="assets/theme-sync.js?v=4.9.44" defer></script>
 
   <style>
 
-    /* === Akino UI polish v4.9.43 (Kantor Web, 19 Des 2026) ===
+    /* === Akino UI polish v4.9.44 (Kantor Web, 19 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -1265,6 +1265,65 @@
     .promo-banner a .promo-icon{flex-shrink:0}
     .promo-banner a .promo-arrow{flex-shrink:0;margin-left:auto}
     .btn-jastip-primary{min-height:48px;justify-content:center}
+
+    /* === Home minimalis (Bos 26 Des 2026): ringkas, tidak penuh gede-gede === */
+    :root{--section-pad:1.7rem}
+    .hero{min-height:auto;padding:5.6rem 1rem 1.4rem}
+    .hero-badge{font-size:.68rem;padding:.22rem .7rem;margin-bottom:.7rem}
+    .hero h1{font-size:clamp(1.85rem,6vw,2.9rem);letter-spacing:-.5px;margin-bottom:.5rem}
+    .hero p{font-size:.92rem;line-height:1.55;margin-bottom:.9rem;max-width:560px}
+    .hero-stats{gap:1.4rem;margin:.2rem auto .9rem}
+    .stat-number{font-size:1.05rem}.stat-label{font-size:.62rem}
+    .hero-buttons{margin-bottom:.6rem}
+    .btn-large{min-height:40px;padding:.5rem 1.1rem;font-size:.85rem;border-radius:999px}
+    .promo-banner{max-width:520px;margin:0 auto .7rem}
+    .promo-banner a{min-height:44px;padding:.5rem .8rem;font-size:.82rem;gap:.55rem;border-radius:12px}
+    .promo-banner a .promo-icon{width:28px;height:28px;border-radius:8px;font-size:.8rem}
+    .hero-install{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:.2rem}
+    .hero-install .btn{min-height:40px;padding:.45rem .95rem;font-size:.8rem;width:auto;max-width:none;border-radius:999px}
+    .hero-install-note{width:100%;font-size:.68rem}
+    .trust-item{padding:.65rem .4rem}.trust-num{font-size:1.05rem}.trust-label{font-size:.65rem}
+    .hub-section{padding:1.5rem 1rem .5rem}
+    .hub-head{margin-bottom:.9rem}.hub-head h2{font-size:1.3rem}.hub-head p{font-size:.85rem}
+    .hub-grid{gap:.7rem}
+    .hub-thumb{aspect-ratio:16/8;font-size:1.6rem}
+    .hub-badge{top:.5rem;left:.5rem;font-size:.62rem;padding:.15rem .5rem}
+    .hub-body{padding:.75rem;gap:.3rem}.hub-title{font-size:.98rem}
+    .hub-desc{font-size:.8rem;line-height:1.5}.hub-cta{font-size:.8rem;padding-top:0}
+    .section-label{margin-bottom:1rem}
+    .section-label h2{font-size:clamp(1.25rem,3vw,1.6rem)}
+    .section-label h2::after{margin-top:.45rem}
+    .services-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.9rem}
+    .service-card{padding:0 0 .85rem!important;border-radius:14px}
+    .service-card h3{font-size:.95rem;padding:0 .85rem;margin-bottom:.25rem}
+    .service-card p{font-size:.8rem;line-height:1.5;padding:0 .85rem}
+    .service-media{aspect-ratio:16/9;margin-bottom:.7rem}
+    .service-media .code-thumb{padding:.8rem .9rem 1.9rem;gap:.35rem}
+    .code-thumb .ct-title{font-size:.88rem}
+    .code-thumb .ct-row i{width:1.7rem;height:1.7rem;font-size:.68rem}
+    .jastip-hero-card{padding:1.4rem 1.1rem}
+    .jastip-header{margin-bottom:1.1rem}
+    .jastip-header h2{font-size:clamp(1.3rem,4vw,1.8rem)}
+    @media (max-width:640px){
+      .hero{padding:5.2rem 1rem 1.2rem}
+      .hub-grid{grid-template-columns:1fr;gap:.6rem}
+      .hub-card{flex-direction:row;align-items:stretch}
+      .hub-thumb{width:76px;flex:0 0 76px;aspect-ratio:auto;font-size:1.3rem}
+      .hub-body{padding:.65rem .75rem}
+      .hub-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .services-grid{grid-template-columns:repeat(2,1fr);gap:.65rem}
+      .service-card{padding-bottom:.7rem!important}
+      .service-card h3{font-size:.84rem;padding:0 .65rem}
+      .service-card p{font-size:.72rem;line-height:1.45;padding:0 .65rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+      .service-media{margin-bottom:.55rem}
+      .service-media .code-thumb{padding:.55rem .6rem 1.35rem;gap:.22rem}
+      .code-thumb .ct-kicker{font-size:.5rem}
+      .code-thumb .ct-title{font-size:.7rem;line-height:1.15}
+      .code-thumb .ct-row{display:none}
+      .code-thumb .ct-btn{font-size:.56rem;padding:.12rem .45rem}
+      .service-media-tag{font-size:.52rem;left:.45rem;bottom:.35rem;padding:.1rem .4rem}
+      .services-section,.portfolio-section,.jastip-section,.apk-section,.testimonials-section,.web-strip,.social-showcase{padding:1.5rem 1rem}
+    }
   </style>
 </head>
 <body>
@@ -1353,8 +1412,8 @@
 
         <button id="installBtn" class="btn btn-install btn-large"><i class="fas fa-download"></i> Install Aplikasi</button>
 
-        <button type="button" data-notif-stock class="btn btn-install btn-large" style="margin-top:.5rem"><i class="fas fa-bell"></i> Aktifkan Notif Stock Baru</button>
-        <span class="hero-install-note">Install aplikasi + aktifkan notif, biar tahu duluan tiap stock baru masuk</span>
+        <button type="button" data-notif-stock class="btn btn-install btn-large" style="margin-top:.5rem"><i class="fas fa-bell"></i> Notif Update</button>
+        <span class="hero-install-note">Notif update stock &amp; manga, biar tahu duluan tiap ada yang baru</span>
 
       </div>
     </div>
@@ -2079,7 +2138,7 @@
   <script src="assets/nav.js?v=2"></script>
 
 <script>
-/* akino-ui-polish v4.9.43: reveal halus saat scroll (transform/opacity saja).
+/* akino-ui-polish v4.9.44: reveal halus saat scroll (transform/opacity saja).
    Elemen hanya disembunyikan sesudah JS jalan + di bawah layar, jadi tanpa
    JS / reduced-motion konten tetap tampil normal. */
 (function(){try{
@@ -2106,7 +2165,7 @@
   }
 }catch(e){}})();
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.43" defer></script>
-<script src="/notif-stock.js?v=4.9.43" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.44" defer></script>
+<script src="/notif-stock.js?v=4.9.44" defer></script>
 </body>
 </html>

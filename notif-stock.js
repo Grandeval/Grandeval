@@ -1,4 +1,4 @@
-/* Akino Store — notif stock baru (Web Push). Tombol: [data-notif-stock] */
+/* Akino Store — notif update stock + manga (Web Push). Tombol: [data-notif-stock] */
 (function () {
   var API = 'https://akino-notif.tsalonikabagas.workers.dev';
   var VAPID_PUBLIC = 'BPHv-2COPh38voAdYu7kCqNmU5pTK4D_HOVgs4XEzYK0S36Oh0SLnmTEy_PAY8kVn4NWqfFayCp0Pb6l_vFC4K4';
@@ -21,12 +21,12 @@
   }
   async function refresh(btn) {
     if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
-      setBtn(btn, 'Notif tidak didukung browser ini', true); return;
+      setBtn(btn, 'Notif tidak didukung', true); return;
     }
-    if (Notification.permission === 'denied') { setBtn(btn, 'Notif diblokir di pengaturan browser', true); return; }
+    if (Notification.permission === 'denied') { setBtn(btn, 'Notif diblokir browser', true); return; }
     var sub = await currentSub().catch(function () { return null; });
-    if (sub && Notification.permission === 'granted') setBtn(btn, 'Notif Stock Baru Aktif ✓ (ketuk untuk matikan)', false);
-    else setBtn(btn, 'Aktifkan Notif Stock Baru', false);
+    if (sub && Notification.permission === 'granted') setBtn(btn, 'Notif Update Aktif ✓', false);
+    else setBtn(btn, 'Notif Update', false);
   }
   async function toggle(btn) {
     btn.disabled = true;
@@ -50,6 +50,26 @@
     }
     await refresh(btn);
   }
+
+  // Bar notif kecil di tiap halaman publik (Bos 26 Des 2026): label pendek,
+  // posisi konsisten di bawah header/nav. Halaman yang sudah punya tombol
+  // (index, stockunlimited) tidak didobel.
+  function injectBar() {
+    if (document.querySelector('[data-notif-stock]')) return;
+    var style = document.createElement('style');
+    style.textContent = '.ak-notif-bar{display:flex;align-items:center;justify-content:center;gap:.55rem;flex-wrap:wrap;padding:.45rem .8rem;font-size:.72rem;color:var(--muted,#9a9ab0);text-align:center}' +
+      '.ak-notif-bar button{min-height:40px;padding:.4rem .9rem;border-radius:999px;border:1px solid rgba(255,221,87,.35);background:rgba(255,221,87,.1);color:var(--accent,#ffdd57);font-weight:700;font-size:.78rem;cursor:pointer;font-family:inherit}' +
+      '.ak-notif-bar button:disabled{opacity:.55;cursor:not-allowed}';
+    document.head.appendChild(style);
+    var bar = document.createElement('div');
+    bar.className = 'ak-notif-bar';
+    bar.innerHTML = '<span>Update stock &amp; manga langsung ke HP</span>' +
+      '<button type="button" data-notif-stock><i class="fas fa-bell"></i> Notif Update</button>';
+    var anchor = document.querySelector('.breadcrumb') || document.querySelector('nav.navbar') || document.querySelector('header') || document.querySelector('nav');
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+    else document.body.insertBefore(bar, document.body.firstChild);
+  }
+  injectBar();
   document.querySelectorAll('[data-notif-stock]').forEach(function (btn) {
     btn.addEventListener('click', function () { toggle(btn); });
     refresh(btn);
