@@ -23,11 +23,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
-    <link rel="manifest" href="/manifest.json?v=4.9.48" />
+    <link rel="manifest" href="/manifest.json?v=4.9.49" />
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<script src="firebase-init.js?v=4.9.48"></script>
+<script src="firebase-init.js?v=4.9.49"></script>
     <meta name="theme-color" content="#3B82F6" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -2392,13 +2392,13 @@
             }
         }
     </style>
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.48">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.48">
-  <script src="assets/theme-sync.js?v=4.9.48" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.49">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.49">
+  <script src="assets/theme-sync.js?v=4.9.49" defer></script>
 
   <style>
 
-    /* === Akino UI polish v4.9.48 (Kantor Web, 19 Des 2026) ===
+    /* === Akino UI polish v4.9.49 (Kantor Web, 19 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -2684,6 +2684,21 @@
         .share-opt.wa{background:#25d366;border-color:#25d366;color:#fff}
         .share-sheet-close{position:absolute;top:.6rem;right:.6rem;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.6);color:#fff;font-size:1rem;cursor:pointer;z-index:2}
         .share-sheet-link{margin-top:.7rem;padding:.6rem .75rem;border:1px dashed var(--border-hover);border-radius:12px;color:var(--fg-dim);font-size:.78rem;word-break:break-all;text-align:center}
+
+        /* Tombol kartu minimalis kompak (Bos 28 Des 2026 00:11 WIB) */
+        .unlimited-card{border-radius:12px}
+        .unlimited-price-badge{font-size:.66rem;padding:.26rem .2rem;line-height:1.2}
+        .unlimited-price-badge strong{font-size:.8rem}
+        .unlimited-card figcaption{padding:.42rem .45rem .3rem;font-size:.86rem;line-height:1.3}
+        .unlimited-card .unlimited-car-name{font-size:.94em;margin-top:.12rem}
+        .unlimited-card .unlimited-car-spec{font-size:.78em;margin-top:.08rem}
+        .unlimited-votes{gap:.32rem;margin:0 .45rem .35rem}
+        .unlimited-votes .unlimited-vote{min-height:32px;padding:.22rem .4rem;font-size:.76rem;border-radius:9px;gap:.28rem}
+        .unlimited-actions{display:grid!important;grid-template-columns:1fr auto;gap:.35rem;margin:0 .45rem .5rem}
+        .unlimited-actions .unlimited-order{grid-column:1/-1;min-height:38px;padding:.42rem .5rem!important;font-size:.82rem!important;border-radius:10px!important;display:flex;align-items:center;justify-content:center;gap:.4rem}
+        .unlimited-actions .unlimited-addcart{min-height:36px;padding:.36rem .55rem;font-size:.78rem;border-width:1.5px;border-radius:10px}
+        .unlimited-actions .unlimited-share-btn{min-height:36px;min-width:0;padding:.36rem .65rem;font-size:.78rem;border-radius:10px;display:inline-flex;align-items:center;gap:.35rem}
+        @media(min-width:700px){.unlimited-votes .unlimited-vote{min-height:36px;font-size:.82rem}.unlimited-actions .unlimited-order{min-height:42px;font-size:.9rem!important}.unlimited-actions .unlimited-addcart,.unlimited-actions .unlimited-share-btn{min-height:40px;font-size:.85rem}.unlimited-price-badge{font-size:.9rem;padding:.4rem}.unlimited-card figcaption{font-size:.95rem}}
         @media(max-width:699px){.unlimited-toolbar{flex-direction:column;gap:.45rem;margin-top:.45rem}.unlimited-search{min-height:44px}.unlimited-brand-btn{min-height:44px;padding:.45rem .85rem;font-size:.88rem}}
     </style>
     <section class="sec" id="stock-unlimited" style="padding-top:0.5rem;padding-bottom:0.5rem">
@@ -3728,7 +3743,7 @@
   <script src="assets/nav.js?v=2"></script>
 
 <script>
-/* akino-ui-polish v4.9.48: reveal halus saat scroll (transform/opacity saja).
+/* akino-ui-polish v4.9.49: reveal halus saat scroll (transform/opacity saja).
    Elemen hanya disembunyikan sesudah JS jalan + di bawah layar, jadi tanpa
    JS / reduced-motion konten tetap tampil normal. */
 (function(){try{
@@ -3755,6 +3770,6 @@
   }
 }catch(e){}})();
 </script>
-<script src="/notif-stock.js?v=4.9.48" defer></script>
+<script src="/notif-stock.js?v=4.9.49" defer></script>
 </body>
 </html>
