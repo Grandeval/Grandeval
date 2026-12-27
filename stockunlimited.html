@@ -23,11 +23,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
-    <link rel="manifest" href="/manifest.json?v=4.9.47" />
+    <link rel="manifest" href="/manifest.json?v=4.9.48" />
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<script src="firebase-init.js?v=4.9.47"></script>
+<script src="firebase-init.js?v=4.9.48"></script>
     <meta name="theme-color" content="#3B82F6" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -2392,13 +2392,13 @@
             }
         }
     </style>
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.47">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.47">
-  <script src="assets/theme-sync.js?v=4.9.47" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.48">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.48">
+  <script src="assets/theme-sync.js?v=4.9.48" defer></script>
 
   <style>
 
-    /* === Akino UI polish v4.9.47 (Kantor Web, 19 Des 2026) ===
+    /* === Akino UI polish v4.9.48 (Kantor Web, 19 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -2659,6 +2659,31 @@
         .unlimited-spot-votes .unlimited-vote.like.on{background:#22c55e;border-color:#22c55e}
         .unlimited-spot-votes .unlimited-vote.dislike.on{background:#ef4444;border-color:#ef4444}
         @media(prefers-reduced-motion:reduce){.unlimited-vote{transition:none}}
+
+        /* Share stock per mobil (Bos 28 Des 2026) */
+        .unlimited-actions{flex-direction:row!important;flex-wrap:wrap}
+        .unlimited-actions .unlimited-order{flex:1 1 100%}
+        .unlimited-actions .unlimited-addcart{flex:1 1 auto;width:auto!important}
+        .unlimited-share-btn{flex:none;min-width:44px;min-height:44px;padding:.5rem .7rem;font-weight:800;font-size:.82rem;border-radius:999px;border:1px solid var(--border-hover);background:transparent;color:var(--fg);font-size:.95rem;cursor:pointer}
+        .unlimited-share-btn:active{transform:scale(.96)}
+        .unlimited-lb-share,.unlimited-spot-share{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:46px;padding:.6rem 1.05rem;border-radius:999px;border:1px solid var(--border-hover);background:transparent;color:var(--fg);font-weight:800;font-size:.92rem;cursor:pointer}
+        .unlimited-lb-share{width:100%;margin-top:.55rem}
+        .unlimited-spot-share{background:rgba(10,10,18,.55);color:#fff;border-color:rgba(255,255,255,.6)}
+        .unlimited-card.shared-target{outline:3px solid var(--accent);outline-offset:2px}
+        .share-sheet{position:fixed;inset:0;z-index:500;display:none;align-items:flex-end;justify-content:center}
+        .share-sheet.active{display:flex}
+        .share-sheet-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.72)}
+        .share-sheet-panel{position:relative;width:min(480px,100vw);max-height:92dvh;overflow-y:auto;background:var(--bg-secondary,#171724);border:1px solid var(--border-hover);border-radius:22px 22px 0 0;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px));box-shadow:0 -18px 60px rgba(0,0,0,.55)}
+        @media(min-width:700px){.share-sheet{align-items:center}.share-sheet-panel{border-radius:22px}}
+        .share-sheet-panel img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block}
+        .share-sheet-name{font-family:var(--font-display);font-weight:800;color:var(--fg);font-size:1.05rem;line-height:1.3;margin:.7rem 0 .15rem;text-align:center}
+        .share-sheet-price{text-align:center;color:var(--fg-dim);font-size:.88rem;margin-bottom:.8rem}
+        .share-sheet-price strong{color:var(--accent)}
+        .share-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+        .share-opt{min-height:52px;border-radius:14px;border:1px solid var(--border-hover);background:var(--bg-card);color:var(--fg);font-weight:800;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;text-decoration:none}
+        .share-opt.wa{background:#25d366;border-color:#25d366;color:#fff}
+        .share-sheet-close{position:absolute;top:.6rem;right:.6rem;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.6);color:#fff;font-size:1rem;cursor:pointer;z-index:2}
+        .share-sheet-link{margin-top:.7rem;padding:.6rem .75rem;border:1px dashed var(--border-hover);border-radius:12px;color:var(--fg-dim);font-size:.78rem;word-break:break-all;text-align:center}
         @media(max-width:699px){.unlimited-toolbar{flex-direction:column;gap:.45rem;margin-top:.45rem}.unlimited-search{min-height:44px}.unlimited-brand-btn{min-height:44px;padding:.45rem .85rem;font-size:.88rem}}
     </style>
     <section class="sec" id="stock-unlimited" style="padding-top:0.5rem;padding-bottom:0.5rem">
@@ -2675,7 +2700,7 @@
                             <div class="unlimited-spot-actions">
                                 <a class="unlimited-spot-order" id="unlimitedSpotOrder" href="order.html?service=Stock%20Unlimited%2FTidak%20Terbatas!"><i class="fas fa-shopping-cart" aria-hidden="true"></i> Pesan Mobil Ini</a>
                                 <button type="button" class="unlimited-spot-cart unlimited-addcart" id="unlimitedSpotCart" data-add-cart="" aria-pressed="false"><i class="fas fa-cart-plus" aria-hidden="true"></i> + Keranjang</button>
-                                <span class="unlimited-spot-votes" id="unlimitedSpotVotes"></span>
+                                <span class="unlimited-spot-votes" id="unlimitedSpotVotes"></span><button type="button" class="unlimited-spot-share" id="unlimitedSpotShare"><i class="fas fa-share-alt" aria-hidden="true"></i> Share</button>
                             </div>
                         </div>
                     </div>
@@ -2768,12 +2793,30 @@
                 <div class="unlimited-lb-price">Via Data Akun <strong>Rp3.000</strong> &middot; Via Room <strong>Rp5.000</strong></div>
                 <a class="unlimited-lb-order" id="unlimitedLbOrder" href="#"><i class="fas fa-shopping-cart"></i> Pesan</a>
                 <button type="button" class="unlimited-lb-addcart" id="unlimitedLbAddCart"><i class="fas fa-cart-plus"></i> + Keranjang</button>
-                <div class="unlimited-lb-votes" id="unlimitedLbVotes"></div>
+                <button type="button" class="unlimited-lb-share" id="unlimitedLbShare"><i class="fas fa-share-alt" aria-hidden="true"></i> Share Mobil Ini</button><div class="unlimited-lb-votes" id="unlimitedLbVotes"></div>
             </div>
         </div>
     </div>
     <button type="button" class="unlimited-lb-close" id="unlimitedLbClose" aria-label="Tutup">&times;</button>
 
+
+    <div class="share-sheet" id="shareSheet" role="dialog" aria-modal="true" aria-label="Bagikan mobil">
+        <div class="share-sheet-backdrop" id="shareSheetBackdrop"></div>
+        <div class="share-sheet-panel">
+            <button type="button" class="share-sheet-close" id="shareSheetClose" aria-label="Tutup">&times;</button>
+            <img id="shareSheetImg" src="" alt="">
+            <div class="share-sheet-name" id="shareSheetName"></div>
+            <div class="share-sheet-price">Mesin W16 + Sirine &middot; <strong>Rp3.000</strong> data akun &middot; <strong>Rp5.000</strong> room</div>
+            <div class="share-grid">
+                <a class="share-opt wa" id="shareWa" href="#" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <button type="button" class="share-opt" id="shareCopy"><i class="fas fa-link"></i> Salin Link</button>
+                <button type="button" class="share-opt" id="shareIg"><i class="fab fa-instagram"></i> Instagram</button>
+                <button type="button" class="share-opt" id="shareTiktok"><i class="fab fa-tiktok"></i> TikTok</button>
+                <button type="button" class="share-opt" id="shareNative" style="grid-column:1/-1"><i class="fas fa-share-alt"></i> Bagikan Lainnya</button>
+            </div>
+            <div class="share-sheet-link" id="shareSheetLink"></div>
+        </div>
+    </div>
     <button type="button" class="unlimited-cart-fab" id="unlimitedCartFab" aria-label="Buka keranjang"><i class="fas fa-shopping-cart"></i> Keranjang <span class="cart-count" id="unlimitedCartCount">0</span></button>
     <div class="unlimited-cart-drawer" id="unlimitedCartDrawer" role="dialog" aria-modal="true" aria-label="Keranjang Stock Unlimited">
         <div class="unlimited-cart-backdrop" id="unlimitedCartBackdrop"></div>
@@ -3418,6 +3461,117 @@
     })();
     </script>
 
+
+    <script>
+    /* Share stock per mobil (Bos 28 Des 2026): tombol share tiap kartu +
+       lightbox + spotlight. Link per mobil /mobil/<nomor>.html punya
+       thumbnail OG foto mobil itu, lalu membuka mobil tersebut di sini. */
+    (function(){
+      var cur=null;
+      function carOf(card){
+        if(!card) return null;
+        var btn=card.querySelector('[data-add-cart]'); if(!btn) return null;
+        var num=btn.getAttribute('data-add-cart');
+        var img=card.querySelector('.unlimited-photo img');
+        var cap=(card.getAttribute('data-caption')||'').replace(/\s+/g,' ').trim();
+        var nameEl=card.querySelector('.unlimited-car-name');
+        var name=nameEl?nameEl.textContent.trim():cap;
+        return {num:num,name:name,caption:cap,img:img?img.src:'',
+          url:'https://akinoch.my.id/mobil/'+num+'.html'};
+      }
+      function cardByNum(num){
+        var b=document.querySelector('.unlimited-card [data-add-cart="'+num+'"]');
+        return b?b.closest('.unlimited-card'):null;
+      }
+      function textOf(c){
+        return 'Stock Unlimited #'+c.num+' - '+c.name+'\nMesin W16 + Sirine\nRp3.000 data akun / Rp5.000 room\n'+c.url;
+      }
+      function toast(m){ if(window.showToast) showToast(m,'success'); }
+      function copyText(t,msg){
+        function done(){ toast(msg); }
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(t).then(done).catch(function(){ fallback(); });
+        } else fallback();
+        function fallback(){
+          var ta=document.createElement('textarea'); ta.value=t;
+          ta.style.position='fixed'; ta.style.opacity='0';
+          document.body.appendChild(ta); ta.select();
+          try{ document.execCommand('copy'); done(); }catch(e){}
+          ta.remove();
+        }
+      }
+      var sheet=document.getElementById('shareSheet');
+      function openShare(c){
+        if(!c||!sheet) return; cur=c;
+        document.getElementById('shareSheetImg').src=c.img;
+        document.getElementById('shareSheetImg').alt='Stock Unlimited #'+c.num+' '+c.name;
+        document.getElementById('shareSheetName').textContent='Stock Unlimited #'+c.num+' · '+c.name;
+        document.getElementById('shareSheetLink').textContent=c.url;
+        document.getElementById('shareWa').href='https://wa.me/?text='+encodeURIComponent(textOf(c));
+        sheet.classList.add('active'); document.body.style.overflow='hidden';
+      }
+      function closeShare(){ sheet.classList.remove('active'); document.body.style.overflow=''; }
+      document.getElementById('shareSheetClose').addEventListener('click',closeShare);
+      document.getElementById('shareSheetBackdrop').addEventListener('click',closeShare);
+      document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sheet.classList.contains('active')) closeShare(); });
+      document.getElementById('shareCopy').addEventListener('click',function(){ if(cur) copyText(cur.url,'Link mobil #'+cur.num+' tersalin'); });
+      document.getElementById('shareIg').addEventListener('click',function(){ if(cur) copyText(textOf(cur),'Caption + link tersalin, tempel di Instagram'); });
+      document.getElementById('shareTiktok').addEventListener('click',function(){ if(cur) copyText(textOf(cur),'Caption + link tersalin, tempel di TikTok'); });
+      document.getElementById('shareNative').addEventListener('click',function(){
+        if(!cur) return;
+        if(navigator.share){ navigator.share({title:'Stock Unlimited #'+cur.num+' - '+cur.name,text:textOf(cur),url:cur.url}).catch(function(){}); }
+        else copyText(textOf(cur),'Caption + link tersalin');
+      });
+      function inject(){
+        document.querySelectorAll('.unlimited-card').forEach(function(card){
+          if(card.querySelector('.unlimited-share-btn')) return;
+          var c=carOf(card); if(!c) return;
+          card.id='mobil-'+c.num;
+          var b=document.createElement('button');
+          b.type='button'; b.className='unlimited-share-btn';
+          b.setAttribute('aria-label','Bagikan mobil #'+c.num);
+          b.innerHTML='<i class="fas fa-share-alt" aria-hidden="true"></i> Share';
+          b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openShare(carOf(card)); });
+          var actions=card.querySelector('.unlimited-actions');
+          if(actions) actions.appendChild(b); else card.appendChild(b);
+        });
+      }
+      var lbShare=document.getElementById('unlimitedLbShare');
+      if(lbShare) lbShare.addEventListener('click',function(){
+        var m=(document.getElementById('unlimitedLbCaption').textContent||'').match(/#(\d+)/);
+        if(m) openShare(carOf(cardByNum(m[1])));
+      });
+      var spotShare=document.getElementById('unlimitedSpotShare');
+      if(spotShare) spotShare.addEventListener('click',function(){
+        var num=document.getElementById('unlimitedSpotCart').getAttribute('data-add-cart');
+        if(num) openShare(carOf(cardByNum(num)));
+      });
+      /* Link dibuka langsung ke mobil tersebut: ?mobil=69 / #mobil-69 */
+      function openFromLink(){
+        var q=new URLSearchParams(location.search).get('mobil');
+        var h=(location.hash||'').match(/mobil-(\d+)/);
+        var num=q||(h?h[1]:null); if(!num) return;
+        var card=cardByNum(num); if(!card) return;
+        card.classList.add('shared-target');
+        /* tampilkan kartu walau di halaman pagination lain: saring pencarian nomor */
+        var tries=0;
+        (function reveal(){
+          if(!card.hidden){ card.scrollIntoView({block:'center'}); return; }
+          if(tries++>20) return;
+          var input=document.getElementById('unlimitedSearch');
+          if(input&&input.value!=='#'+num){
+            input.value='#'+num;
+            input.dispatchEvent(new Event('input',{bubbles:true}));
+          }
+          setTimeout(reveal,300);
+        })();
+      }
+      Promise.race([window.__unlimitedAdminCars||Promise.resolve(),new Promise(function(r){setTimeout(r,2500);})])
+        .then(function(){ inject(); setTimeout(openFromLink,600); });
+      window.__unlimitedShare={open:function(num){ openShare(carOf(cardByNum(num))); }};
+    })();
+    </script>
+
     <div class="sec-divider"><hr /></div>
     <section class="sec" aria-label="Kolom komentar">
         <div class="gb-wrap">
@@ -3574,7 +3728,7 @@
   <script src="assets/nav.js?v=2"></script>
 
 <script>
-/* akino-ui-polish v4.9.47: reveal halus saat scroll (transform/opacity saja).
+/* akino-ui-polish v4.9.48: reveal halus saat scroll (transform/opacity saja).
    Elemen hanya disembunyikan sesudah JS jalan + di bawah layar, jadi tanpa
    JS / reduced-motion konten tetap tampil normal. */
 (function(){try{
@@ -3601,6 +3755,6 @@
   }
 }catch(e){}})();
 </script>
-<script src="/notif-stock.js?v=4.9.47" defer></script>
+<script src="/notif-stock.js?v=4.9.48" defer></script>
 </body>
 </html>
