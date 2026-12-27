@@ -23,11 +23,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
-    <link rel="manifest" href="/manifest.json?v=4.9.49" />
+    <link rel="manifest" href="/manifest.json?v=4.9.50" />
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<script src="firebase-init.js?v=4.9.49"></script>
+<script src="firebase-init.js?v=4.9.50"></script>
     <meta name="theme-color" content="#3B82F6" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -2392,13 +2392,13 @@
             }
         }
     </style>
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.49">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.49">
-  <script src="assets/theme-sync.js?v=4.9.49" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.50">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.50">
+  <script src="assets/theme-sync.js?v=4.9.50" defer></script>
 
   <style>
 
-    /* === Akino UI polish v4.9.49 (Kantor Web, 19 Des 2026) ===
+    /* === Akino UI polish v4.9.50 (Kantor Web, 19 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -2667,8 +2667,8 @@
         .unlimited-share-btn{flex:none;min-width:44px;min-height:44px;padding:.5rem .7rem;font-weight:800;font-size:.82rem;border-radius:999px;border:1px solid var(--border-hover);background:transparent;color:var(--fg);font-size:.95rem;cursor:pointer}
         .unlimited-share-btn:active{transform:scale(.96)}
         .unlimited-lb-share,.unlimited-spot-share{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:46px;padding:.6rem 1.05rem;border-radius:999px;border:1px solid var(--border-hover);background:transparent;color:var(--fg);font-weight:800;font-size:.92rem;cursor:pointer}
-        .unlimited-lb-share{width:100%;margin-top:.55rem}
-        .unlimited-spot-share{background:rgba(10,10,18,.55);color:#fff;border-color:rgba(255,255,255,.6)}
+        .unlimited-lb-share{width:44px;height:44px;min-height:44px;padding:0;margin-top:.55rem;font-size:1rem}
+        .unlimited-spot-share{background:rgba(10,10,18,.55);color:#fff;border-color:rgba(255,255,255,.6);width:46px;height:46px;min-height:46px;padding:0;font-size:1rem}
         .unlimited-card.shared-target{outline:3px solid var(--accent);outline-offset:2px}
         .share-sheet{position:fixed;inset:0;z-index:500;display:none;align-items:flex-end;justify-content:center}
         .share-sheet.active{display:flex}
@@ -2697,7 +2697,7 @@
         .unlimited-actions{display:grid!important;grid-template-columns:1fr auto;gap:.35rem;margin:0 .45rem .5rem}
         .unlimited-actions .unlimited-order{grid-column:1/-1;min-height:38px;padding:.42rem .5rem!important;font-size:.82rem!important;border-radius:10px!important;display:flex;align-items:center;justify-content:center;gap:.4rem}
         .unlimited-actions .unlimited-addcart{min-height:36px;padding:.36rem .55rem;font-size:.78rem;border-width:1.5px;border-radius:10px}
-        .unlimited-actions .unlimited-share-btn{min-height:36px;min-width:0;padding:.36rem .65rem;font-size:.78rem;border-radius:10px;display:inline-flex;align-items:center;gap:.35rem}
+        .unlimited-actions .unlimited-share-btn{width:36px;height:36px;min-height:36px;min-width:36px;padding:0;font-size:.9rem;border-radius:10px;display:inline-flex;align-items:center;justify-content:center}
         @media(min-width:700px){.unlimited-votes .unlimited-vote{min-height:36px;font-size:.82rem}.unlimited-actions .unlimited-order{min-height:42px;font-size:.9rem!important}.unlimited-actions .unlimited-addcart,.unlimited-actions .unlimited-share-btn{min-height:40px;font-size:.85rem}.unlimited-price-badge{font-size:.9rem;padding:.4rem}.unlimited-card figcaption{font-size:.95rem}}
         @media(max-width:699px){.unlimited-toolbar{flex-direction:column;gap:.45rem;margin-top:.45rem}.unlimited-search{min-height:44px}.unlimited-brand-btn{min-height:44px;padding:.45rem .85rem;font-size:.88rem}}
     </style>
@@ -2715,7 +2715,7 @@
                             <div class="unlimited-spot-actions">
                                 <a class="unlimited-spot-order" id="unlimitedSpotOrder" href="order.html?service=Stock%20Unlimited%2FTidak%20Terbatas!"><i class="fas fa-shopping-cart" aria-hidden="true"></i> Pesan Mobil Ini</a>
                                 <button type="button" class="unlimited-spot-cart unlimited-addcart" id="unlimitedSpotCart" data-add-cart="" aria-pressed="false"><i class="fas fa-cart-plus" aria-hidden="true"></i> + Keranjang</button>
-                                <span class="unlimited-spot-votes" id="unlimitedSpotVotes"></span><button type="button" class="unlimited-spot-share" id="unlimitedSpotShare"><i class="fas fa-share-alt" aria-hidden="true"></i> Share</button>
+                                <span class="unlimited-spot-votes" id="unlimitedSpotVotes"></span><button type="button" class="unlimited-spot-share" id="unlimitedSpotShare" aria-label="Bagikan mobil ini" title="Bagikan"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg></button>
                             </div>
                         </div>
                     </div>
@@ -2808,7 +2808,7 @@
                 <div class="unlimited-lb-price">Via Data Akun <strong>Rp3.000</strong> &middot; Via Room <strong>Rp5.000</strong></div>
                 <a class="unlimited-lb-order" id="unlimitedLbOrder" href="#"><i class="fas fa-shopping-cart"></i> Pesan</a>
                 <button type="button" class="unlimited-lb-addcart" id="unlimitedLbAddCart"><i class="fas fa-cart-plus"></i> + Keranjang</button>
-                <button type="button" class="unlimited-lb-share" id="unlimitedLbShare"><i class="fas fa-share-alt" aria-hidden="true"></i> Share Mobil Ini</button><div class="unlimited-lb-votes" id="unlimitedLbVotes"></div>
+                <button type="button" class="unlimited-lb-share" id="unlimitedLbShare" aria-label="Bagikan mobil ini" title="Bagikan"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg></button><div class="unlimited-lb-votes" id="unlimitedLbVotes"></div>
             </div>
         </div>
     </div>
@@ -3545,7 +3545,7 @@
           var b=document.createElement('button');
           b.type='button'; b.className='unlimited-share-btn';
           b.setAttribute('aria-label','Bagikan mobil #'+c.num);
-          b.innerHTML='<i class="fas fa-share-alt" aria-hidden="true"></i> Share';
+          b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>'; b.title='Bagikan';
           b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openShare(carOf(card)); });
           var actions=card.querySelector('.unlimited-actions');
           if(actions) actions.appendChild(b); else card.appendChild(b);
@@ -3743,7 +3743,7 @@
   <script src="assets/nav.js?v=2"></script>
 
 <script>
-/* akino-ui-polish v4.9.49: reveal halus saat scroll (transform/opacity saja).
+/* akino-ui-polish v4.9.50: reveal halus saat scroll (transform/opacity saja).
    Elemen hanya disembunyikan sesudah JS jalan + di bawah layar, jadi tanpa
    JS / reduced-motion konten tetap tampil normal. */
 (function(){try{
@@ -3770,6 +3770,6 @@
   }
 }catch(e){}})();
 </script>
-<script src="/notif-stock.js?v=4.9.49" defer></script>
+<script src="/notif-stock.js?v=4.9.50" defer></script>
 </body>
 </html>
