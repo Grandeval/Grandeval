@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Baca manga, manhwa, dan manhua terjemahan Indonesia. Detail, sinopsis, dan chapter.">
   <meta name="twitter:image" content="https://akinoch.my.id/assets/preview/catalog-manga.webp">
   <meta name="description" content="Detail manga, sinopsis, daftar chapter, dan komentar." />
-  <link rel="manifest" href="/manifest.json?v=4.9.54" />
+  <link rel="manifest" href="/manifest.json?v=4.9.55" />
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -34,7 +34,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.54"></script>
+  <script src="firebase-init.js?v=4.9.55"></script>
   <style>
     :root {
       --bg-primary: #0f0f0f;
@@ -893,7 +893,7 @@
       .recommendations .rec-grid { grid-template-columns:repeat(2,1fr); }
     }
   
-    /* === Akino UI polish v4.9.54 (Kantor Web, 24 Des 2026) ===
+    /* === Akino UI polish v4.9.55 (Kantor Web, 24 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     :root{color-scheme:dark}
@@ -935,8 +935,8 @@
       .manga-card:hover{transform:translateY(-4px)}
     }
   </style>
-  <link rel="stylesheet" href="assets/site.css?v=4.9.54">
-  <script src="assets/theme-sync.js?v=4.9.54" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=4.9.55">
+  <script src="assets/theme-sync.js?v=4.9.55" defer></script>
 <style id="manga-pro-20261229">
 /* Manga profesional 29 Des 2026: toolbar katalog, chip filter, cover 18+ buram */
 .mature-cover{filter:blur(18px) saturate(.65);transform:scale(1.1);transition:filter .25s ease,transform .25s ease}
@@ -965,6 +965,125 @@
 .reader-nav-btn{min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--border-color,var(--border,#333));background:var(--bg-card,#17171f);color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:.45rem .7rem}
 .reader-nav-btn:disabled{opacity:.4;cursor:default}
 @media(max-width:900px){.catalog-form{grid-template-columns:1fr 1fr}.catalog-form .wide{grid-column:1/-1}.catalog-form button{grid-column:1/-1}}
+</style>
+<style id="manga-minimalis-20261229">
+/* Minimalis 29 Des 2026 (Bos): pill/chip kecil rapat ala situs manga lain, area ketuk tetap 36-40px */
+.nav-actions{gap:.35rem!important}
+.nav-actions .theme-btn,.theme-toggle{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;border-radius:999px!important}
+.nav-actions .search-toggle,.nav-actions .auth-btn,.mature-toggle-btn{min-height:36px!important;padding:.3rem .65rem!important;border-radius:999px!important;font-size:.75rem!important}
+.hamburger{min-width:36px!important;min-height:36px!important}
+.ak-notif-bar{padding:.3rem .6rem!important;font-size:.68rem!important;gap:.4rem!important}
+.ak-notif-bar button{min-height:32px!important;padding:.25rem .7rem!important;font-size:.72rem!important}
+.origin-tabs{gap:.35rem!important;margin:.6rem 0 .15rem!important}
+.origin-tabs button{min-height:34px!important;padding:.3rem .8rem!important;font-size:.8rem!important;font-weight:600!important}
+.origin-note{font-size:.72rem!important}
+.hero-slider .slide .content .actions{gap:.4rem!important}
+.hero-slider .slide .content .actions .btn-read,.hero-slider .slide .content .actions .btn-bookmark{min-height:34px!important;padding:.35rem .85rem!important;border-radius:999px!important;font-size:.78rem!important;display:inline-flex!important;align-items:center!important}
+.catalog-toolbar{margin:.6rem 0 .4rem!important;padding:.65rem .75rem!important;border-radius:14px!important}
+.catalog-toolbar h2{font-size:.85rem!important;margin:0 0 .15rem!important}
+.catalog-toolbar p{font-size:.72rem!important;margin:0 0 .55rem!important}
+.catalog-form{gap:.45rem!important}
+.catalog-form label{gap:.2rem!important;font-size:.7rem!important}
+.catalog-form input,.catalog-form select{min-height:38px!important;border-radius:999px!important;padding:.35rem .75rem!important;font-size:.8rem!important}
+.catalog-form button{min-height:38px!important;border-radius:999px!important;padding:.35rem 1rem!important;font-size:.8rem!important;font-weight:700!important}
+.catalog-quick{gap:.35rem!important;margin-top:.55rem!important}
+.catalog-quick a{min-height:30px!important;padding:.22rem .65rem!important;font-size:.72rem!important;font-weight:600!important}
+.search-bar{gap:.4rem!important}
+.search-bar input,.search-input-wrap input{min-height:38px!important;border-radius:999px!important;padding:.35rem .8rem!important;font-size:.82rem!important}
+.btn-search,.btn-reset-search{min-height:38px!important;border-radius:999px!important;padding:.35rem .9rem!important;font-size:.8rem!important}
+.filter-bar{padding:.6rem .7rem!important;gap:.45rem!important;border-radius:14px!important}
+.filter-bar label{gap:.2rem!important;font-size:.65rem!important;flex:1 1 120px!important}
+.filter-bar label select,.filter-bar select{min-height:38px!important;border-radius:999px!important;padding:.35rem .7rem!important;font-size:.8rem!important}
+.filter-bar .btn-filter,.filter-bar .btn-reset{min-height:36px!important;border-radius:999px!important;padding:.3rem .9rem!important;font-size:.78rem!important;align-self:end!important}
+.active-chips{gap:.35rem!important;margin:.3rem 0 .6rem!important}
+.active-chip{min-height:28px!important;padding:.15rem .3rem .15rem .65rem!important;font-size:.72rem!important}
+.active-chip button{width:20px!important;height:20px!important;font-size:.72rem!important}
+.result-count{font-size:.78rem!important;margin:.5rem 0 .3rem!important}
+.back-link,.back-btn{min-height:34px!important;padding:.3rem .75rem!important;border-radius:999px!important;font-size:.78rem!important;display:inline-flex!important;align-items:center!important}
+.manga-card .read-btn{min-height:32px!important;padding:.25rem .8rem!important;border-radius:999px!important;font-size:.75rem!important}
+.load-more-btn,.retry-btn,.empty-state button{min-height:38px!important;padding:.4rem 1.1rem!important;border-radius:999px!important;font-size:.8rem!important;font-weight:700!important}
+.pagination{gap:.35rem!important}
+.pagination button,.page-numbers button{min-height:34px!important;min-width:34px!important;padding:.3rem .65rem!important;border-radius:999px!important;font-size:.78rem!important}
+.detail-main .info-wrap .genre-tags{gap:.35rem!important}
+.detail-main .info-wrap .genre-tags .tag{min-height:28px!important;padding:.2rem .65rem!important;border-radius:999px!important;font-size:.72rem!important;display:inline-flex!important;align-items:center!important}
+.btn.btn-primary,#bookmarkBtn{min-height:36px!important;padding:.35rem 1rem!important;border-radius:999px!important;font-size:.8rem!important;font-weight:700!important}
+.lang-tabs{gap:.35rem!important}
+.lang-tabs .tab{min-height:32px!important;padding:.28rem .8rem!important;border-radius:999px!important;font-size:.78rem!important}
+.ch-item{padding:.5rem .7rem!important;border-radius:12px!important}
+.ch-item .ch-read{min-height:30px!important;padding:.22rem .7rem!important;border-radius:999px!important;font-size:.72rem!important}
+.reader-header{gap:.4rem!important;padding:.45rem .6rem!important;border-radius:14px!important;transition:opacity .25s ease,transform .25s ease}
+.reader-header.controls-hidden{opacity:0;pointer-events:none;transform:translateY(-6px)}
+.reader-header .title{font-size:.82rem!important}
+.reader-nav-btn{min-height:34px!important;min-width:34px!important;border-radius:999px!important;padding:.28rem .7rem!important;font-size:.78rem!important;font-weight:600!important}
+.reader-header select,#chapterSelect{min-height:34px!important;border-radius:999px!important;padding:.28rem .6rem!important;font-size:.78rem!important}
+.mode-toggle button{min-width:34px!important;min-height:34px!important;border-radius:999px!important;padding:.28rem .5rem!important}
+.comment-form input{min-height:38px!important;border-radius:999px!important;padding:.35rem .8rem!important;font-size:.82rem!important}
+.btn-submit-comment{min-height:38px!important;border-radius:999px!important;padding:.35rem .9rem!important;font-size:.8rem!important}
+.modal-18plus .modal-actions{gap:.45rem!important}
+.modal-18plus .modal-actions .btn-confirm,.modal-18plus .modal-actions .btn-cancel{min-height:38px!important;border-radius:999px!important;padding:.4rem 1rem!important;font-size:.82rem!important;width:auto!important;flex:1!important}
+.scroll-top-btn{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;border-radius:999px!important}
+.bottom-nav .nav-item{font-size:.68rem!important;padding:.35rem .2rem!important}
+@media(max-width:900px){.catalog-form button{grid-column:auto!important;justify-self:start!important}}
+@media(max-width:640px){.catalog-toolbar p{display:none!important}.filter-bar label{flex:1 1 42%!important}.filter-bar .btn-filter,.filter-bar .btn-reset{flex:1!important}}
+@media (prefers-reduced-motion:reduce){.reader-header{transition:none}}
+/* Patokan Komiku: katalog rapat, peringkat, detail ringkas, reader full-width */
+.section-header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:.5rem!important;margin:0 0 .55rem!important}
+.section-header h2{font-size:.95rem!important;margin:0!important}
+.update-badge{font-size:.65rem!important;padding:.15rem .5rem!important;border-radius:999px!important;white-space:nowrap!important}
+.section-footer{margin-top:.5rem!important;text-align:right!important}
+.section-footer .view-all,.view-all{min-height:30px!important;padding:.25rem .7rem!important;border-radius:999px!important;font-size:.72rem!important;display:inline-flex!important;align-items:center!important;gap:.3rem!important}
+.manga-grid{gap:.6rem!important}
+.manga-card{border-radius:10px!important}
+.manga-card .info{padding:.45rem .5rem .55rem!important}
+.manga-card .info h4{font-size:.74rem!important;line-height:1.3!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important;min-height:1.95em!important;margin:0 0 .3rem!important}
+.manga-card .info .meta{gap:.25rem!important}
+.manga-card .info .meta .badge{font-size:.58rem!important;padding:.12rem .4rem!important;border-radius:999px!important}
+.manga-card .rank{width:20px!important;height:20px!important;font-size:.6rem!important;top:5px!important;left:5px!important;border-radius:999px!important}
+.latest-list{display:flex!important;flex-direction:column!important;gap:.35rem!important}
+.latest-item{padding:.45rem .55rem!important;border-radius:10px!important;gap:.6rem!important}
+.latest-item .thumb{width:42px!important;height:56px!important;flex:0 0 42px!important;border-radius:6px!important;overflow:hidden!important}
+.latest-item .detail h4{font-size:.8rem!important;margin:0 0 .2rem!important;display:-webkit-box!important;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden!important}
+.latest-item .detail .meta,.latest-item .update-time{font-size:.68rem!important}
+.sidebar .widget{padding:.7rem .8rem!important;border-radius:12px!important;margin-bottom:.6rem!important}
+.sidebar .widget h4{font-size:.85rem!important;margin:0 0 .5rem!important}
+.sidebar .widget .item{padding:.4rem 0!important;gap:.55rem!important}
+.sidebar .widget .item img{width:36px!important;height:48px!important;border-radius:5px!important;object-fit:cover!important}
+.sidebar .widget .item .info .title{font-size:.76rem!important}
+.sidebar .widget .item .info .sub{font-size:.66rem!important}
+.genre-grid{gap:.4rem!important}
+.genre-grid a,.genre-grid button{min-height:32px!important;padding:.3rem .6rem!important;border-radius:999px!important;font-size:.74rem!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.search-bar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important}
+.search-input-wrap{flex:1!important;min-width:0!important}
+.btn-search,.btn-reset-search{flex:0 0 auto!important}
+.filter-bar .btn-filter,.filter-bar .btn-reset{flex:0 0 auto!important}
+.detail-main{display:flex!important;gap:.9rem!important;align-items:flex-start!important}
+.detail-main .cover-wrap{flex:0 0 150px!important;width:150px!important;border-radius:10px!important;overflow:hidden!important}
+.detail-main .info-wrap{min-width:0!important}
+.detail-main .info-wrap h2{font-size:1.25rem!important;line-height:1.25!important;margin:0 0 .25rem!important}
+.detail-main .info-wrap .alt-title{font-size:.78rem!important;margin-bottom:.45rem!important}
+.detail-main .info-wrap .detail-meta{display:flex!important;flex-wrap:wrap!important;gap:.3rem .8rem!important;font-size:.76rem!important;margin-bottom:.5rem!important}
+.detail-main .info-wrap .desc{font-size:.82rem!important;line-height:1.55!important;display:-webkit-box!important;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden!important}
+.detail-main .actions{display:flex!important;flex-wrap:wrap!important;gap:.4rem!important;margin-top:.6rem!important}
+.chapter-quick-btn{min-height:36px;padding:.35rem .9rem;border-radius:999px;border:1px solid var(--border-color,var(--border,#333));background:var(--bg-card,#17171f);color:inherit;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.reader-images{gap:0!important}
+.reader-images img{width:100%!important;display:block!important;border-radius:0!important;margin:0 auto!important}
+.reader-header .left,.reader-header .right{display:flex!important;align-items:center!important;gap:.35rem!important;min-width:0!important}
+.reader-header .right{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important}
+.reader-header .right::-webkit-scrollbar{display:none!important}
+.reader-header .title{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:38vw!important}
+#chapterSelect{max-width:132px!important}
+.reader-end{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;align-items:center;padding:.9rem .6rem;text-align:center}
+.reader-end p{flex:1 1 100%;margin:0 0 .2rem;font-size:.8rem;color:var(--fg-secondary)}
+.reader-end button{min-height:36px;padding:.35rem .95rem;border-radius:999px;border:1px solid var(--border-color,var(--border,#333));background:var(--bg-card,#17171f);color:inherit;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+@media(max-width:640px){
+ .manga-grid{grid-template-columns:repeat(3,1fr)!important;gap:.5rem!important}
+ .detail-main .cover-wrap{flex-basis:104px!important;width:104px!important}
+ .detail-main .info-wrap h2{font-size:1.02rem!important}
+ .detail-main .info-wrap .desc{-webkit-line-clamp:5!important}
+ .filter-bar .btn-filter,.filter-bar .btn-reset{flex:1!important}
+ .reader-header .title{max-width:30vw!important}
+}
+
 </style>
 </head>
 <body>
@@ -2033,10 +2152,10 @@
     });
   }
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.54" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.55" defer></script>
 
 <script>
-/* akino-ui-polish v4.9.54: reveal halus saat scroll (transform/opacity saja). */
+/* akino-ui-polish v4.9.55: reveal halus saat scroll (transform/opacity saja). */
 (function(){try{
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!('IntersectionObserver' in window))return;
@@ -2053,6 +2172,11 @@
   });
 }catch(e){}})();
 </script>
-<script src="/notif-stock.js?v=4.9.54" defer></script>
+<script src="/notif-stock.js?v=4.9.55" defer></script>
+<script id="detail-komiku-20261229">
+/* Tombol Chapter Awal + Terbaru ala patokan, memakai daftar chapter existing */
+(function(){function add(){var list=document.getElementById('chapterList');var act=document.querySelector('.detail-main .actions');if(!list||!act||act.querySelector('.chapter-quick-btn'))return;var btns=list.querySelectorAll('.ch-read');if(!btns.length)return;[['Chapter Awal',btns[btns.length-1]],['Chapter Terbaru',btns[0]]].forEach(function(x){var b=document.createElement('button');b.type='button';b.className='chapter-quick-btn';b.textContent=x[0];b.addEventListener('click',function(){x[1].click();});act.appendChild(b);});}
+var obs=new MutationObserver(add);obs.observe(document.body,{childList:true,subtree:true});add();})();
+</script>
 </body>
 </html>
