@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Baca chapter manga dengan nyaman.">
   <meta name="twitter:image" content="https://akinoch.my.id/assets/preview/catalog-manga.webp">
   <meta name="description" content="Baca chapter manga dengan nyaman." />
-  <link rel="manifest" href="/manifest.json?v=4.9.55" />
+  <link rel="manifest" href="/manifest.json?v=4.9.56" />
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -34,7 +34,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.55"></script>
+  <script src="firebase-init.js?v=4.9.56"></script>
   <style>
     :root {
       --bg-primary: #0a0a0f;
@@ -992,12 +992,12 @@
       .reader-images.page .click-area .half .hint { font-size:0.55rem; padding:0.2rem 0.5rem; }
     }
   
-    /* akino-color-scheme v4.9.55: picker dropdown native ikut tema gelap */
+    /* akino-color-scheme v4.9.56: picker dropdown native ikut tema gelap */
     :root{color-scheme:dark}
     body.light,[data-theme="light"],.light-theme{color-scheme:light}
     select{min-height:44px}
   
-    /* === Akino UI polish v4.9.55 (Kantor Web, 25 Des 2026) ===
+    /* === Akino UI polish v4.9.56 (Kantor Web, 25 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     :root{color-scheme:dark}
@@ -1046,8 +1046,8 @@
       .back-btn:hover,.btn-submit-comment:hover{transform:translateY(-1px);filter:brightness(1.06)}
     }
   </style>
-  <link rel="stylesheet" href="assets/site.css?v=4.9.55">
-  <script src="assets/theme-sync.js?v=4.9.55" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=4.9.56">
+  <script src="assets/theme-sync.js?v=4.9.56" defer></script>
 <style id="manga-pro-20261229">
 /* Manga profesional 29 Des 2026: toolbar katalog, chip filter, cover 18+ buram */
 .mature-cover{filter:blur(18px) saturate(.65);transform:scale(1.1);transition:filter .25s ease,transform .25s ease}
@@ -1197,6 +1197,27 @@
 }
 
 </style>
+<style id="reader-bertahap-20261229">
+/* Muat bertahap hemat data: placeholder stabil, indikator pill kecil */
+.page-slot{position:relative;width:100%;margin:0 auto;background:var(--bg-card,#14141c);aspect-ratio:var(--slot-ratio,2/3);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.page-slot img{width:100%;height:auto;display:block}
+.page-slot.loaded{aspect-ratio:auto;background:transparent}
+.page-slot .slot-label{position:absolute;inset:0;display:flex;flex-direction:column;gap:.45rem;align-items:center;justify-content:center;color:var(--fg-secondary,#9a9aad);font-size:.78rem;text-align:center;padding:1rem}
+.page-slot.loaded .slot-label{display:none}
+.page-slot .slot-label .slot-num{font-weight:700;font-size:.85rem}
+.page-slot .slot-retry{min-height:34px;padding:.3rem .85rem;border-radius:999px;border:1px solid var(--border-color,var(--border,#333));background:var(--bg-card,#17171f);color:inherit;font:inherit;font-size:.76rem;font-weight:700;cursor:pointer}
+.load-progress{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:.45rem;padding:.32rem .45rem .32rem .8rem;border-radius:999px;background:rgba(18,18,26,.88);color:#fff;font-size:.74rem;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+.load-progress button{min-height:30px;padding:.22rem .7rem;border-radius:999px;border:0;background:var(--accent,#ffdd57);color:#17130a;font:inherit;font-size:.72rem;font-weight:700;cursor:pointer}
+.load-progress[hidden]{display:none!important}
+#loadModeBtn{min-height:34px;border-radius:999px;padding:.28rem .7rem;font-size:.74rem;font-weight:700;white-space:nowrap}
+#loadModeBtn[aria-pressed="true"]{background:var(--accent,#ffdd57);color:#17130a;border-color:transparent}
+@media (prefers-reduced-motion:reduce){.load-progress{backdrop-filter:none}}
+.load-progress{white-space:nowrap;max-width:calc(100vw - 24px)}
+.load-progress button{white-space:nowrap}
+#loadModeBtn{flex:0 0 auto}
+.reader-header .right{flex-wrap:wrap!important;overflow:visible!important;justify-content:flex-end}
+@media(max-width:640px){.reader-header{align-items:flex-start}.reader-header .title{max-width:44vw!important}.load-progress{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+</style>
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Baca Chapter Manga – Akino Store</h1>
@@ -1243,6 +1264,7 @@
         <div class="right">
           <button type="button" class="reader-nav-btn" id="prevChapterBtn" aria-label="Chapter sebelumnya">‹ Prev</button>
           <button type="button" class="reader-nav-btn" id="nextChapterBtn" aria-label="Chapter berikutnya">Next ›</button>
+          <button type="button" class="reader-nav-btn" id="loadModeBtn" aria-pressed="true" title="Hemat Data: gambar dimuat bertahap kualitas ringan. Ketuk untuk Semua Sekaligus.">Hemat Data</button>
           <div class="mode-toggle" id="modeToggle">
             <button class="active" data-mode="scroll"><i class="fas fa-align-justify"></i></button>
             <button data-mode="page"><i class="fas fa-square"></i></button>
@@ -1252,6 +1274,7 @@
       </div>
 
       <div class="reader-images scroll" id="readerImages"></div>
+      <div class="load-progress" id="loadProgress" hidden><span id="loadProgressText">0/0 termuat</span><button type="button" id="loadNextBtn">Muat berikutnya</button></div>
 
       <div class="comment-section" id="commentSection">
         <h3>
@@ -1406,6 +1429,12 @@
     let currentLang = null;
     let currentChapterNum = 0;
     let currentMangaTitle = 'Manga';
+    // Muat bertahap hemat data (Bos 29 Des 2026): default 'hemat' = 3 gambar
+    // pertama lalu berurutan saat mendekati layar; 'semua' = semua sekaligus.
+    let loadMode = 'hemat';
+    try { if (localStorage.getItem('akino-reader-load-mode') === 'semua') loadMode = 'semua'; } catch (e) {}
+    let slotObserver = null;
+    let loadQueueState = null;
 
     function showToast(msg, icon = 'fa-check-circle') {
       const toast = document.createElement('div');
@@ -1718,8 +1747,112 @@
       else { showToast('Tidak ada chapter berikutnya.', 'fa-info-circle'); }
     }
 
+    function updateLoadProgress() {
+      const bar = $('loadProgress');
+      if (!bar) return;
+      const st = loadQueueState;
+      if (!st || currentMode !== 'scroll' || !pageUrls.length) { bar.hidden = true; return; }
+      $('loadProgressText').textContent = `${st.loaded}/${pageUrls.length} termuat`;
+      $('loadNextBtn').style.display = st.loaded >= pageUrls.length ? 'none' : '';
+      bar.hidden = false;
+    }
+
+    function stopSlotObserver() {
+      if (slotObserver) { slotObserver.disconnect(); slotObserver = null; }
+    }
+
+    // Antrean berurutan: satu gambar dimuat sampai selesai, baru berikutnya.
+    // desired = indeks tertinggi yang boleh dimuat (posisi baca + 2 di depan).
+    function pumpLoadQueue() {
+      const st = loadQueueState;
+      if (!st || st.busy) return;
+      const idx = st.slots.findIndex((slot, i) => i <= st.desired && slot.dataset.state === 'waiting');
+      if (idx === -1) { updateLoadProgress(); return; }
+      const slot = st.slots[idx];
+      const img = slot.querySelector('img');
+      st.busy = true;
+      slot.dataset.state = 'loading';
+      slot.querySelector('.slot-status').textContent = 'Memuat…';
+      img.onload = () => {
+        slot.dataset.state = 'loaded';
+        slot.classList.add('loaded');
+        st.loaded++;
+        st.busy = false;
+        // Samakan tinggi placeholder sisa dengan rasio gambar nyata agar scroll tidak loncat.
+        if (img.naturalWidth && img.naturalHeight) {
+          readerImages.style.setProperty('--slot-ratio', `${img.naturalWidth}/${img.naturalHeight}`);
+        }
+        updateLoadProgress();
+        pumpLoadQueue();
+      };
+      img.onerror = () => {
+        slot.dataset.state = 'error';
+        st.busy = false;
+        slot.querySelector('.slot-status').textContent = 'Gagal dimuat. Periksa data lalu coba lagi.';
+        slot.querySelector('.slot-retry').hidden = false;
+        updateLoadProgress();
+        pumpLoadQueue();
+      };
+      img.src = pageUrls[idx];
+    }
+
+    function renderScrollSlots() {
+      stopSlotObserver();
+      const fragment = document.createDocumentFragment();
+      const slots = pageUrls.map((url, i) => {
+        const slot = document.createElement('div');
+        slot.className = 'page-slot';
+        slot.dataset.index = i;
+        slot.dataset.state = 'waiting';
+        const img = document.createElement('img');
+        img.alt = `Halaman ${i + 1}`;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        if (i === 0) img.fetchPriority = 'high'; else img.fetchPriority = 'low';
+        const label = document.createElement('div');
+        label.className = 'slot-label';
+        label.innerHTML = `<span class="slot-num">Halaman ${i + 1} / ${pageUrls.length}</span><span class="slot-status">Menunggu giliran muat</span>`;
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'slot-retry';
+        retry.textContent = 'Coba lagi';
+        retry.hidden = true;
+        retry.addEventListener('click', (e) => {
+          e.stopPropagation();
+          retry.hidden = true;
+          slot.dataset.state = 'waiting';
+          if (loadQueueState) loadQueueState.desired = Math.max(loadQueueState.desired, i);
+          pumpLoadQueue();
+        });
+        label.appendChild(retry);
+        slot.appendChild(img);
+        slot.appendChild(label);
+        fragment.appendChild(slot);
+        return slot;
+      });
+      readerImages.appendChild(fragment);
+      loadQueueState = { slots, loaded: 0, busy: false, desired: loadMode === 'semua' ? pageUrls.length - 1 : Math.min(2, pageUrls.length - 1) };
+      if (loadMode === 'hemat' && 'IntersectionObserver' in window) {
+        slotObserver = new IntersectionObserver((entries) => {
+          entries.forEach(en => {
+            if (!en.isIntersecting) return;
+            const i = parseInt(en.target.dataset.index, 10);
+            // Muat 1 gambar di depan posisi yang terlihat, tetap berurutan satu-satu.
+            loadQueueState.desired = Math.max(loadQueueState.desired, Math.min(i + 1, pageUrls.length - 1));
+          });
+          pumpLoadQueue();
+        }, { rootMargin: '300px 0px' });
+        slots.forEach(slot => slotObserver.observe(slot));
+      }
+      updateLoadProgress();
+      pumpLoadQueue();
+    }
+
     function renderImages(mode) {
       const isPage = (mode === 'page');
+      stopSlotObserver();
+      loadQueueState = null;
+      updateLoadProgress();
       readerImages.innerHTML = '';
       const nextChapter = findNextChapter(currentChapterId, currentLang);
 
@@ -1790,21 +1923,11 @@
         readerImages._nextBtn = nextBtn;
         readerImages._prevBtn = prevPageBtn;
         readerImages._nextPageBtn = nextPageBtn;
+        preloadPageNeighbours();
 
       } else {
         readerImages.className = 'reader-images scroll';
-        const fragment = document.createDocumentFragment();
-        pageUrls.forEach(url => {
-          const img = document.createElement('img');
-          img.src = url;
-          img.alt = 'Halaman';
-          img.loading = 'lazy';
-          img.onerror = function() {
-            this.src = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 600%22%3E%3Crect width=%22400%22 height=%22600%22 fill=%22%23222%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23555%22 font-size=%2220%22%3EGagal%20load%3C/text%3E%3C/svg%3E';
-          };
-          fragment.appendChild(img);
-        });
-        readerImages.appendChild(fragment);
+        renderScrollSlots();
         const scrollFooter = document.createElement('div');
         scrollFooter.className = 'scroll-footer';
         const progressText = document.createElement('span');
@@ -1856,6 +1979,12 @@
       }
     }
 
+    function preloadPageNeighbours() {
+      if (currentMode !== 'page') return;
+      const targets = loadMode === 'semua' ? pageUrls : pageUrls.slice(currentPageIndex, currentPageIndex + 2);
+      targets.forEach(u => { const pre = new Image(); pre.decoding = 'async'; pre.src = u; });
+    }
+
     function goPage(direction) {
       const newIndex = currentPageIndex + direction;
       if (newIndex < 0 || newIndex >= pageUrls.length) return;
@@ -1863,6 +1992,7 @@
       if (currentMode === 'page') {
         const img = readerImages.querySelector('.page-wrapper img');
         if (img) img.src = pageUrls[currentPageIndex] || '';
+        preloadPageNeighbours();
         updatePageFooter();
       } else {
         renderImages(currentMode);
@@ -1985,7 +2115,9 @@
         const serverData = await apiFetch(`/at-home/server/${chapterId}`);
         const baseUrl = serverData.baseUrl;
         const chapterHash = serverData.chapter.hash;
-        const pages = serverData.chapter.data || [];
+        const saverPages = serverData.chapter.dataSaver || [];
+        const pages = saverPages.length ? saverPages : (serverData.chapter.data || []);
+        const quality = saverPages.length ? 'data-saver' : 'data';
 
         if (!pages.length) {
           readerImages.innerHTML = `<p style="color:var(--fg-secondary);text-align:center;padding:2rem 0;">Chapter ini tidak memiliki halaman.</p>`;
@@ -1994,7 +2126,7 @@
           return;
         }
 
-        pageUrls = pages.map(p => `${WORKER_URL}/proxy-image?url=${encodeURIComponent(`${baseUrl}/data/${chapterHash}/${p}`)}`);
+        pageUrls = pages.map(p => `${WORKER_URL}/proxy-image?url=${encodeURIComponent(`${baseUrl}/${quality}/${chapterHash}/${p}`)}`);
 
         currentPageIndex = 0;
         renderImages(currentMode);
@@ -2046,6 +2178,28 @@
       currentMode = btn.dataset.mode;
       currentPageIndex = 0;
       renderImages(currentMode);
+    });
+
+    const loadModeBtn = $('loadModeBtn');
+    function paintLoadModeBtn() {
+      if (!loadModeBtn) return;
+      loadModeBtn.textContent = loadMode === 'hemat' ? 'Hemat Data' : 'Semua Sekaligus';
+      loadModeBtn.setAttribute('aria-pressed', loadMode === 'hemat' ? 'true' : 'false');
+    }
+    paintLoadModeBtn();
+    if (loadModeBtn) loadModeBtn.addEventListener('click', () => {
+      loadMode = loadMode === 'hemat' ? 'semua' : 'hemat';
+      try { localStorage.setItem('akino-reader-load-mode', loadMode); } catch (e) {}
+      paintLoadModeBtn();
+      if (pageUrls.length) renderImages(currentMode);
+      showToast(loadMode === 'hemat' ? 'Hemat Data: gambar dimuat bertahap.' : 'Semua gambar dimuat sekaligus.', 'fa-image');
+    });
+    const loadNextBtn = $('loadNextBtn');
+    if (loadNextBtn) loadNextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!loadQueueState) return;
+      loadQueueState.desired = Math.min(loadQueueState.desired + 3, pageUrls.length - 1);
+      pumpLoadQueue();
     });
 
     function toggleFullView() {
@@ -2324,10 +2478,10 @@
     });
   }
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.55" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.56" defer></script>
 
 <script>
-/* akino-ui-polish v4.9.55: reveal halus saat scroll (transform/opacity saja). */
+/* akino-ui-polish v4.9.56: reveal halus saat scroll (transform/opacity saja). */
 (function(){try{
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!('IntersectionObserver' in window))return;
@@ -2344,7 +2498,7 @@
   });
 }catch(e){}})();
 </script>
-<script src="/notif-stock.js?v=4.9.55" defer></script>
+<script src="/notif-stock.js?v=4.9.56" defer></script>
 <script id="reader-minimalis-20261229">
 /* Ketuk area gambar reader: sembunyi/tampil kontrol (mode scroll saja, mode page punya navigasi sendiri) */
 (function(){var img=document.getElementById('readerImages'),head=document.getElementById('readerHeader');if(!img||!head)return;img.addEventListener('click',function(e){if(img.classList.contains('page'))return;if(e.target.closest('a,button,select'))return;head.classList.toggle('controls-hidden');});})();
