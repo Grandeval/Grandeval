@@ -19,8 +19,8 @@
   <meta name="twitter:description" content="Ribuan judul manga, manhwa, dan manhua terjemahan Indonesia &amp; Inggris. Baca gratis, bookmark, dan komentar.">
   <meta name="twitter:image" content="https://akinoch.my.id/assets/preview/catalog-manga.webp">
   <meta name="description" content="Baca manga, manhwa, dan manhua terjemahan Indonesia. Ribuan judul gratis dengan bookmark dan komentar." />
-  <link rel="manifest" href="/manifest.json?v=4.9.57" />
-  <meta name="theme-color" content="#3B82F6" />
+  <link rel="manifest" href="/manifest.json?v=4.9.58" />
+  <meta name="theme-color" content="#14120f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" href="https://res.cloudinary.com/d39mdjct/image/upload/w_180,h_180,c_fit/v1783493763/apk_pgxcmo.png" />
@@ -35,7 +35,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.57"></script>
+  <script src="firebase-init.js?v=4.9.58"></script>
   <style>
     :root {
       --bg-primary: #0f0f0f;
@@ -48,8 +48,8 @@
       --fg: var(--fg-primary);
       --muted: var(--fg-secondary);
       --fg-muted: #6b6b6b;
-      --accent: #3B82F6;
-      --accent-hover: #2563eb;
+      --accent: #ff6a2b;
+      --accent-hover: #e85a1e;
       --accent-dim: rgba(59,130,246,0.15);
       --border-color: rgba(255,255,255,0.06);
       --shadow: 0 8px 32px rgba(0,0,0,0.5);
@@ -906,7 +906,7 @@
       background: var(--accent);
       color: #fff;
       border: none;
-      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+      box-shadow: 0 4px 16px rgba(255, 106, 43, 0.4);
       font-size: 1.4rem;
       display: flex;
       align-items: center;
@@ -1090,7 +1090,7 @@
       .latest-item .detail h4 { font-size:0.65rem; }
     }
   
-    /* === Akino UI polish v4.9.57 (Kantor Web, 21 Des 2026) ===
+    /* === Akino UI polish v4.9.58 (Kantor Web, 21 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -1098,8 +1098,8 @@
     h1,h2,h3{line-height:1.18;text-wrap:balance}
     p{text-wrap:pretty}
     img{max-width:100%}
-    ::selection{background:#ffdd57;color:#14141f}
-    :focus-visible{outline:2px solid #ffdd57;outline-offset:2px;border-radius:6px}
+    ::selection{background:#ff6a2b;color:#14141f}
+    :focus-visible{outline:2px solid #ff6a2b;outline-offset:2px;border-radius:6px}
     .navbar .nav-links a,.navbar .nav-menu a,.navbar nav a{min-height:44px;display:inline-flex;align-items:center}
     .navbar .nav-brand,.navbar .logo{min-height:44px;display:inline-flex;align-items:center}
     .theme-toggle,.theme-btn{width:44px;height:44px;min-width:44px}
@@ -1136,9 +1136,9 @@
     }
   .origin-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0 .25rem}.origin-tabs button{min-height:44px;padding:.55rem 1rem;border-radius:999px;border:1px solid var(--border,#333);background:var(--bg-card,#17171f);color:inherit;font:inherit;font-weight:700;cursor:pointer}.origin-tabs button[aria-selected="true"]{background:var(--accent,#e10600);border-color:transparent;color:#fff}.origin-note{font-size:.8rem;color:var(--fg-secondary);margin:.35rem 0 0}
 </style>
-  <link rel="stylesheet" href="assets/site.css?v=4.9.57">
-  <script src="assets/theme-sync.js?v=4.9.57" defer></script>
-  <!-- v4.9.57 overrides: blok ini SETELAH semua <link> CSS agar menang atas assets/site.css -->
+  <link rel="stylesheet" href="assets/site.css?v=4.9.58">
+  <script src="assets/theme-sync.js?v=4.9.58" defer></script>
+  <!-- v4.9.58 overrides: blok ini SETELAH semua <link> CSS agar menang atas assets/site.css -->
   <style>
     :root { --fg: var(--fg-primary); --muted: var(--fg-secondary); }
     body.light-theme { --fg: #121212; --muted: #555555; }
@@ -1146,7 +1146,7 @@
     /* P1-13: navbar opaque (solid, bukan rgba + blur) */
     .navbar { background: var(--bg-secondary) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
     .bottom-nav { background: var(--bg-secondary) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-    /* P1-14: teks di atas aksen kuning harus GELAP di tema dark (aksen efektif #FFDD57);
+    /* P1-14: teks di atas aksen kuning harus GELAP di tema dark (aksen efektif #ff6a2b);
        tema light dibiarkan putih (aksen #9A6700 kontrasnya cukup) */
     body:not(.light-theme) .manga-card .rank,
     body:not(.light-theme) .hero-slider .slide .content .badge,
@@ -1204,7 +1204,7 @@
       .manga-card .read-btn { opacity: 1; transform: none; }
     }
   
-    /* === Akino UI polish v4.9.57 (Kantor Web, 26 Des 2026) manga ===
+    /* === Akino UI polish v4.9.58 (Kantor Web, 26 Des 2026) manga ===
        Audit HP390/PC1280: retry 25px, view-all 40px, label bottom-nav
        8,8px, meta kartu HP 8px. Nav atas HP tetap 40px agar tidak overflow. */
     .retry-btn{min-height:44px;padding:.6rem 1.3rem;display:inline-flex;align-items:center;justify-content:center}
@@ -1366,7 +1366,9 @@
 }
 
 </style>
-  <link rel="stylesheet" href="assets/manga-dropdown.css?v=4.9.57">
+  <link rel="stylesheet" href="assets/manga-dropdown.css?v=4.9.58">
+<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.58">
+<script src="assets/akino-motion.js?v=4.9.58" defer></script>
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Manga – Baca Manga Bahasa Indonesia di Akino Store</h1>
@@ -2632,7 +2634,8 @@
         const coverSrc = cover || COVER_PLACEHOLDER;
         const saved = isBookmarked(manga.id);
 
-        const card = document.createElement('article');
+        const card = document.createElement('a');
+        card.href = `detail.html?id=${encodeURIComponent(manga.id)}`;
         card.className = 'manga-card' + (saved ? ' bookmarked' : '');
         card.dataset.mangaId = manga.id;
         card.dataset.contentRating = contentRating;
@@ -2662,18 +2665,10 @@
               ${isMature ? `<span class="badge badge-18plus"><i class="fas fa-lock" style="font-size:0.4rem;margin-right:0.1rem;"></i> 18+</span>` : ''}
             </div>
           </div>
-          <button class="read-btn" data-id="${escapeHtml(manga.id)}">Baca</button>
+          <span class="read-btn" data-id="${escapeHtml(manga.id)}">Baca</span>
         `;
         card.addEventListener('click', function (e) {
-          if (e.target.classList.contains('read-btn')) return;
-          openManga(manga);
-        });
-        card.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openManga(manga); }
-        });
-        card.querySelector('.read-btn').addEventListener('click', function (e) {
-          e.stopPropagation();
-          openManga(manga);
+          if (isMature && !showMature) { e.preventDefault(); openManga(manga); }
         });
         fragment.appendChild(card);
       });
@@ -2704,7 +2699,8 @@
         const groupRel = manga.relationships?.find(r => r.type === 'scanlation_group');
         const groupName = (latestInfo && latestInfo.groupName) ? latestInfo.groupName : (groupRel?.attributes?.name || 'Tanpa grup');
 
-        const item = document.createElement('div');
+        const item = document.createElement('a');
+        item.href = `detail.html?id=${encodeURIComponent(manga.id)}`;
         item.className = 'latest-item';
         item.tabIndex = 0;
         item.setAttribute('role', 'link');
@@ -2722,10 +2718,7 @@
             <div class="update-time">${updatedAt ? escapeHtml(timeAgo(updatedAt)) : 'Baru saja'}</div>
           </div>
         `;
-        item.addEventListener('click', function () { openManga(manga); });
-        item.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openManga(manga); }
-        });
+        item.addEventListener('click', function (e) { if (isMature && !showMature) { e.preventDefault(); openManga(manga); } });
         latestList.appendChild(item);
       });
     }
@@ -2742,7 +2735,8 @@
         const title = getTitle(manga.attributes);
         const cover = getCoverUrl(manga, '256');
         const coverSrc = cover || COVER_PLACEHOLDER;
-        const div = document.createElement('div');
+        const div = document.createElement('a');
+        div.href = `detail.html?id=${encodeURIComponent(manga.id)}`;
         div.className = 'item';
         div.tabIndex = 0;
         div.setAttribute('role', 'link');
@@ -2756,9 +2750,7 @@
             <div class="sub">${escapeHtml(sub)}</div>
           </div>
         `;
-        const go = () => openManga(manga);
-        div.addEventListener('click', go);
-        div.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+        div.addEventListener('click', (e) => { if (isMature && !showMature) { e.preventDefault(); openManga(manga); } });
         el.appendChild(div);
       });
     }
@@ -2818,7 +2810,8 @@
         const title = e.mangaTitle || e.title || 'Manga';
         const ch = e.chapterNum || e.chapter || null;
         const coverSrc = e.coverUrl || COVER_PLACEHOLDER;
-        const div = document.createElement('div');
+        const div = document.createElement('a');
+        div.href = `detail.html?id=${encodeURIComponent(id)}`;
         div.className = 'item';
         div.tabIndex = 0;
         div.setAttribute('role', 'link');
@@ -2830,9 +2823,7 @@
             <div class="sub">${ch ? `Ch. ${escapeHtml(ch)}` : 'Lanjutkan membaca'}</div>
           </div>
         `;
-        const go = () => { window.location.href = `detail.html?id=${encodeURIComponent(id)}`; };
-        div.addEventListener('click', go);
-        div.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
+
         continueReadingList.appendChild(div);
       });
     }
@@ -2850,16 +2841,15 @@
       };
       genreGrid.innerHTML = '';
       genreNames.forEach(name => {
-        const div = document.createElement('div');
+        const div = document.createElement('a');
+        div.href = `browse.html?genre=${encodeURIComponent(name)}`;
         div.className = 'genre-item';
         div.tabIndex = 0;
         div.setAttribute('role', 'link');
         div.setAttribute('aria-label', `Genre ${name}`);
         const icon = icons[name.toLowerCase()] || 'fa-tag';
         div.innerHTML = `<i class="fas ${icon}"></i><span>${escapeHtml(name)}</span>`;
-        const go = () => { window.location.href = `browse.html?genre=${encodeURIComponent(name)}`; };
-        div.addEventListener('click', go);
-        div.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+
         genreGrid.appendChild(div);
       });
     }
@@ -2898,7 +2888,7 @@
               ${isMature ? `<span style="color:#ef4444;font-weight:600;">🔞 18+</span>` : ''}
             </div>
             <div class="actions">
-              <button class="btn-read" data-id="${escapeHtml(manga.id)}">Baca</button>
+              <a class="btn-read" href="detail.html?id=${escapeHtml(manga.id)}" data-id="${escapeHtml(manga.id)}">Baca</a>
               <button class="btn-bookmark" data-id="${escapeHtml(manga.id)}">
                 <i class="${saved ? 'fa-solid fa-bookmark' : 'fa-regular fa-bookmark'}" style="margin-right:4px;"></i>
                 <span class="bookmark-label">${saved ? 'Saved' : 'Bookmark'}</span>
@@ -2908,7 +2898,7 @@
         `;
         slide.querySelector('.btn-read').addEventListener('click', (e) => {
           e.stopPropagation();
-          openManga(manga);
+          if (isMature && !showMature) { e.preventDefault(); openManga(manga); }
         });
         slide.querySelector('.btn-bookmark').addEventListener('click', (e) => {
           e.stopPropagation();
@@ -3051,7 +3041,8 @@
           const coverSrc = cover || COVER_PLACEHOLDER;
           const ch = getLastChapter(manga);
           const when = manga.attributes?.updatedAt ? timeAgo(manga.attributes.updatedAt) : '';
-          const div = document.createElement('div');
+          const div = document.createElement('a');
+          div.href = `detail.html?id=${encodeURIComponent(manga.id)}`;
           div.className = 'result-item';
           div.tabIndex = 0;
           div.setAttribute('role', 'link');
@@ -3063,12 +3054,7 @@
               <span>${escapeHtml(getStatusLabel(manga.attributes.status))} ${isMature ? '· 18+' : ''}${ch ? ` · Ch. ${escapeHtml(ch)}` : ''}${when ? ` · ${escapeHtml(when)}` : ''}</span>
             </div>
           `;
-          const go = () => {
-            searchOverlay.classList.remove('open');
-            openManga(manga);
-          };
-          div.addEventListener('click', go);
-          div.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+          div.addEventListener('click', (e) => { if (isMature && !showMature) { e.preventDefault(); openManga(manga); } });
           searchResults.appendChild(div);
         });
         // browse.html membaca param q (bukan title).
@@ -3202,7 +3188,7 @@
       if (img) { e.preventDefault(); e.stopPropagation(); img.classList.add('revealed'); }
     }, true);
 
-    console.log('📚 Manga App Ready v4.9.57 — auto-update 5 mnt (skip bila hidden)');
+    console.log('📚 Manga App Ready v4.9.58 — auto-update 5 mnt (skip bila hidden)');
   </script>
 
   <script>
@@ -3272,7 +3258,7 @@
 </script>
 
 <script>
-/* akino-ui-polish v4.9.57: reveal halus saat scroll (transform/opacity saja). */
+/* akino-ui-polish v4.9.58: reveal halus saat scroll (transform/opacity saja). */
 (function(){try{
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!('IntersectionObserver' in window))return;
@@ -3292,8 +3278,8 @@
   scan();
 }catch(e){}})();
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.57" defer></script>
-<script src="assets/manga-dropdown.js?v=4.9.57" defer></script>
-<script src="/notif-stock.js?v=4.9.57" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.58" defer></script>
+<script src="assets/manga-dropdown.js?v=4.9.58" defer></script>
+<script src="/notif-stock.js?v=4.9.58" defer></script>
 </body>
 </html>

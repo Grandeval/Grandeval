@@ -19,8 +19,8 @@
   <meta name="twitter:description" content="Baca manga, manhwa, dan manhua terjemahan Indonesia. Detail, sinopsis, dan chapter.">
   <meta name="twitter:image" content="https://akinoch.my.id/assets/preview/catalog-manga.webp">
   <meta name="description" content="Detail manga, sinopsis, daftar chapter, dan komentar." />
-  <link rel="manifest" href="/manifest.json?v=4.9.57" />
-  <meta name="theme-color" content="#3B82F6" />
+  <link rel="manifest" href="/manifest.json?v=4.9.58" />
+  <meta name="theme-color" content="#14120f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" href="https://res.cloudinary.com/d39mdjct/image/upload/w_180,h_180,c_fit/v1783493763/apk_pgxcmo.png" />
@@ -34,7 +34,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.57"></script>
+  <script src="firebase-init.js?v=4.9.58"></script>
   <style>
     :root {
       --bg-primary: #0f0f0f;
@@ -45,8 +45,8 @@
       --fg-primary: #f0f0f0;
       --fg-secondary: #a0a0a0;
       --fg-muted: #6b6b6b;
-      --accent: #3B82F6;
-      --accent-hover: #2563eb;
+      --accent: #ff6a2b;
+      --accent-hover: #e85a1e;
       --accent-dim: rgba(59,130,246,0.12);
       --accent-glow: rgba(59,130,246,0.2);
       --border-color: rgba(255,255,255,0.06);
@@ -315,7 +315,7 @@
     .badge-lang {
       font-size:0.55rem; padding:0.1rem 0.5rem; border-radius:12px; font-weight:700;
     }
-    .badge-lang.id { background:rgba(59,130,246,0.2); color:#3B82F6; }
+    .badge-lang.id { background:rgba(59,130,246,0.2); color:#ff6a2b; }
     .badge-lang.en { background:rgba(239,68,68,0.2); color:#ef4444; }
 
     .recommendations {
@@ -893,7 +893,7 @@
       .recommendations .rec-grid { grid-template-columns:repeat(2,1fr); }
     }
   
-    /* === Akino UI polish v4.9.57 (Kantor Web, 24 Des 2026) ===
+    /* === Akino UI polish v4.9.58 (Kantor Web, 24 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     :root{color-scheme:dark}
@@ -903,8 +903,8 @@
     h1,h2,h3{line-height:1.18;text-wrap:balance}
     p{text-wrap:pretty}
     img{max-width:100%}
-    ::selection{background:#ffdd57;color:#14141f}
-    :focus-visible{outline:2px solid #ffdd57;outline-offset:2px;border-radius:6px}
+    ::selection{background:#ff6a2b;color:#14141f}
+    :focus-visible{outline:2px solid #ff6a2b;outline-offset:2px;border-radius:6px}
     .navbar .nav-links a,.navbar .nav-menu a,.navbar nav a{min-height:44px;display:inline-flex;align-items:center}
     .navbar .logo{min-height:44px;display:inline-flex;align-items:center}
     .theme-btn,.icon-btn{width:44px;height:44px;min-width:44px;min-height:44px}
@@ -935,8 +935,8 @@
       .manga-card:hover{transform:translateY(-4px)}
     }
   </style>
-  <link rel="stylesheet" href="assets/site.css?v=4.9.57">
-  <script src="assets/theme-sync.js?v=4.9.57" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=4.9.58">
+  <script src="assets/theme-sync.js?v=4.9.58" defer></script>
 <style id="manga-pro-20261229">
 /* Manga profesional 29 Des 2026: toolbar katalog, chip filter, cover 18+ buram */
 .mature-cover{filter:none;transform:none}
@@ -1085,7 +1085,9 @@
 }
 
 </style>
-  <link rel="stylesheet" href="assets/manga-dropdown.css?v=4.9.57">
+  <link rel="stylesheet" href="assets/manga-dropdown.css?v=4.9.58">
+<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.58">
+<script src="assets/akino-motion.js?v=4.9.58" defer></script>
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Detail Manga – Akino Store</h1>
@@ -1664,7 +1666,8 @@
         const langLabel = ch._lang === 'id' ? '🇮🇩 ID' : '🇬🇧 EN';
         const langClass = `badge-lang ${ch._lang}`;
 
-        const div = document.createElement('div');
+        const div = document.createElement('a');
+        div.href = `reader.html?chapter=${encodeURIComponent(ch.id)}`;
         div.className = 'ch-item';
         div.innerHTML = `
           <div class="ch-info">
@@ -1672,12 +1675,10 @@
             <span class="${langClass}">${langLabel}</span>
             <span class="ch-meta">${group} • ${formatDate(uploaded)}</span>
           </div>
-          <button class="ch-read" data-id="${ch.id}" data-lang="${ch._lang}" data-title="${chTitle}">Baca</button>
+          <span class="ch-read" data-id="${ch.id}" data-lang="${ch._lang}" data-title="${chTitle}">Baca</span>
         `;
-        div.querySelector('.ch-read').addEventListener('click', (e) => {
-          e.stopPropagation();
-          const btn = e.target;
-          const chapterId = btn.dataset.id;
+        div.addEventListener('click', (e) => {
+          const chapterId = ch.id;
 
           const readingData = {
             mangaId: currentManga.id,
@@ -1689,7 +1690,6 @@
             }))
           };
           localStorage.setItem('currentReading', JSON.stringify(readingData));
-          window.location.href = `reader.html?chapter=${chapterId}`;
         });
         chapterList.appendChild(div);
       });
@@ -1739,7 +1739,8 @@
           const origin = item.attributes?.originalLanguage || '';
           const originEmoji = origin === 'ja' ? '🇯🇵' : origin === 'ko' ? '🇰🇷' : (origin === 'zh' || origin === 'zh-hk') ? '🇨🇳' : '';
 
-          const div = document.createElement('div');
+          const div = document.createElement('a');
+          div.href = `detail.html?id=${encodeURIComponent(item.id)}`;
           div.className = 'rec-item';
           div.innerHTML = `
             <img class="${isMature ? 'mature-cover' : ''}" src="${coverSrc}" alt="${title}" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 300%22%3E%3Crect width=%22200%22 height=%22300%22 fill=%22%23222%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23555%22 font-size=%2214%22%3ENo%20Cover%3C/text%3E%3C/svg%3E'" />
@@ -1752,12 +1753,11 @@
             const img = e.target.closest?.('img.mature-cover:not(.revealed)');
             if (img) { img.classList.add('revealed'); return; }
             if (isMature && !showMature) {
+              e.preventDefault();
               pendingMangaId = item.id;
               overlayLoginMsg.style.display = 'none';
               overlayConfirmBtn.style.display = 'block';
               overlay18plus.classList.add('active');
-            } else {
-              window.location.href = `detail.html?id=${item.id}`;
             }
           });
           recGrid.appendChild(div);
@@ -2153,10 +2153,10 @@
     });
   }
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.57" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.58" defer></script>
 
 <script>
-/* akino-ui-polish v4.9.57: reveal halus saat scroll (transform/opacity saja). */
+/* akino-ui-polish v4.9.58: reveal halus saat scroll (transform/opacity saja). */
 (function(){try{
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!('IntersectionObserver' in window))return;
@@ -2173,11 +2173,11 @@
   });
 }catch(e){}})();
 </script>
-<script src="assets/manga-dropdown.js?v=4.9.57" defer></script>
-<script src="/notif-stock.js?v=4.9.57" defer></script>
+<script src="assets/manga-dropdown.js?v=4.9.58" defer></script>
+<script src="/notif-stock.js?v=4.9.58" defer></script>
 <script id="detail-komiku-20261229">
 /* Tombol Chapter Awal + Terbaru ala patokan, memakai daftar chapter existing */
-(function(){function add(){var list=document.getElementById('chapterList');var act=document.querySelector('.detail-main .actions');if(!list||!act||act.querySelector('.chapter-quick-btn'))return;var btns=list.querySelectorAll('.ch-read');if(!btns.length)return;[['Chapter Awal',btns[btns.length-1]],['Chapter Terbaru',btns[0]]].forEach(function(x){var b=document.createElement('button');b.type='button';b.className='chapter-quick-btn';b.textContent=x[0];b.addEventListener('click',function(){x[1].click();});act.appendChild(b);});}
+(function(){function add(){var list=document.getElementById('chapterList');var act=document.querySelector('.detail-main .actions');if(!list||!act||act.querySelector('.chapter-quick-btn'))return;var btns=list.querySelectorAll('.ch-read');if(!btns.length)return;[['Chapter Awal',btns[btns.length-1]],['Chapter Terbaru',btns[0]]].forEach(function(x){var b=document.createElement('a');b.className='chapter-quick-btn';b.textContent=x[0];var row=x[1].closest('a');b.href=row?row.href:'#';b.addEventListener('click',function(){x[1].click();});act.appendChild(b);});}
 var obs=new MutationObserver(add);obs.observe(document.body,{childList:true,subtree:true});add();})();
 </script>
 </body>

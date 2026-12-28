@@ -19,8 +19,8 @@
   <meta name="twitter:description" content="Baca chapter manga dengan nyaman.">
   <meta name="twitter:image" content="https://akinoch.my.id/assets/preview/catalog-manga.webp">
   <meta name="description" content="Baca chapter manga dengan nyaman." />
-  <link rel="manifest" href="/manifest.json?v=4.9.57" />
-  <meta name="theme-color" content="#3B82F6" />
+  <link rel="manifest" href="/manifest.json?v=4.9.58" />
+  <meta name="theme-color" content="#14120f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" href="https://res.cloudinary.com/d39mdjct/image/upload/w_180,h_180,c_fit/v1783493763/apk_pgxcmo.png" />
@@ -34,7 +34,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.57"></script>
+  <script src="firebase-init.js?v=4.9.58"></script>
   <style>
     :root {
       --bg-primary: #0a0a0f;
@@ -45,10 +45,10 @@
       --fg-primary: #f0f0f5;
       --fg-secondary: #a0a0b0;
       --fg-muted: #6a6a80;
-      --accent: #3B82F6;
-      --accent-hover: #2563eb;
-      --accent-dim: rgba(59, 130, 246, 0.12);
-      --accent-glow: rgba(59, 130, 246, 0.2);
+      --accent: #ff6a2b;
+      --accent-hover: #e85a1e;
+      --accent-dim: rgba(255, 106, 43, 0.12);
+      --accent-glow: rgba(255, 106, 43, 0.2);
       --border-color: rgba(255, 255, 255, 0.06);
       --border-hover: rgba(255, 255, 255, 0.12);
       --shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
@@ -992,12 +992,12 @@
       .reader-images.page .click-area .half .hint { font-size:0.55rem; padding:0.2rem 0.5rem; }
     }
   
-    /* akino-color-scheme v4.9.57: picker dropdown native ikut tema gelap */
+    /* akino-color-scheme v4.9.58: picker dropdown native ikut tema gelap */
     :root{color-scheme:dark}
     body.light,[data-theme="light"],.light-theme{color-scheme:light}
     select{min-height:44px}
   
-    /* === Akino UI polish v4.9.57 (Kantor Web, 25 Des 2026) ===
+    /* === Akino UI polish v4.9.58 (Kantor Web, 25 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     :root{color-scheme:dark}
@@ -1007,8 +1007,8 @@
     h1,h2,h3{line-height:1.18;text-wrap:balance}
     p{text-wrap:pretty}
     img{max-width:100%}
-    ::selection{background:#ffdd57;color:#14141f}
-    :focus-visible{outline:2px solid #ffdd57;outline-offset:2px;border-radius:6px}
+    ::selection{background:#ff6a2b;color:#14141f}
+    :focus-visible{outline:2px solid #ff6a2b;outline-offset:2px;border-radius:6px}
     .navbar .nav-links a,.navbar .nav-menu a,.navbar nav a{min-height:44px;display:inline-flex;align-items:center}
     .navbar .logo{min-height:44px;display:inline-flex;align-items:center}
     .theme-btn,.icon-btn{width:44px;height:44px;min-width:44px;min-height:44px}
@@ -1046,8 +1046,8 @@
       .back-btn:hover,.btn-submit-comment:hover{transform:translateY(-1px);filter:brightness(1.06)}
     }
   </style>
-  <link rel="stylesheet" href="assets/site.css?v=4.9.57">
-  <script src="assets/theme-sync.js?v=4.9.57" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=4.9.58">
+  <script src="assets/theme-sync.js?v=4.9.58" defer></script>
 <style id="manga-pro-20261229">
 /* Manga profesional 29 Des 2026: toolbar katalog, chip filter, cover 18+ buram */
 .mature-cover{filter:none;transform:none}
@@ -1207,10 +1207,10 @@
 .page-slot .slot-label .slot-num{font-weight:700;font-size:.85rem}
 .page-slot .slot-retry{min-height:34px;padding:.3rem .85rem;border-radius:999px;border:1px solid var(--border-color,var(--border,#333));background:var(--bg-card,#17171f);color:inherit;font:inherit;font-size:.76rem;font-weight:700;cursor:pointer}
 .load-progress{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:.45rem;padding:.32rem .45rem .32rem .8rem;border-radius:999px;background:rgba(18,18,26,.88);color:#fff;font-size:.74rem;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.35);backdrop-filter:blur(6px)}
-.load-progress button{min-height:30px;padding:.22rem .7rem;border-radius:999px;border:0;background:var(--accent,#ffdd57);color:#17130a;font:inherit;font-size:.72rem;font-weight:700;cursor:pointer}
+.load-progress button{min-height:30px;padding:.22rem .7rem;border-radius:999px;border:0;background:var(--accent,#ff6a2b);color:#17130a;font:inherit;font-size:.72rem;font-weight:700;cursor:pointer}
 .load-progress[hidden]{display:none!important}
 #loadModeBtn{min-height:34px;border-radius:999px;padding:.28rem .7rem;font-size:.74rem;font-weight:700;white-space:nowrap}
-#loadModeBtn[aria-pressed="true"]{background:var(--accent,#ffdd57);color:#17130a;border-color:transparent}
+#loadModeBtn[aria-pressed="true"]{background:var(--accent,#ff6a2b);color:#17130a;border-color:transparent}
 @media (prefers-reduced-motion:reduce){.load-progress{backdrop-filter:none}}
 .load-progress{white-space:nowrap;max-width:calc(100vw - 24px)}
 .load-progress button{white-space:nowrap}
@@ -1218,7 +1218,9 @@
 .reader-header .right{flex-wrap:wrap!important;overflow:visible!important;justify-content:flex-end}
 @media(max-width:640px){.reader-header{align-items:flex-start}.reader-header .title{max-width:44vw!important}.load-progress{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
 </style>
-  <link rel="stylesheet" href="assets/manga-dropdown.css?v=4.9.57">
+  <link rel="stylesheet" href="assets/manga-dropdown.css?v=4.9.58">
+<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.58">
+<script src="assets/akino-motion.js?v=4.9.58" defer></script>
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Baca Chapter Manga – Akino Store</h1>
@@ -1263,8 +1265,8 @@
           <span class="title" id="readerTitle">Chapter</span>
         </div>
         <div class="right">
-          <button type="button" class="reader-nav-btn" id="prevChapterBtn" aria-label="Chapter sebelumnya">‹ Prev</button>
-          <button type="button" class="reader-nav-btn" id="nextChapterBtn" aria-label="Chapter berikutnya">Next ›</button>
+          <a class="reader-nav-btn" id="prevChapterBtn" aria-label="Chapter sebelumnya">‹ Prev</a>
+          <a class="reader-nav-btn" id="nextChapterBtn" aria-label="Chapter berikutnya">Next ›</a>
           <button type="button" class="reader-nav-btn" id="loadModeBtn" aria-pressed="true" title="Hemat Data: gambar dimuat bertahap kualitas ringan. Ketuk untuk Semua Sekaligus.">Hemat Data</button>
           <div class="mode-toggle" id="modeToggle">
             <button class="active" data-mode="scroll"><i class="fas fa-align-justify"></i></button>
@@ -2438,8 +2440,8 @@
       const idxNow = allChapters.findIndex(c => c.id === chapterId);
       const prevBtn = document.getElementById('prevChapterBtn');
       const nextBtn = document.getElementById('nextChapterBtn');
-      if (prevBtn) { prevBtn.disabled = idxNow <= 0; prevBtn.addEventListener('click', () => { if (idxNow > 0) goToChapter(allChapters[idxNow - 1].id); }); }
-      if (nextBtn) { nextBtn.disabled = idxNow < 0 || idxNow >= allChapters.length - 1; nextBtn.addEventListener('click', () => { if (idxNow >= 0 && idxNow < allChapters.length - 1) goToChapter(allChapters[idxNow + 1].id); }); }
+      if (prevBtn) { const t = idxNow > 0 ? allChapters[idxNow - 1] : null; prevBtn.href = t ? `reader.html?chapter=${encodeURIComponent(t.id)}` : '#'; prevBtn.classList.toggle('is-disabled', !t); prevBtn.setAttribute('aria-disabled', String(!t)); }
+      if (nextBtn) { const t = (idxNow >= 0 && idxNow < allChapters.length - 1) ? allChapters[idxNow + 1] : null; nextBtn.href = t ? `reader.html?chapter=${encodeURIComponent(t.id)}` : '#'; nextBtn.classList.toggle('is-disabled', !t); nextBtn.setAttribute('aria-disabled', String(!t)); }
 
       currentChapterId = chapterId;
       await loadChapter(chapterId);
@@ -2480,10 +2482,10 @@
     });
   }
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.57" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.58" defer></script>
 
 <script>
-/* akino-ui-polish v4.9.57: reveal halus saat scroll (transform/opacity saja). */
+/* akino-ui-polish v4.9.58: reveal halus saat scroll (transform/opacity saja). */
 (function(){try{
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!('IntersectionObserver' in window))return;
@@ -2500,15 +2502,15 @@
   });
 }catch(e){}})();
 </script>
-<script src="assets/manga-dropdown.js?v=4.9.57" defer></script>
-<script src="/notif-stock.js?v=4.9.57" defer></script>
+<script src="assets/manga-dropdown.js?v=4.9.58" defer></script>
+<script src="/notif-stock.js?v=4.9.58" defer></script>
 <script id="reader-minimalis-20261229">
 /* Ketuk area gambar reader: sembunyi/tampil kontrol (mode scroll saja, mode page punya navigasi sendiri) */
 (function(){var img=document.getElementById('readerImages'),head=document.getElementById('readerHeader');if(!img||!head)return;img.addEventListener('click',function(e){if(img.classList.contains('page'))return;if(e.target.closest('a,button,select'))return;head.classList.toggle('controls-hidden');});})();
 </script>
 <script id="reader-end-komiku-20261229">
 /* Akhir chapter ala patokan: selesai membaca + Sebelumnya/Berikutnya/Semua chapter kecil */
-(function(){var img=document.getElementById('readerImages');if(!img||document.getElementById('readerEnd'))return;var d=document.createElement('div');d.className='reader-end';d.id='readerEnd';d.innerHTML='<p>Selesai membaca chapter ini.</p><button type="button" data-end="prev">‹ Sebelumnya</button><button type="button" data-end="next">Berikutnya ›</button><button type="button" data-end="all">Semua chapter</button>';img.after(d);d.addEventListener('click',function(e){var k=e.target.dataset&&e.target.dataset.end;if(k==='prev')document.getElementById('prevChapterBtn')?.click();else if(k==='next')document.getElementById('nextChapterBtn')?.click();else if(k==='all')document.getElementById('backBtn')?.click();});})();
+(function(){var img=document.getElementById('readerImages');if(!img||document.getElementById('readerEnd'))return;var d=document.createElement('div');d.className='reader-end';d.id='readerEnd';d.innerHTML='<p>Selesai membaca chapter ini.</p><a data-end="prev">‹ Sebelumnya</a><a data-end="next">Berikutnya ›</a><a data-end="all">Semua chapter</a>';img.after(d);function sync(){var p=document.getElementById('prevChapterBtn'),n=document.getElementById('nextChapterBtn');var pe=d.querySelector('[data-end=prev]'),ne=d.querySelector('[data-end=next]');var ph=p?p.href:'#',nh=n?n.href:'#';if(pe.href!==ph)pe.href=ph;if(ne.href!==nh)ne.href=nh;var mid='';try{mid=(JSON.parse(localStorage.getItem('currentReading')||'{}').mangaId)||'';}catch(e){}var ae=d.querySelector('[data-end=all]');var ah=mid?'detail.html?id='+encodeURIComponent(mid):'manga.html';if(!ae.href.endsWith(ah))ae.href=ah;}sync();new MutationObserver(sync).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']});})();
 </script>
 </body>
 </html>

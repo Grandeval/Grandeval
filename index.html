@@ -22,8 +22,8 @@
   <meta name="description" content="Akino Store - Jasa digital terpercaya untuk game (Car Parking Multiplayer), sosial media, desain grafis, jastip titip jualan, dan baca manga/novel. Harga bersahabat, proses cepat, aman. 1000+ pelanggan puas.">
   <meta name="keywords" content="jasa digital, game, CPM, sosial media, design, Car Parking Multiplayer, jastip, titip jual, baca manga, novel, Akino Store, akinoch">
 
-  <link rel="manifest" href="/manifest.json?v=4.9.57">
-  <meta name="theme-color" content="#3B82F6">
+  <link rel="manifest" href="/manifest.json?v=4.9.58">
+  <meta name="theme-color" content="#14120f">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -68,9 +68,9 @@
       --fg-dim: #c0c0d0;
       --muted: #7a7a90;
       --muted-light: #a0a0b8;
-      --accent: #FFDD57;
-      --accent-dim: rgba(255,221,87,0.12);
-      --accent-glow: rgba(255,221,87,0.15);
+      --accent: #ff6a2b;
+      --accent-dim: rgba(255,106,43,0.12);
+      --accent-glow: rgba(255,106,43,0.15);
       --border: rgba(255,255,255,0.06);
       --border-hover: rgba(255,255,255,0.12);
       /* ---- Skala spacing & tipografi (ritme section seragam) ---- */
@@ -181,7 +181,7 @@
     .nav-links a.nav-jastip {
       color:var(--accent);
       background:var(--accent-dim);
-      border:1px solid rgba(255,221,87,0.2);
+      border:1px solid rgba(255,106,43,0.2);
     }
     .nav-links a.nav-jastip:hover {
       background:var(--accent);
@@ -222,7 +222,7 @@
     .hero::before {
       content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
       background:
-        radial-gradient(640px 320px at 50% -8%, rgba(255,221,87,0.10), transparent 70%),
+        radial-gradient(640px 320px at 50% -8%, rgba(255,106,43,0.10), transparent 70%),
         radial-gradient(480px 300px at 85% 30%, rgba(124,58,237,0.08), transparent 70%);
     }
     body.light-theme .hero::before {
@@ -240,7 +240,7 @@
     .hero-badge {
       display:inline-flex; align-items:center; gap:0.5rem;
       padding:0.3rem 1rem; border-radius:50px;
-      background:var(--accent-dim); border:1px solid rgba(255,221,87,0.15);
+      background:var(--accent-dim); border:1px solid rgba(255,106,43,0.15);
       font-size:0.75rem; font-weight:500; color:var(--accent);
       margin-bottom:1.25rem; animation:fadeIn 1s ease;
       letter-spacing:0.5px;
@@ -252,7 +252,7 @@
       letter-spacing:-1.5px; margin-bottom:0.75rem;
     }
     .hero h1 .accent {
-      background:linear-gradient(135deg, #FFDD57, #FFA726);
+      background:linear-gradient(135deg, #ff6a2b, #FFA726);
       -webkit-background-clip:text; -webkit-text-fill-color:transparent;
       background-clip:text;
     }
@@ -288,11 +288,11 @@
     }
     .btn:disabled { opacity:0.5; cursor:not-allowed; transform:none !important; }
     .btn-primary {
-      background:linear-gradient(145deg, #FFDD57, #f5c842);
-      color:#0a0a0f; box-shadow:0 4px 20px rgba(255,221,87,0.2);
+      background:linear-gradient(145deg, #ff6a2b, #f5c842);
+      color:#0a0a0f; box-shadow:0 4px 20px rgba(255,106,43,0.2);
     }
     .btn-primary:hover:not(:disabled) {
-      transform:translateY(-3px); box-shadow:0 8px 32px rgba(255,221,87,0.35);
+      transform:translateY(-3px); box-shadow:0 8px 32px rgba(255,106,43,0.35);
     }
     .btn-primary:active:not(:disabled) { transform:scale(0.97); }
     .btn-large { padding:0.9rem 2rem; font-size:1rem; }
@@ -307,14 +307,14 @@
     /* Tombol Jastip — versi highlight kuning */
     .btn-jastip-outline {
       background:var(--accent-dim); color:var(--accent);
-      border:1px solid rgba(255,221,87,0.3);
+      border:1px solid rgba(255,106,43,0.3);
       font-weight:600;
     }
     .btn-jastip-outline:hover {
       background:var(--accent); color:#0a0a0f;
       border-color:var(--accent);
       transform:translateY(-3px);
-      box-shadow:0 8px 28px rgba(255,221,87,0.3);
+      box-shadow:0 8px 28px rgba(255,106,43,0.3);
     }
     .btn-download {
       background:linear-gradient(135deg, #7C3AED, #6D28D9);
@@ -388,18 +388,18 @@
       display:flex; align-items:center; justify-content:center;
       gap:0.8rem; flex-wrap:wrap;
       padding:0.85rem 1.8rem;
-      background:linear-gradient(135deg, rgba(255,221,87,0.08), rgba(255,167,38,0.04));
-      border:1px solid rgba(255,221,87,0.2);
+      background:linear-gradient(135deg, rgba(255,106,43,0.08), rgba(255,167,38,0.04));
+      border:1px solid rgba(255,106,43,0.2);
       border-radius:14px; text-decoration:none; color:var(--fg);
       font-family:var(--font-display); font-size:0.95rem; font-weight:600;
       transition:all var(--transition);
-      box-shadow:0 4px 30px rgba(255,221,87,0.05);
+      box-shadow:0 4px 30px rgba(255,106,43,0.05);
     }
     .promo-banner a:hover {
       border-color:var(--accent);
-      box-shadow:0 8px 40px rgba(255,221,87,0.15);
+      box-shadow:0 8px 40px rgba(255,106,43,0.15);
       transform:translateY(-3px);
-      background:linear-gradient(135deg, rgba(255,221,87,0.14), rgba(255,167,38,0.08));
+      background:linear-gradient(135deg, rgba(255,106,43,0.14), rgba(255,167,38,0.08));
     }
     .promo-banner a .promo-icon {
       width:36px; height:36px; border-radius:10px;
@@ -437,7 +437,7 @@
     .section-label h2::after {
       content:''; display:block; width:48px; height:3px;
       margin:0.7rem auto 0;
-      background:linear-gradient(135deg, #FFDD57, #FFA726);
+      background:linear-gradient(135deg, #ff6a2b, #FFA726);
       border-radius:3px;
     }
     /* ⭐ Services grid responsive — auto-fit, biar tidak cramped di tablet */
@@ -461,13 +461,13 @@
     }
     .service-card.jastip-card .badge-new {
       position:absolute; top:-8px; right:12px;
-      background:linear-gradient(135deg, #FFDD57, #FFA726);
+      background:linear-gradient(135deg, #ff6a2b, #FFA726);
       color:#0a0a0f;
       font-size:0.6rem; font-weight:700;
       padding:0.15rem 0.55rem;
       border-radius:50px;
       letter-spacing:0.5px;
-      box-shadow:0 4px 12px rgba(255,221,87,0.35);
+      box-shadow:0 4px 12px rgba(255,106,43,0.35);
     }
     .service-icon {
       width:64px; height:64px; border-radius:16px;
@@ -492,20 +492,20 @@
       padding:var(--section-pad) 1.25rem;
     }
     .jastip-hero-card {
-      background:linear-gradient(145deg, rgba(255,221,87,0.06), rgba(255,167,38,0.02));
-      border:1px solid rgba(255,221,87,0.18);
+      background:linear-gradient(145deg, rgba(255,106,43,0.06), rgba(255,167,38,0.02));
+      border:1px solid rgba(255,106,43,0.18);
       border-radius:var(--radius-lg);
       padding:2.5rem 2rem;
       position:relative;
       overflow:hidden;
-      box-shadow:0 8px 40px rgba(255,221,87,0.06);
+      box-shadow:0 8px 40px rgba(255,106,43,0.06);
     }
     .jastip-hero-card::before {
       content:'';
       position:absolute;
       top:-50%; right:-10%;
       width:400px; height:400px;
-      background:radial-gradient(circle, rgba(255,221,87,0.08) 0%, transparent 70%);
+      background:radial-gradient(circle, rgba(255,106,43,0.08) 0%, transparent 70%);
       pointer-events:none;
     }
     .jastip-header {
@@ -535,7 +535,7 @@
       line-height:1.2;
     }
     .jastip-header h2 .accent {
-      background:linear-gradient(135deg, #FFDD57, #FFA726);
+      background:linear-gradient(135deg, #ff6a2b, #FFA726);
       -webkit-background-clip:text; -webkit-text-fill-color:transparent;
       background-clip:text;
     }
@@ -564,8 +564,8 @@
       transition:all var(--transition);
     }
     .j-benefit:hover {
-      border-color:rgba(255,221,87,0.3);
-      background:rgba(255,221,87,0.04);
+      border-color:rgba(255,106,43,0.3);
+      background:rgba(255,106,43,0.04);
       transform:translateY(-3px);
     }
     .j-benefit .jb-icon {
@@ -597,8 +597,8 @@
       flex-wrap:wrap;
       margin-bottom:1.5rem;
       padding:1rem;
-      background:rgba(255,221,87,0.05);
-      border:1px dashed rgba(255,221,87,0.3);
+      background:rgba(255,106,43,0.05);
+      border:1px dashed rgba(255,106,43,0.3);
       border-radius:var(--radius-sm);
       position:relative;
       z-index:1;
@@ -638,7 +638,7 @@
       align-items:center;
       gap:0.5rem;
       padding:0.85rem 2rem;
-      background:linear-gradient(145deg, #FFDD57, #f5c842);
+      background:linear-gradient(145deg, #ff6a2b, #f5c842);
       color:#0a0a0f;
       border-radius:var(--radius-sm);
       font-family:var(--font-body);
@@ -646,12 +646,12 @@
       font-weight:700;
       text-decoration:none;
       transition:all var(--transition);
-      box-shadow:0 4px 20px rgba(255,221,87,0.25);
+      box-shadow:0 4px 20px rgba(255,106,43,0.25);
       border:none;
     }
     .jastip-actions-row .btn-jastip-primary:hover {
       transform:translateY(-3px);
-      box-shadow:0 8px 32px rgba(255,221,87,0.4);
+      box-shadow:0 8px 32px rgba(255,106,43,0.4);
     }
     .jastip-actions-row .btn-jastip-primary:active {
       transform:scale(0.97);
@@ -852,7 +852,7 @@
     .fm-item:nth-child(2) { animation-delay:0.2s; }
     .fm-item:nth-child(3) { animation-delay:0.3s; }
     @keyframes badgeFadeIn { to { opacity:1; transform:translateY(0); } }
-    .fm-item i { font-size:0.7rem; color:rgba(255,221,87,0.4); }
+    .fm-item i { font-size:0.7rem; color:rgba(255,106,43,0.4); }
 
     .social-row {
       position:relative; z-index:2;
@@ -1006,7 +1006,7 @@
     .portfolio-card:hover .portfolio-link { color:var(--accent); }
     .wallpaper-proof {
       margin-top:1.5rem; padding:1.75rem;
-      background:linear-gradient(145deg, rgba(124,58,237,0.08), rgba(255,221,87,0.03));
+      background:linear-gradient(145deg, rgba(124,58,237,0.08), rgba(255,106,43,0.03));
       border:1px solid rgba(124,58,237,0.18); border-radius:var(--radius-lg);
     }
     .wallpaper-proof-head {
@@ -1059,13 +1059,13 @@
       padding:var(--section-pad) 1.25rem; position:relative; z-index:2;
     }
     .web-strip-card {
-      background:linear-gradient(145deg, rgba(255,221,87,0.07), rgba(124,58,237,0.05));
-      border:1px solid rgba(255,221,87,0.20);
+      background:linear-gradient(145deg, rgba(255,106,43,0.07), rgba(124,58,237,0.05));
+      border:1px solid rgba(255,106,43,0.20);
       border-radius:var(--radius-lg);
       padding:1.8rem 1.75rem;
       display:flex; align-items:center; justify-content:space-between;
       gap:1.5rem; flex-wrap:wrap;
-      box-shadow:0 8px 40px rgba(255,221,87,0.05);
+      box-shadow:0 8px 40px rgba(255,106,43,0.05);
     }
     .web-strip-text { flex:1 1 320px; min-width:260px; }
     .web-strip-text .ws-kicker {
@@ -1100,13 +1100,13 @@
       background:var(--accent-dim); transform:translateY(-2px);
     }
     .web-btn.web-btn--primary {
-      background:linear-gradient(145deg, #FFDD57, #f5c842);
+      background:linear-gradient(145deg, #ff6a2b, #f5c842);
       color:#0a0a0f; border:none;
-      box-shadow:0 4px 20px rgba(255,221,87,0.22);
+      box-shadow:0 4px 20px rgba(255,106,43,0.22);
     }
     .web-btn.web-btn--primary:hover {
       transform:translateY(-3px); color:#0a0a0f;
-      box-shadow:0 8px 32px rgba(255,221,87,0.35);
+      box-shadow:0 8px 32px rgba(255,106,43,0.35);
     }
     .web-btn i { font-size:0.8rem; }
 
@@ -1214,13 +1214,13 @@
     }
     @media (min-width:769px) { .hero { padding:7rem 2rem 4rem; } }
   </style>
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.57">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.57">
-  <script src="assets/theme-sync.js?v=4.9.57" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.58">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.58">
+  <script src="assets/theme-sync.js?v=4.9.58" defer></script>
 
   <style>
 
-    /* === Akino UI polish v4.9.57 (Kantor Web, 19 Des 2026) ===
+    /* === Akino UI polish v4.9.58 (Kantor Web, 19 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -1228,8 +1228,8 @@
     h1,h2,h3{line-height:1.18;text-wrap:balance}
     p{text-wrap:pretty}
     img{max-width:100%}
-    ::selection{background:#ffdd57;color:#14141f}
-    :focus-visible{outline:2px solid #ffdd57;outline-offset:2px;border-radius:6px}
+    ::selection{background:#ff6a2b;color:#14141f}
+    :focus-visible{outline:2px solid #ff6a2b;outline-offset:2px;border-radius:6px}
     .navbar .nav-links a,.navbar .nav-menu a{min-height:44px;display:inline-flex;align-items:center}
     .navbar .nav-brand,.navbar .logo{min-height:44px;display:inline-flex;align-items:center}
     .theme-toggle,.theme-btn,.nav-actions .theme-btn{width:44px;height:44px;min-width:44px;min-height:44px}
@@ -1340,13 +1340,15 @@
     .service-media{aspect-ratio:13/6;margin-bottom:.6rem}
     .service-media::after{background:linear-gradient(to top,rgba(7,7,13,.45),transparent 55%)}
     .service-media-tag{top:.45rem;bottom:auto;left:.45rem;font-size:.54rem;padding:.12rem .42rem;background:rgba(0,0,0,.55)}
-    .service-media-cta{position:absolute;right:.45rem;bottom:.45rem;z-index:1;display:inline-flex;align-items:center;gap:.3rem;padding:.22rem .6rem;border-radius:999px;background:rgba(10,10,15,.72);color:#ffdd57;font-size:.64rem;font-weight:700;backdrop-filter:blur(4px)}
+    .service-media-cta{position:absolute;right:.45rem;bottom:.45rem;z-index:1;display:inline-flex;align-items:center;gap:.3rem;padding:.22rem .6rem;border-radius:999px;background:rgba(10,10,15,.72);color:#ff6a2b;font-size:.64rem;font-weight:700;backdrop-filter:blur(4px)}
     @media (max-width:640px){
       .hero{padding:5rem 1rem 1rem}
       .hub-thumb{width:92px;flex:0 0 92px;aspect-ratio:auto}
       .service-media-cta{font-size:.56rem;padding:.16rem .45rem}
     }
   </style>
+<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.58">
+<script src="assets/akino-motion.js?v=4.9.58" defer></script>
 </head>
 <body>
 
@@ -1996,7 +1998,7 @@
       this.draw = function() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,221,87,' + this.opacity + ')';
+        ctx.fillStyle = 'rgba(255,106,43,' + this.opacity + ')';
         ctx.fill();
       };
     }
@@ -2020,7 +2022,7 @@
             ctx.beginPath();
             ctx.moveTo(particles[b].x, particles[b].y);
             ctx.lineTo(particles[c].x, particles[c].y);
-            ctx.strokeStyle = 'rgba(255,221,87,' + (0.04 * (1 - dist / 120)) + ')';
+            ctx.strokeStyle = 'rgba(255,106,43,' + (0.04 * (1 - dist / 120)) + ')';
             ctx.stroke();
           }
         }
@@ -2094,7 +2096,7 @@
   <script src="assets/nav.js?v=2"></script>
 
 <script>
-/* akino-ui-polish v4.9.57: reveal halus saat scroll (transform/opacity saja).
+/* akino-ui-polish v4.9.58: reveal halus saat scroll (transform/opacity saja).
    Elemen hanya disembunyikan sesudah JS jalan + di bawah layar, jadi tanpa
    JS / reduced-motion konten tetap tampil normal. */
 (function(){try{
@@ -2121,7 +2123,7 @@
   }
 }catch(e){}})();
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.57" defer></script>
-<script src="/notif-stock.js?v=4.9.57" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.58" defer></script>
+<script src="/notif-stock.js?v=4.9.58" defer></script>
 </body>
 </html>

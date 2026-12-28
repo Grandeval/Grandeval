@@ -5,12 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
 
-  <link rel="manifest" href="/manifest.json?v=4.9.57" />
+  <link rel="manifest" href="/manifest.json?v=4.9.58" />
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.57"></script>
-  <meta name="theme-color" content="#3B82F6" />
+  <script src="firebase-init.js?v=4.9.58"></script>
+  <meta name="theme-color" content="#14120f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
@@ -81,9 +81,9 @@
       --fg-dim: #c0c0d0;
       --muted: #6a6a82;
       --muted-light: #9a9ab0;
-      --accent: #FFDD57;
-      --accent-dim: rgba(255, 221, 87, 0.12);
-      --accent-glow: rgba(255, 221, 87, 0.18);
+      --accent: #ff6a2b;
+      --accent-dim: rgba(255, 106, 43, 0.12);
+      --accent-glow: rgba(255, 106, 43, 0.18);
       --border: rgba(255, 255, 255, 0.06);
       --border-hover: rgba(255, 255, 255, 0.12);
       --radius: 16px;
@@ -184,7 +184,7 @@
       height: 600px;
       top: -150px;
       left: -100px;
-      background: #FFDD57;
+      background: #ff6a2b;
       animation: glowFloat1 12s ease-in-out infinite;
     }
     .ambient-glows .glow-2 {
@@ -201,7 +201,7 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      background: #FFDD57;
+      background: #ff6a2b;
       animation: glowFloat3 18s ease-in-out infinite;
     }
     @keyframes glowFloat1 {
@@ -434,7 +434,7 @@
       padding: 0.3rem 1rem;
       border-radius: 50px;
       background: var(--accent-dim);
-      border: 1px solid rgba(255, 221, 87, 0.15);
+      border: 1px solid rgba(255, 106, 43, 0.15);
       font-size: 0.75rem;
       font-weight: 500;
       color: var(--accent);
@@ -699,15 +699,15 @@
       max-width: 700px;
       margin: 2rem auto 3.5rem;
       padding: 3rem 2rem;
-      background: linear-gradient(135deg, rgba(255, 221, 87, 0.06), rgba(255, 167, 38, 0.03));
-      border: 1px solid rgba(255, 221, 87, 0.15);
+      background: linear-gradient(135deg, rgba(255, 106, 43, 0.06), rgba(255, 167, 38, 0.03));
+      border: 1px solid rgba(255, 106, 43, 0.15);
       border-radius: var(--radius-lg);
       text-align: center;
       transition: all var(--transition);
     }
     .cta-box:hover {
-      border-color: rgba(255, 221, 87, 0.3);
-      box-shadow: 0 8px 40px rgba(255, 221, 87, 0.06);
+      border-color: rgba(255, 106, 43, 0.3);
+      box-shadow: 0 8px 40px rgba(255, 106, 43, 0.06);
     }
     .cta-box h2 {
       font-family: var(--font-display);
@@ -734,13 +734,13 @@
       transition: all var(--transition);
     }
     .btn-primary {
-      background: linear-gradient(145deg, #FFDD57, #f5c842);
+      background: linear-gradient(145deg, #ff6a2b, #f5c842);
       color: #0a0a0f;
-      box-shadow: 0 4px 24px rgba(255, 221, 87, 0.25);
+      box-shadow: 0 4px 24px rgba(255, 106, 43, 0.25);
     }
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 32px rgba(255, 221, 87, 0.35);
+      box-shadow: 0 8px 32px rgba(255, 106, 43, 0.35);
     }
     .btn-primary:active {
       transform: scale(0.97);
@@ -1148,7 +1148,7 @@
       }
     }
   
-    /* === Akino UI polish v4.9.57 (Kantor Web, 21 Des 2026) ===
+    /* === Akino UI polish v4.9.58 (Kantor Web, 21 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -1156,8 +1156,8 @@
     h1,h2,h3{line-height:1.18;text-wrap:balance}
     p{text-wrap:pretty}
     img{max-width:100%}
-    ::selection{background:#ffdd57;color:#14141f}
-    :focus-visible{outline:2px solid #ffdd57;outline-offset:2px;border-radius:6px}
+    ::selection{background:#ff6a2b;color:#14141f}
+    :focus-visible{outline:2px solid #ff6a2b;outline-offset:2px;border-radius:6px}
     .navbar .nav-links a,.navbar .nav-menu a,.navbar nav a{min-height:44px;display:inline-flex;align-items:center}
     .navbar .nav-brand,.navbar .logo{min-height:44px;display:inline-flex;align-items:center}
     .theme-toggle,.theme-btn{width:44px;height:44px;min-width:44px}
@@ -1186,9 +1186,11 @@
     .social-row a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
     .jastip-cta-btn,.btn{min-height:48px}
   </style>
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.57">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.57">
-  <script src="assets/theme-sync.js?v=4.9.57" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.58">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.58">
+  <script src="assets/theme-sync.js?v=4.9.58" defer></script>
+<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.58">
+<script src="assets/akino-motion.js?v=4.9.58" defer></script>
 </head>
 <body>
 
@@ -1482,7 +1484,7 @@
   <script src="assets/nav.js?v=2"></script>
 
 <script>
-/* akino-ui-polish v4.9.57: reveal halus saat scroll (transform/opacity saja). */
+/* akino-ui-polish v4.9.58: reveal halus saat scroll (transform/opacity saja). */
 (function(){try{
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!('IntersectionObserver' in window))return;
@@ -1502,8 +1504,8 @@
   scan();
 }catch(e){}})();
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.57" defer></script>
-<script src="/notif-stock.js?v=4.9.57" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.58" defer></script>
+<script src="/notif-stock.js?v=4.9.58" defer></script>
 </body>
 </html>
 ```

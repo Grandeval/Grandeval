@@ -19,8 +19,8 @@
   <meta name="twitter:description" content="Ribuan judul manga, manhwa, dan manhua terjemahan Indonesia &amp; Inggris. Baca gratis, bookmark, dan komentar.">
   <meta name="twitter:image" content="https://akinoch.my.id/assets/preview/catalog-manga.webp">
   <meta name="description" content="Daftar manga yang kamu bookmark di Akino Store." />
-  <link rel="manifest" href="/manifest.json?v=4.9.57" />
-  <meta name="theme-color" content="#3B82F6" />
+  <link rel="manifest" href="/manifest.json?v=4.9.58" />
+  <meta name="theme-color" content="#14120f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" href="https://res.cloudinary.com/d39mdjct/image/upload/w_180,h_180,c_fit/v1783493763/apk_pgxcmo.png" />
@@ -35,7 +35,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.57"></script>
+  <script src="firebase-init.js?v=4.9.58"></script>
   <style>
     :root {
       --bg-primary: #0f0f0f;
@@ -48,8 +48,8 @@
       --fg: var(--fg-primary);
       --muted: var(--fg-secondary);
       --fg-muted: #6b6b6b;
-      --accent: #3B82F6;
-      --accent-hover: #2563eb;
+      --accent: #ff6a2b;
+      --accent-hover: #e85a1e;
       --accent-dim: rgba(59,130,246,0.15);
       --border-color: rgba(255,255,255,0.06);
       --shadow: 0 8px 32px rgba(0,0,0,0.5);
@@ -1005,7 +1005,7 @@
       background: var(--accent);
       color: #fff;
       border: none;
-      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+      box-shadow: 0 4px 16px rgba(255, 106, 43, 0.4);
       font-size: 1.4rem;
       display: flex;
       align-items: center;
@@ -1199,9 +1199,9 @@
       .latest-item .detail h4 { font-size:0.65rem; }
     }
   </style>
-  <link rel="stylesheet" href="assets/site.css?v=4.9.57">
-  <script src="assets/theme-sync.js?v=4.9.57" defer></script>
-  <!-- v4.9.57 overrides: blok ini SETELAH semua <link> CSS agar menang atas assets/site.css -->
+  <link rel="stylesheet" href="assets/site.css?v=4.9.58">
+  <script src="assets/theme-sync.js?v=4.9.58" defer></script>
+  <!-- v4.9.58 overrides: blok ini SETELAH semua <link> CSS agar menang atas assets/site.css -->
   <style>
     :root { --fg: var(--fg-primary); --muted: var(--fg-secondary); }
     body.light-theme { --fg: #121212; --muted: #555555; }
@@ -1209,7 +1209,7 @@
     /* P1-13: navbar opaque (solid, bukan rgba + blur) */
     .navbar { background: var(--bg-secondary) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
     .bottom-nav { background: var(--bg-secondary) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-    /* P1-14: teks di atas aksen kuning harus GELAP di tema dark (aksen efektif #FFDD57);
+    /* P1-14: teks di atas aksen kuning harus GELAP di tema dark (aksen efektif #ff6a2b);
        tema light dibiarkan putih (aksen #9A6700 kontrasnya cukup) */
     body:not(.light-theme) .manga-card .rank,
     body:not(.light-theme) .hero-slider .slide .content .badge,
@@ -1283,6 +1283,8 @@
       .manga-card .read-btn { opacity: 1; transform: none; }
     }
   </style>
+<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.58">
+<script src="assets/akino-motion.js?v=4.9.58" defer></script>
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Bookmark Manga Saya – Akino Store</h1>
@@ -1707,6 +1709,6 @@
       });
     }
   </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.57" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.58" defer></script>
 </body>
 </html>

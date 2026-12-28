@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <link rel="manifest" href="/manifest.json?v=4.9.57" />
+  <link rel="manifest" href="/manifest.json?v=4.9.58" />
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.57"></script>
-  <meta name="theme-color" content="#3B82F6" />
+  <script src="firebase-init.js?v=4.9.58"></script>
+  <meta name="theme-color" content="#14120f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" href="https://res.cloudinary.com/d39mdjct/image/upload/w_180,h_180,c_fit/v1783493763/apk_pgxcmo.png" />
@@ -66,8 +66,8 @@
       --fg-dim: #c0c0d0;
       --muted: #a0a0b8;
       --muted-dim: #6a6a82;
-      --accent: #FFDD57;
-      --accent-dim: rgba(255,221,87,0.15);
+      --accent: #ff6a2b;
+      --accent-dim: rgba(255,106,43,0.15);
       --border: rgba(255,255,255,0.07);
       --border-hover: rgba(255,255,255,0.12);
       --radius: 16px;
@@ -123,9 +123,9 @@
       opacity: var(--glow-opacity);
       transition: opacity 0.3s;
     }
-    .ambient-glows .glow-1 { width:500px; height:500px; top:-150px; left:-100px; background:#FFDD57; animation:glowFloat1 12s ease-in-out infinite; }
+    .ambient-glows .glow-1 { width:500px; height:500px; top:-150px; left:-100px; background:#ff6a2b; animation:glowFloat1 12s ease-in-out infinite; }
     .ambient-glows .glow-2 { width:400px; height:400px; bottom:-100px; right:-80px; background:#FFA726; animation:glowFloat2 15s ease-in-out infinite; }
-    .ambient-glows .glow-3 { width:300px; height:300px; top:50%; left:50%; transform:translate(-50%,-50%); background:#FFDD57; animation:glowFloat3 18s ease-in-out infinite; }
+    .ambient-glows .glow-3 { width:300px; height:300px; top:50%; left:50%; transform:translate(-50%,-50%); background:#ff6a2b; animation:glowFloat3 18s ease-in-out infinite; }
     @keyframes glowFloat1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(60px,40px)} }
     @keyframes glowFloat2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-40px,-60px)} }
     @keyframes glowFloat3 { 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-50%) scale(1.2)} }
@@ -295,7 +295,7 @@
       opacity:0; transition:opacity 0.35s;
     }
     .srv-card:hover {
-      border-color:rgba(255,221,87,0.25);
+      border-color:rgba(255,106,43,0.25);
       transform:translateY(-4px);
       box-shadow:var(--shadow-card-hover);
     }
@@ -314,7 +314,7 @@
       display:inline-block; margin-top:0.75rem;
       font-size:0.72rem; color:var(--accent);
       padding:0.2rem 0.6rem; border-radius:50px;
-      background:var(--accent-dim); border:1px solid rgba(255,221,87,0.15);
+      background:var(--accent-dim); border:1px solid rgba(255,106,43,0.15);
     }
     .srv-card .file-note i { margin-right:0.2rem; }
     .srv-price {
@@ -342,7 +342,7 @@
     .pf-item:hover {
       transform:translateY(-4px);
       box-shadow:var(--shadow-card-hover);
-      border-color:rgba(255,221,87,0.25);
+      border-color:rgba(255,106,43,0.25);
     }
     .pf-item img {
       width:100%; height:100%; object-fit:cover;
@@ -379,7 +379,7 @@
     }
     .proc-step:hover .proc-num {
       background:var(--accent); color:#0a0a0f;
-      border-color:var(--accent); box-shadow:0 0 20px rgba(255,221,87,0.3);
+      border-color:var(--accent); box-shadow:0 0 20px rgba(255,106,43,0.3);
     }
     .proc-step h4 {
       font-family:var(--font-display); font-size:0.9rem; font-weight:600;
@@ -395,7 +395,7 @@
     }
     .price-card.feat {
       border-color:var(--accent);
-      background:linear-gradient(to bottom, rgba(255,221,87,0.06), transparent 60%);
+      background:linear-gradient(to bottom, rgba(255,106,43,0.06), transparent 60%);
     }
     .price-card.feat::before {
       content:'Populer'; position:absolute; top:-12px; left:50%; transform:translateX(-50%);
@@ -438,13 +438,13 @@
       justify-content:center;
     }
     .btn-primary {
-      background:linear-gradient(145deg, #FFDD57, #f5c842);
+      background:linear-gradient(145deg, #ff6a2b, #f5c842);
       color:#0a0a0f;
-      box-shadow:0 4px 20px rgba(255,221,87,0.25);
+      box-shadow:0 4px 20px rgba(255,106,43,0.25);
     }
     .btn-primary:hover {
       transform:translateY(-2px);
-      box-shadow:0 8px 28px rgba(255,221,87,0.35);
+      box-shadow:0 8px 28px rgba(255,106,43,0.35);
     }
     .btn-primary:active { transform:scale(0.95); }
     .btn-ghost {
@@ -452,7 +452,7 @@
       border:1px solid var(--border);
     }
     .btn-ghost:hover {
-      border-color:rgba(255,221,87,0.3);
+      border-color:rgba(255,106,43,0.3);
       color:var(--accent); background:var(--accent-dim);
     }
     .btn-ghost:active { transform:scale(0.95); }
@@ -486,7 +486,7 @@
       cursor:pointer; transition:all var(--transition);
       display:inline-flex; align-items:center; gap:0.4rem;
     }
-    .gb-submit:hover { box-shadow:0 4px 20px rgba(255,221,87,0.3); transform:translateY(-1px); }
+    .gb-submit:hover { box-shadow:0 4px 20px rgba(255,106,43,0.3); transform:translateY(-1px); }
     .gb-submit:active { transform:scale(0.95); }
     .gb-submit:disabled { opacity:0.5; cursor:not-allowed; transform:none !important; }
     .gb-msgs {
@@ -507,14 +507,14 @@
     .cta-box {
       max-width:750px; margin:0 auto;
       padding:3rem 2rem; border-radius:var(--radius);
-      background:linear-gradient(135deg, rgba(255,221,87,0.06), rgba(120,80,255,0.03));
-      border:1px solid rgba(255,221,87,0.12);
+      background:linear-gradient(135deg, rgba(255,106,43,0.06), rgba(120,80,255,0.03));
+      border:1px solid rgba(255,106,43,0.12);
       text-align:center; position:relative; overflow:hidden;
     }
     .cta-box::before {
       content:''; position:absolute; top:-80px; right:-80px;
       width:250px; height:250px; border-radius:50%;
-      background:radial-gradient(circle, rgba(255,221,87,0.06), transparent 70%);
+      background:radial-gradient(circle, rgba(255,106,43,0.06), transparent 70%);
     }
     .cta-box h2 {
       font-family:var(--font-display);
@@ -703,7 +703,7 @@
       .sec { padding-left:2rem; padding-right:2rem; }
     }
   
-    /* === Akino UI polish v4.9.57 (Kantor Web, 23 Des 2026) ===
+    /* === Akino UI polish v4.9.58 (Kantor Web, 23 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     :root{color-scheme:dark}
@@ -713,8 +713,8 @@
     h1,h2,h3{line-height:1.18;text-wrap:balance}
     p{text-wrap:pretty}
     img{max-width:100%}
-    ::selection{background:#ffdd57;color:#14141f}
-    :focus-visible{outline:2px solid #ffdd57;outline-offset:2px;border-radius:6px}
+    ::selection{background:#ff6a2b;color:#14141f}
+    :focus-visible{outline:2px solid #ff6a2b;outline-offset:2px;border-radius:6px}
     .navbar .nav-links a,.navbar .nav-menu a,.navbar nav a{min-height:44px;display:inline-flex;align-items:center}
     .navbar .nav-brand,.navbar .logo{min-height:44px;display:inline-flex;align-items:center}
     .theme-toggle,.theme-btn,.icon-btn{width:44px;height:44px;min-width:44px;min-height:44px}
@@ -746,9 +746,11 @@
       .srv-card:hover,.price-card:hover{transform:translateY(-4px)}
     }
   </style>
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.57">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.57">
-  <script src="assets/theme-sync.js?v=4.9.57" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.58">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.58">
+  <script src="assets/theme-sync.js?v=4.9.58" defer></script>
+<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.58">
+<script src="assets/akino-motion.js?v=4.9.58" defer></script>
 </head>
 <body>
   <div class="ambient-glows" aria-hidden="true">
@@ -1341,10 +1343,10 @@
   }
 </script>
   <script src="assets/nav.js?v=2"></script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.57" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.58" defer></script>
 
 <script>
-/* akino-ui-polish v4.9.57: reveal halus saat scroll (transform/opacity saja). */
+/* akino-ui-polish v4.9.58: reveal halus saat scroll (transform/opacity saja). */
 (function(){try{
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!('IntersectionObserver' in window))return;
@@ -1361,6 +1363,6 @@
   });
 }catch(e){}})();
 </script>
-<script src="/notif-stock.js?v=4.9.57" defer></script>
+<script src="/notif-stock.js?v=4.9.58" defer></script>
 </body>
 </html>

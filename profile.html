@@ -23,8 +23,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
-  <link rel="manifest" href="/manifest.json?v=4.9.57" />
-  <meta name="theme-color" content="#3B82F6" />
+  <link rel="manifest" href="/manifest.json?v=4.9.58" />
+  <meta name="theme-color" content="#14120f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" href="https://res.cloudinary.com/d39mdjct/image/upload/w_180,h_180,c_fit/v1783493763/apk_pgxcmo.png" />
@@ -34,7 +34,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.57"></script>
+  <script src="firebase-init.js?v=4.9.58"></script>
   <style>
     * {
       margin: 0;
@@ -71,7 +71,7 @@
       height: 500px;
       top: -200px;
       left: -150px;
-      background: #3B82F6;
+      background: #ff6a2b;
       animation: float1 14s ease-in-out infinite;
     }
     .ambient .glow-2 {
@@ -115,8 +115,8 @@
       transition: all 0.3s ease;
     }
     .profile-container:hover {
-      border-color: rgba(59, 130, 246, 0.15);
-      box-shadow: 0 20px 80px rgba(59, 130, 246, 0.05);
+      border-color: rgba(255, 106, 43, 0.15);
+      box-shadow: 0 20px 80px rgba(255, 106, 43, 0.05);
     }
     .back-link {
       display: inline-flex;
@@ -132,8 +132,8 @@
       border-radius: 6px;
     }
     .back-link:hover {
-      color: #3B82F6;
-      background: rgba(59, 130, 246, 0.08);
+      color: #ff6a2b;
+      background: rgba(255, 106, 43, 0.08);
     }
     .back-link i {
       font-size: 0.65rem;
@@ -150,13 +150,13 @@
       width: 72px;
       height: 72px;
       border-radius: 50%;
-      background: linear-gradient(145deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.05));
-      border: 2px solid rgba(59, 130, 246, 0.2);
+      background: linear-gradient(145deg, rgba(255, 106, 43, 0.2), rgba(255, 106, 43, 0.05));
+      border: 2px solid rgba(255, 106, 43, 0.2);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 2rem;
-      color: #3B82F6;
+      color: #ff6a2b;
       flex-shrink: 0;
       overflow: hidden;
     }
@@ -197,15 +197,15 @@
       color: var(--fg);
     }
     .section-title i {
-      color: #3B82F6;
+      color: #ff6a2b;
       font-size: 0.8rem;
     }
     .section-title .count {
       font-size: 0.6rem;
       padding: 0.1rem 0.5rem;
       border-radius: 50px;
-      background: rgba(59, 130, 246, 0.12);
-      color: #3B82F6;
+      background: rgba(255, 106, 43, 0.12);
+      color: #ff6a2b;
       font-weight: 600;
     }
     .empty-state {
@@ -248,7 +248,7 @@
     }
     .history-item:hover {
       background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(59, 130, 246, 0.15);
+      border-color: rgba(255, 106, 43, 0.15);
     }
     .history-item .thumb {
       width: 36px;
@@ -282,7 +282,7 @@
     }
     .history-item .ch-num {
       font-size: 0.65rem;
-      color: #3B82F6;
+      color: #ff6a2b;
       font-weight: 600;
       flex-shrink: 0;
     }
@@ -309,13 +309,13 @@
       min-width: 100px;
     }
     .profile-actions .btn-primary {
-      background: linear-gradient(145deg, #3B82F6, #2563eb);
+      background: linear-gradient(145deg, #ff6a2b, #e85a1e);
       color: #fff;
-      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.2);
+      box-shadow: 0 4px 20px rgba(255, 106, 43, 0.2);
     }
     .profile-actions .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 32px rgba(59, 130, 246, 0.3);
+      box-shadow: 0 8px 32px rgba(255, 106, 43, 0.3);
     }
     .profile-actions .btn-primary:active {
       transform: scale(0.97);
@@ -365,10 +365,10 @@
       gap: 0.6rem;
       animation: slideInToast 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       font-size: 0.82rem;
-      border-left: 3px solid #3B82F6;
+      border-left: 3px solid #ff6a2b;
     }
     .toast i {
-      color: #3B82F6;
+      color: #ff6a2b;
       font-size: 0.9rem;
     }
     .toast.error {
@@ -439,15 +439,15 @@
       }
     }
   
-    /* === Akino UI polish v4.9.57 (Kantor Web, 26 Des 2026) profile ===
+    /* === Akino UI polish v4.9.58 (Kantor Web, 26 Des 2026) profile ===
        Audit HP390/PC1280: back-link 20px, tombol 33-39px, teks kosong
        redup, tombol utama bergaris bawah. */
     :root{color-scheme:dark}
     html{-webkit-text-size-adjust:100%}
     body{line-height:1.6;-webkit-tap-highlight-color:transparent}
     h1,h2,h3{line-height:1.2;text-wrap:balance}
-    ::selection{background:#ffdd57;color:#14141f}
-    :focus-visible{outline:2px solid #ffdd57;outline-offset:2px;border-radius:6px}
+    ::selection{background:#ff6a2b;color:#14141f}
+    :focus-visible{outline:2px solid #ff6a2b;outline-offset:2px;border-radius:6px}
     @keyframes akFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
     .profile-card,.profile-container,.container{animation:akFadeUp .55s ease both}
     .back-link{min-height:44px;display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .2rem}
@@ -463,6 +463,8 @@
       *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     }
   </style>
+<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.58">
+<script src="assets/akino-motion.js?v=4.9.58" defer></script>
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Profil Saya – Akino Store</h1>
@@ -588,7 +590,7 @@
             div.className = 'history-item';
             const coverHtml = item.coverUrl ?
               `<img src="${item.coverUrl}" alt="${item.mangaTitle}" />` :
-              '<i class="fas fa-book" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#3B82F6;font-size:0.8rem;"></i>';
+              '<i class="fas fa-book" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#ff6a2b;font-size:0.8rem;"></i>';
             div.innerHTML = `
               <div class="thumb">${coverHtml}</div>
               <div class="info"><div class="title">${item.mangaTitle || 'Manga'}</div><div class="meta">Ch. ${item.lastChapterNum || '?'}</div></div>
@@ -614,7 +616,7 @@
                 div.className = 'history-item';
                 const coverHtml = item.coverUrl ?
                   `<img src="${item.coverUrl}" alt="${item.mangaTitle}" />` :
-                  '<i class="fas fa-book" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#3B82F6;font-size:0.8rem;"></i>';
+                  '<i class="fas fa-book" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#ff6a2b;font-size:0.8rem;"></i>';
                 div.innerHTML = `
                   <div class="thumb">${coverHtml}</div>
                   <div class="info"><div class="title">${item.mangaTitle || 'Manga'}</div><div class="meta">Ch. ${item.lastChapterNum || '?'}</div></div>
@@ -747,7 +749,7 @@
     });
   }
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.57" defer></script>
-<script src="/notif-stock.js?v=4.9.57" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.58" defer></script>
+<script src="/notif-stock.js?v=4.9.58" defer></script>
 </body>
 </html>
