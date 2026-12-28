@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Baca chapter manga dengan nyaman.">
   <meta name="twitter:image" content="https://akinoch.my.id/assets/preview/catalog-manga.webp">
   <meta name="description" content="Baca chapter manga dengan nyaman." />
-  <link rel="manifest" href="/manifest.json?v=4.9.56" />
+  <link rel="manifest" href="/manifest.json?v=4.9.57" />
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -34,7 +34,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.56"></script>
+  <script src="firebase-init.js?v=4.9.57"></script>
   <style>
     :root {
       --bg-primary: #0a0a0f;
@@ -992,12 +992,12 @@
       .reader-images.page .click-area .half .hint { font-size:0.55rem; padding:0.2rem 0.5rem; }
     }
   
-    /* akino-color-scheme v4.9.56: picker dropdown native ikut tema gelap */
+    /* akino-color-scheme v4.9.57: picker dropdown native ikut tema gelap */
     :root{color-scheme:dark}
     body.light,[data-theme="light"],.light-theme{color-scheme:light}
     select{min-height:44px}
   
-    /* === Akino UI polish v4.9.56 (Kantor Web, 25 Des 2026) ===
+    /* === Akino UI polish v4.9.57 (Kantor Web, 25 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     :root{color-scheme:dark}
@@ -1046,11 +1046,11 @@
       .back-btn:hover,.btn-submit-comment:hover{transform:translateY(-1px);filter:brightness(1.06)}
     }
   </style>
-  <link rel="stylesheet" href="assets/site.css?v=4.9.56">
-  <script src="assets/theme-sync.js?v=4.9.56" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=4.9.57">
+  <script src="assets/theme-sync.js?v=4.9.57" defer></script>
 <style id="manga-pro-20261229">
 /* Manga profesional 29 Des 2026: toolbar katalog, chip filter, cover 18+ buram */
-.mature-cover{filter:blur(18px) saturate(.65);transform:scale(1.1);transition:filter .25s ease,transform .25s ease}
+.mature-cover{filter:none;transform:none}
 .mature-cover.revealed{filter:none;transform:none}
 .catalog-toolbar{margin:1rem 0 .5rem;padding:1rem;border:1px solid var(--border-color,var(--border,#2a2a35));border-radius:16px;background:var(--bg-card,#17171f)}
 .catalog-toolbar h2{font-size:1rem;margin:0 0 .25rem}
@@ -1218,6 +1218,7 @@
 .reader-header .right{flex-wrap:wrap!important;overflow:visible!important;justify-content:flex-end}
 @media(max-width:640px){.reader-header{align-items:flex-start}.reader-header .title{max-width:44vw!important}.load-progress{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
 </style>
+  <link rel="stylesheet" href="assets/manga-dropdown.css?v=4.9.57">
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Baca Chapter Manga – Akino Store</h1>
@@ -2130,7 +2131,7 @@
 
         currentPageIndex = 0;
         renderImages(currentMode);
-        chapterSelect.value = chapterId;
+        chapterSelect.value = chapterId; window.akinoSelectRefresh && window.akinoSelectRefresh(chapterSelect);
 
         const chapterData = allChapters.find(c => c.id === chapterId);
         if (chapterData) {
@@ -2432,6 +2433,7 @@
         chapterSelect.appendChild(opt);
       });
 
+      window.akinoSelectRefresh && window.akinoSelectRefresh(chapterSelect);
       chapterSelect.addEventListener('change', (e) => goToChapter(e.target.value));
       const idxNow = allChapters.findIndex(c => c.id === chapterId);
       const prevBtn = document.getElementById('prevChapterBtn');
@@ -2478,10 +2480,10 @@
     });
   }
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.56" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.57" defer></script>
 
 <script>
-/* akino-ui-polish v4.9.56: reveal halus saat scroll (transform/opacity saja). */
+/* akino-ui-polish v4.9.57: reveal halus saat scroll (transform/opacity saja). */
 (function(){try{
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!('IntersectionObserver' in window))return;
@@ -2498,7 +2500,8 @@
   });
 }catch(e){}})();
 </script>
-<script src="/notif-stock.js?v=4.9.56" defer></script>
+<script src="assets/manga-dropdown.js?v=4.9.57" defer></script>
+<script src="/notif-stock.js?v=4.9.57" defer></script>
 <script id="reader-minimalis-20261229">
 /* Ketuk area gambar reader: sembunyi/tampil kontrol (mode scroll saja, mode page punya navigasi sendiri) */
 (function(){var img=document.getElementById('readerImages'),head=document.getElementById('readerHeader');if(!img||!head)return;img.addEventListener('click',function(e){if(img.classList.contains('page'))return;if(e.target.closest('a,button,select'))return;head.classList.toggle('controls-hidden');});})();

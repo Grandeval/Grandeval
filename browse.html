@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Cari dan filter manga, manhwa, manhua berdasarkan genre, origin, status, dan lainnya.">
   <meta name="twitter:image" content="https://akinoch.my.id/assets/preview/catalog-manga.webp">
   <meta name="description" content="Cari dan filter manga, manhwa, manhua berdasarkan genre, origin, status, dan lainnya." />
-  <link rel="manifest" href="/manifest.json?v=4.9.56" />
+  <link rel="manifest" href="/manifest.json?v=4.9.57" />
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -34,7 +34,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.56"></script>
+  <script src="firebase-init.js?v=4.9.57"></script>
   <style>
     :root {
       --bg-primary: #0a0a0f;
@@ -607,12 +607,12 @@
       .search-bar .btn-search, .search-bar .btn-reset-search { font-size:0.7rem; padding:0.3rem 0.6rem; }
     }
   
-    /* akino-color-scheme v4.9.56: picker dropdown native ikut tema gelap */
+    /* akino-color-scheme v4.9.57: picker dropdown native ikut tema gelap */
     :root{color-scheme:dark}
     body.light,[data-theme="light"],.light-theme{color-scheme:light}
     select{min-height:44px}
   
-    /* === Akino UI polish v4.9.56 (Kantor Web, 24 Des 2026) ===
+    /* === Akino UI polish v4.9.57 (Kantor Web, 24 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     :root{color-scheme:dark}
@@ -657,11 +657,11 @@
       .manga-card:hover{transform:translateY(-4px)}
     }
   </style>
-  <link rel="stylesheet" href="assets/site.css?v=4.9.56">
-  <script src="assets/theme-sync.js?v=4.9.56" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=4.9.57">
+  <script src="assets/theme-sync.js?v=4.9.57" defer></script>
 <style id="manga-pro-20261229">
 /* Manga profesional 29 Des 2026: toolbar katalog, chip filter, cover 18+ buram */
-.mature-cover{filter:blur(18px) saturate(.65);transform:scale(1.1);transition:filter .25s ease,transform .25s ease}
+.mature-cover{filter:none;transform:none}
 .mature-cover.revealed{filter:none;transform:none}
 .catalog-toolbar{margin:1rem 0 .5rem;padding:1rem;border:1px solid var(--border-color,var(--border,#2a2a35));border-radius:16px;background:var(--bg-card,#17171f)}
 .catalog-toolbar h2{font-size:1rem;margin:0 0 .25rem}
@@ -807,6 +807,7 @@
 }
 
 </style>
+  <link rel="stylesheet" href="assets/manga-dropdown.css?v=4.9.57">
 </head>
 <body>
 
@@ -1032,10 +1033,19 @@
       updateMatureUI();
     });
 
+    function syncGenre18Option() {
+      if (!genreFilter) return;
+      let opt = genreFilter.querySelector('option[value="18+"]');
+      if (showMature && !opt) { opt = document.createElement('option'); opt.value = '18+'; opt.textContent = '🔞 18+'; genreFilter.insertBefore(opt, genreFilter.options[1] || null); }
+      if (!showMature && opt) { if (genreFilter.value === '18+') genreFilter.value = ''; if (typeof state !== 'undefined' && state.genre === '18+') state.genre = ''; opt.remove(); }
+      window.akinoSelectRefresh && window.akinoSelectRefresh(genreFilter);
+    }
     function updateMatureUI() {
       matureToggleBtn.classList.toggle('active', showMature);
       matureToggleLabel.textContent = showMature ? '18+ Aktif' : '18+ Mati';
       if (matureFilter) matureFilter.value = showMature ? 'on' : 'off';
+      syncGenre18Option();
+      document.querySelectorAll('select').forEach(el => window.akinoSelectRefresh && window.akinoSelectRefresh(el));
     }
 
     function getTitle(attrs) {
@@ -1211,7 +1221,9 @@
           'includes[]': ['cover_art', 'artist', 'author'],
           order: { [state.sort]: 'desc' },
         };
-        if (showMature) {
+        if (showMature && state.genre === '18+') {
+          params['contentRating[]'] = ['erotica', 'pornographic'];
+        } else if (showMature) {
           params['contentRating[]'] = ['safe', 'suggestive', 'erotica', 'pornographic'];
         } else {
           params['contentRating[]'] = ['safe', 'suggestive'];
@@ -1219,7 +1231,7 @@
         if (state.searchQuery.trim()) {
           params.title = state.searchQuery.trim();
         }
-        if (state.genre) {
+        if (state.genre && state.genre !== '18+') {
           const allGenres = await fetchGenres();
           const found = allGenres.find(g =>
             g.attributes.name.en?.toLowerCase() === state.genre.toLowerCase() ||
@@ -1308,11 +1320,11 @@
       if (!activeChips) return;
       const chips = [];
       if (state.searchQuery) chips.push(['q', '“' + state.searchQuery + '”']);
-      if (state.genre) chips.push(['genre', state.genre]);
+      if (state.genre) chips.push(['genre', state.genre === '18+' ? '🔞 Genre 18+' : state.genre]);
       if (state.origin) chips.push(['origin', getOriginLabel(state.origin)]);
       if (state.status) chips.push(['status', getStatusLabel(state.status)]);
       if (state.lang !== 'id') chips.push(['lang', state.lang === 'en' ? 'Chapter EN' : 'ID + EN']);
-      if (showMature) chips.push(['mature', '18+ Aktif']);
+      if (showMature && state.genre !== '18+') chips.push(['mature', '18+ Aktif']);
       if (state.sort !== 'latestUploadedChapter') chips.push(['sort', sortFilter.options[sortFilter.selectedIndex]?.textContent || state.sort]);
       activeChips.innerHTML = chips.map(([k, v]) => `<span class="active-chip">${v}<button type="button" data-clear="${k}" aria-label="Hapus filter ${v}">×</button></span>`).join('');
       activeChips.querySelectorAll('[data-clear]').forEach(b => b.addEventListener('click', () => {
@@ -1411,6 +1423,7 @@
       langFilter.value = 'id';
       searchInput.value = '';
       state.searchQuery = '';
+      document.querySelectorAll('select').forEach(el => window.akinoSelectRefresh && window.akinoSelectRefresh(el));
       applyFilters();
     }
 
@@ -1477,6 +1490,7 @@
     resetSearchBtn.addEventListener('click', function() {
       searchInput.value = '';
       state.searchQuery = '';
+      document.querySelectorAll('select').forEach(el => window.akinoSelectRefresh && window.akinoSelectRefresh(el));
       applyFilters();
     });
     searchInput.addEventListener('keydown', (e) => {
@@ -1511,6 +1525,9 @@
           if (name === genreParam) opt.selected = true;
           genreFilter.appendChild(opt);
         });
+        syncGenre18Option();
+        if (genreParam === '18+' && showMature) genreFilter.value = '18+';
+        document.querySelectorAll('select').forEach(el => window.akinoSelectRefresh && window.akinoSelectRefresh(el));
 
         if (originParam) originFilter.value = originParam;
         if (statusParam) statusFilter.value = statusParam;
@@ -1576,10 +1593,10 @@
     });
   }
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.56" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.57" defer></script>
 
 <script>
-/* akino-ui-polish v4.9.56: reveal halus saat scroll (transform/opacity saja). */
+/* akino-ui-polish v4.9.57: reveal halus saat scroll (transform/opacity saja). */
 (function(){try{
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!('IntersectionObserver' in window))return;
@@ -1596,6 +1613,7 @@
   });
 }catch(e){}})();
 </script>
-<script src="/notif-stock.js?v=4.9.56" defer></script>
+<script src="assets/manga-dropdown.js?v=4.9.57" defer></script>
+<script src="/notif-stock.js?v=4.9.57" defer></script>
 </body>
 </html>
