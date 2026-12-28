@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="Download wallpaper gratis berkualitas tinggi untuk HP dan desktop di Akino Store.">
   <meta name="twitter:image" content="https://akinoch.my.id/assets/preview/service-wallpaper.webp">
     <link rel="icon" href="https://res.cloudinary.com/d39mdjct/image/upload/v1783478697/icon_tnzy32.ico" />
-    <link rel="manifest" href="/manifest.json?v=4.9.58" />
+    <link rel="manifest" href="/manifest.json?v=4.9.59" />
     <meta name="theme-color" content="#14120f" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -40,7 +40,7 @@
     </script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js">
     </script>
-    <script src="firebase-init.js?v=4.9.58"></script>
+    <script src="firebase-init.js?v=4.9.59"></script>
 
 
     
@@ -1147,17 +1147,17 @@
             }
         }
     
-    /* akino-color-scheme v4.9.58: picker dropdown native ikut tema gelap */
+    /* akino-color-scheme v4.9.59: picker dropdown native ikut tema gelap */
     :root{color-scheme:dark}
     body.light,[data-theme="light"],.light-theme{color-scheme:light}
     select{min-height:44px}
   </style>
-  <link rel="stylesheet" href="assets/site.css?v=4.9.58">
-  <script src="assets/theme-sync.js?v=4.9.58" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=4.9.59">
+  <script src="assets/theme-sync.js?v=4.9.59" defer></script>
 
   <style>
 
-    /* === Akino UI polish v4.9.58 (Kantor Web, 19 Des 2026) ===
+    /* === Akino UI polish v4.9.59 (Kantor Web, 19 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -1201,20 +1201,22 @@
     .load-more-btn{min-height:48px;padding:.75rem 2.2rem}
     .wallpaper-hero{padding:2rem 0 1.25rem}
   </style>
-<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.58">
-<script src="assets/akino-motion.js?v=4.9.58" defer></script>
+<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.59">
+<link rel="stylesheet" href="assets/akino-layout.css?v=4.9.59">
+<script src="assets/akino-motion.js?v=4.9.59" defer></script>
+<script src="assets/akino-layout.js?v=4.9.59" defer></script>
 </head>
 <body>
 
     <!-- ===== NAVBAR ===== -->
     <nav class="navbar" id="navbar">
         <div class="navbar-inner">
-            <a href="index.html?v=4.9.58" class="logo"><i class="fas fa-store"></i> Akino <span>Store</span></a>
+            <a href="index.html?v=4.9.59" class="logo"><i class="fas fa-store"></i> Akino <span>Store</span></a>
             <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html?v=4.9.58">Home</a></li>
-                <li><a href="manga.html?v=4.9.58">Manga</a></li>
-                <li><a href="wallpaper.html?v=4.9.58" class="active">Wallpaper</a></li>
-                <li><a href="about.html?v=4.9.58">About</a></li>
+                <li><a href="index.html?v=4.9.59">Home</a></li>
+                <li><a href="manga.html?v=4.9.59">Manga</a></li>
+                <li><a href="wallpaper.html?v=4.9.59" class="active">Wallpaper</a></li>
+                <li><a href="about.html?v=4.9.59">About</a></li>
                 <li><a href="https://wa.me/6289687163314" target="_blank">Contact</a></li>
             </ul>
             <div class="nav-actions">
@@ -1225,10 +1227,10 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-        <a href="index.html?v=4.9.58">Home</a>
-        <a href="manga.html?v=4.9.58">Manga</a>
-        <a href="wallpaper.html?v=4.9.58" class="active">Wallpaper</a>
-        <a href="about.html?v=4.9.58">About</a>
+        <a href="index.html?v=4.9.59">Home</a>
+        <a href="manga.html?v=4.9.59">Manga</a>
+        <a href="wallpaper.html?v=4.9.59" class="active">Wallpaper</a>
+        <a href="about.html?v=4.9.59">About</a>
         <a href="https://wa.me/6289687163314" target="_blank">Contact</a>
     </div>
 
@@ -1684,7 +1686,7 @@
 
             // Wallpaper harian Kantor Web Akinoch (wallpapers-daily.json) digabung
             // dengan koleksi Firestore; urut terbaru di atas, dedupe per imageUrl.
-            var dailyPromise = fetch('wallpapers-daily.json?v=4.9.58')
+            var dailyPromise = fetch('wallpapers-daily.json?v=4.9.59')
                 .then(function(r) { return r.ok ? r.json() : []; })
                 .catch(function() { return []; });
             var firestorePromise = db.collection('wallpapers')
@@ -1743,7 +1745,7 @@
                     sessionStorage.removeItem('sw_reloaded');
                 }, 10000);
             } else {
-                navigator.serviceWorker.register('/sw.js?v=4.9.58')
+                navigator.serviceWorker.register('/sw.js?v=4.9.59')
                     .then(function(reg) {
                         console.log('✅ SW registered');
                         reg.update();
@@ -1763,7 +1765,7 @@
     </script>
 
 <script>
-/* akino-ui-polish v4.9.58: reveal halus saat scroll (transform/opacity saja).
+/* akino-ui-polish v4.9.59: reveal halus saat scroll (transform/opacity saja).
    Elemen hanya disembunyikan sesudah JS jalan + di bawah layar, jadi tanpa
    JS / reduced-motion konten tetap tampil normal. */
 (function(){try{
@@ -1790,7 +1792,7 @@
   }
 }catch(e){}})();
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.58" defer></script>
-<script src="/notif-stock.js?v=4.9.58" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.59" defer></script>
+<script src="/notif-stock.js?v=4.9.59" defer></script>
 </body>
 </html>
