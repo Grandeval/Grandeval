@@ -21,7 +21,7 @@
   }
 })();
 
-/* Bottom nav mobile + paksa SW versi baru (v4.9.60) */
+/* Bottom nav mobile + paksa SW versi baru (4.9.61) */
 (function(){
   var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
   if(['reader.html','admin.html','login.html','profile.html','manga.html','browse.html','detail.html','bookmarks.html'].indexOf(page)<0){

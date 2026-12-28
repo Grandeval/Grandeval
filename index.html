@@ -22,7 +22,7 @@
   <meta name="description" content="Akino Store - Jasa digital terpercaya untuk game (Car Parking Multiplayer), sosial media, desain grafis, jastip titip jualan, dan baca manga/novel. Harga bersahabat, proses cepat, aman. 1000+ pelanggan puas.">
   <meta name="keywords" content="jasa digital, game, CPM, sosial media, design, Car Parking Multiplayer, jastip, titip jual, baca manga, novel, Akino Store, akinoch">
 
-  <link rel="manifest" href="/manifest.json?v=4.9.60">
+  <link rel="manifest" href="/manifest.json?v=4.9.61">
   <meta name="theme-color" content="#14120f">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1214,13 +1214,13 @@
     }
     @media (min-width:769px) { .hero { padding:7rem 2rem 4rem; } }
   </style>
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.60">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.60">
-  <script src="assets/theme-sync.js?v=4.9.60" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.61">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.61">
+  <script src="assets/theme-sync.js?v=4.9.61" defer></script>
 
   <style>
 
-    /* === Akino UI polish v4.9.60 (Kantor Web, 19 Des 2026) ===
+    /* === Akino UI polish 4.9.61 (Kantor Web, 19 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -1347,10 +1347,10 @@
       .service-media-cta{font-size:.56rem;padding:.16rem .45rem}
     }
   </style>
-<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.60">
-<link rel="stylesheet" href="assets/akino-layout.css?v=4.9.60">
-<script src="assets/akino-motion.js?v=4.9.60" defer></script>
-<script src="assets/akino-layout.js?v=4.9.60" defer></script>
+<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.61">
+<link rel="stylesheet" href="assets/akino-layout.css?v=4.9.61">
+<script src="assets/akino-motion.js?v=4.9.61" defer></script>
+<script src="assets/akino-layout.js?v=4.9.61" defer></script>
 </head>
 <body>
 
@@ -1382,11 +1382,11 @@
   </nav>
 
   <section class="hero" aria-label="Hero section">
-    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+    
     <div class="hero-content">
-      <div class="hero-badge"><i class="fas fa-layer-group"></i> Satu Tempat, Semua Kebutuhan Digital</div>
-      <h1>Jasa Digital &amp; <span class="accent">Baca Manga</span>, <br>Satu Tempat</h1>
-      <p>Design, sosial media, mini landing page UMKM, jastip, wallpaper, manga, dan stok mobil. Pilih pintu di bawah, lalu pesan atau unduh tanpa ribet.</p>
+      <div class="hero-badge"><i class="fas fa-store"></i> Akino Store — jasa digital</div>
+      <h1>Jasa CPM, Stock Mobil &amp; <span class="accent">Design</span></h1>
+      <p>Item Car Parking Multiplayer, stock mobil, design, sosial media, dan jastip. Pesan lewat WhatsApp. Manga dan wallpaper ada di menu bawah.</p>
 
       <div class="hero-actions">
         <a href="#services" class="btn btn-primary"><i class="fas fa-arrow-right"></i> Lihat Layanan</a>
@@ -1952,6 +1952,7 @@
     }
 
     var canvas = document.getElementById('heroCanvas');
+    if(canvas){
     var ctx = canvas.getContext('2d');
     var particles = [];
     var mouse = { x: -1000, y: -1000 };
@@ -2032,6 +2033,7 @@
       requestAnimationFrame(animateParticles);
     }
     animateParticles();
+    }
 
     var deferredPrompt;
     var installBtn = document.getElementById('installBtn');
@@ -2098,7 +2100,7 @@
   <script src="assets/nav.js?v=2"></script>
 
 <script>
-/* akino-ui-polish v4.9.60: reveal halus saat scroll (transform/opacity saja).
+/* akino-ui-polish 4.9.61: reveal halus saat scroll (transform/opacity saja).
    Elemen hanya disembunyikan sesudah JS jalan + di bawah layar, jadi tanpa
    JS / reduced-motion konten tetap tampil normal. */
 (function(){try{
@@ -2125,7 +2127,7 @@
   }
 }catch(e){}})();
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.60" defer></script>
-<script src="/notif-stock.js?v=4.9.60" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.61" defer></script>
+<script src="/notif-stock.js?v=4.9.61" defer></script>
 </body>
 </html>

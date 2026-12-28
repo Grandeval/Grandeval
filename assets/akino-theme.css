@@ -1,17 +1,17 @@
-/* Akino Pit Lane — tema bersama akinoch.my.id (29 Des 2026)
-   Arang hangat + krem kertas + oranye sinyal. Flat, tanpa gradasi ungu-biru/glow AI generik. */
+/* Akino Terang — tema bersama akinoch.my.id (29 Des 2026, koreksi Bos: arang terlalu gelap)
+   Krem hangat terang + teks arang + oranye sinyal secukupnya. Flat, tanpa gradasi/glow/jaring AI generik. */
 :root{
-  --bg:#14120f;--bg-primary:#14120f;--bg-secondary:#1c1a16;--bg-elevated:#1c1a16;--bg-el:#1c1a16;
-  --surface:#1c1a16;--surface-2:#24211b;--bg-card:#1e1b16;--bg-card-hover:#26221b;
-  --fg:#f5efe3;--fg-primary:#f5efe3;--fg-dim:#d8d0bf;--fg-secondary:#b3ab99;--fg-muted:#8f8776;
-  --muted:#a79e8b;--muted-light:#c2b9a4;--muted-dim:#8f8776;
-  --accent:#ff6a2b;--accent-hover:#ff7f45;--accent-ink:#1a120a;--accent-dim:rgba(255,106,43,.13);--accent-glow:rgba(255,106,43,.14);
-  --border:rgba(245,239,227,.13);--line:rgba(245,239,227,.13);
-  --nav-bg:rgba(20,18,15,.88);--nav-solid:#14120f;
-  --blue:#ff6a2b;--coral:#ff6a2b;--info:#e8b34b;--success:#3ecf7a;--mint:#3ecf7a;
-  --paper:#f5efe3;--paper-ink:#1c1a16;
+  --bg:#f7f2e9;--bg-primary:#f7f2e9;--bg-secondary:#fffdf8;--bg-elevated:#fffdf8;--bg-el:#fffdf8;
+  --surface:#fffdf8;--surface-2:#efe7d8;--bg-card:#fffdf8;--bg-card-hover:#fbf6ec;
+  --fg:#241f18;--fg-primary:#241f18;--fg-dim:#453d31;--fg-secondary:#625a4c;--fg-muted:#7d7466;
+  --muted:#6b6254;--muted-light:#57503f;--muted-dim:#7d7466;
+  --accent:#bc3f08;--accent-hover:#a53707;--accent-ink:#fff7ee;--accent-dim:rgba(217,78,15,.1);--accent-glow:rgba(217,78,15,.1);
+  --border:rgba(36,31,24,.14);--line:rgba(36,31,24,.14);
+  --nav-bg:rgba(247,242,233,.92);--nav-solid:#f7f2e9;
+  --blue:#bc3f08;--coral:#bc3f08;--info:#9a6a00;--success:#178a4c;--mint:#178a4c;
+  --paper:#f7f2e9;--paper-ink:#241f18;
   --radius:14px;--radius-sm:10px;--radius-lg:18px;--radius-xl:22px;
-  --shadow-sm:0 4px 16px rgba(0,0,0,.28);--shadow:0 16px 40px rgba(0,0,0,.38);--shadow-lg:0 24px 56px rgba(0,0,0,.45);
+  --shadow-sm:0 4px 16px rgba(36,31,24,.08);--shadow:0 16px 40px rgba(36,31,24,.13);--shadow-lg:0 24px 56px rgba(36,31,24,.16);
   --font:'DM Sans',system-ui,sans-serif;--font-body:'DM Sans',system-ui,sans-serif;--font-display:'Space Grotesk','DM Sans',sans-serif;
 }
 body.light-theme,html[data-theme="light"] body{
@@ -19,9 +19,9 @@ body.light-theme,html[data-theme="light"] body{
   --surface:#fffdf7;--surface-2:#efe8da;--bg-card:#fffdf7;--bg-card-hover:#fbf6ec;
   --fg:#211d16;--fg-primary:#211d16;--fg-dim:#423c30;--fg-secondary:#5c5546;--fg-muted:#7d7565;
   --muted:#6b6353;--muted-light:#7d7565;--muted-dim:#7d7565;
-  --accent:#d94e0f;--accent-hover:#bf4309;--accent-ink:#fff7ee;--accent-dim:rgba(217,78,15,.1);--accent-glow:rgba(217,78,15,.12);
+  --accent:#bc3f08;--accent-hover:#a53707;--accent-ink:#fff7ee;--accent-dim:rgba(217,78,15,.1);--accent-glow:rgba(217,78,15,.12);
   --border:rgba(33,29,22,.14);--line:rgba(33,29,22,.14);
-  --nav-bg:rgba(246,241,231,.9);--nav-solid:#f6f1e7;--blue:#d94e0f;--coral:#d94e0f;--info:#9a6a00;
+  --nav-bg:rgba(246,241,231,.9);--nav-solid:#f6f1e7;--blue:#bc3f08;--coral:#bc3f08;--info:#9a6a00;
   --shadow-sm:0 4px 16px rgba(33,29,22,.08);--shadow:0 16px 40px rgba(33,29,22,.13);--shadow-lg:0 24px 56px rgba(33,29,22,.16);
 }
 body{background:var(--bg);color:var(--fg);font-family:var(--font-body);-webkit-font-smoothing:antialiased}
@@ -57,3 +57,20 @@ a.ch-item{display:block}
 .reader-end a{display:inline-flex;align-items:center;min-height:36px;padding:.35rem .8rem;margin:.2rem;border:1px solid var(--border);border-radius:999px;color:var(--fg);text-decoration:none;font-size:.82rem}
 .read-btn,.ch-read{display:inline-flex;align-items:center;justify-content:center}
 button,.btn{box-shadow:none!important}
+
+/* manga/reader tetap gelap nyaman baca, arang hangat bukan hitam pekat */
+body.ak-manga,body.ak-browse,body.ak-detail,body.ak-reader,body.ak-bookmarks{
+  --bg:#211d18;--bg-primary:#211d18;--bg-secondary:#2a251f;--bg-elevated:#2a251f;--bg-el:#2a251f;
+  --surface:#2a251f;--surface-2:#342e26;--bg-card:#2a251f;--bg-card-hover:#332c24;
+  --fg:#f5efe3;--fg-primary:#f5efe3;--fg-dim:#ddd4c2;--fg-secondary:#beb4a0;--fg-muted:#9b927f;
+  --muted:#b3ab99;--muted-light:#d8d0bf;--muted-dim:#9b927f;
+  --accent:#ff7a3d;--accent-hover:#ff8f57;--accent-ink:#241207;--accent-dim:rgba(255,122,61,.14);
+  --border:rgba(245,239,227,.14);--line:rgba(245,239,227,.14);--nav-bg:rgba(33,29,24,.92);--nav-solid:#211d18;
+  background:var(--bg);color:var(--fg)}
+/* anti AI slop: tanpa jaring titik, gradasi tombol, glow */
+.hero-canvas{display:none!important}
+.hero::before{background:none!important}
+.btn-primary,.btn-download,.btn-install{background:var(--accent)!important;color:var(--accent-ink)!important;box-shadow:none!important}
+.hero h1 .accent{background:none!important;-webkit-text-fill-color:var(--accent)!important;color:var(--accent)!important}
+.promo-banner a{background:var(--surface)!important;border-radius:16px!important;box-shadow:none!important}
+.chat-float-btn{width:44px!important;height:44px!important;border-radius:50%!important;font-size:1.15rem!important;background:#1faa55!important;box-shadow:0 6px 18px rgba(36,31,24,.22)!important}

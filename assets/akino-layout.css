@@ -1,4 +1,4 @@
-/* Akino Layout v4.9.60 — rombak penempatan semua halaman (29 Des 2026)
+/* Akino Layout 4.9.61 — rombak penempatan semua halaman (29 Des 2026)
    Token easing/ukuran subset terinspirasi Open Props (argyleink/open-props, MIT):
    --ease-out-3, --ease-3, skala --size-* dipakai di bawah. */
 :root{--ease-out-3:cubic-bezier(0,0,.3,1);--ease-3:cubic-bezier(.25,0,.3,1);--size-2:.5rem;--size-3:1rem;--size-5:1.5rem;--size-7:2rem;--size-8:3rem;--ak-wrap:1180px}
@@ -91,7 +91,7 @@ body.ak-index .hero p{margin-inline:0!important;text-align:left}
 .toolbar,.unlimited-tools,.filter-bar,.catalog-toolbar{border-radius:18px!important}
 .unlimited-tools{padding:.7rem!important}
 
-/* ===== MOBILE KHUSUS v4.9.60 (Bos: HP terasa sama) =====
+/* ===== MOBILE KHUSUS 4.9.61 (Bos: HP terasa sama) =====
    Layout HP bukan tumpukan PC: bottom nav aplikasi, hero ringkas,
    layanan baris thumb kiri, hub geser horizontal, strip promo/rating rapat. */
 .ak-bottomnav{display:none}
@@ -106,7 +106,7 @@ body.ak-index .hero p{margin-inline:0!important;text-align:left}
  .back-to-top{bottom:calc(152px + env(safe-area-inset-bottom,0px))!important}
  .unlimited-cart-fab{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
  /* hero ringkas beda susunan */
- body.ak-index .hero{padding:1.1rem .9rem .9rem;background:radial-gradient(420px 240px at 85% -40px,var(--accent-dim),transparent 70%)}
+ body.ak-index .hero{padding:1.1rem .9rem .9rem;background:transparent}
  body.ak-index .hero-content{gap:.8rem}
  body.ak-index .hero-badge{font-size:.68rem;padding:.32rem .65rem}
  body.ak-index .hero h1{font-size:2.05rem!important;margin:.55rem 0 .45rem}
@@ -115,10 +115,10 @@ body.ak-index .hero p{margin-inline:0!important;text-align:left}
  body.ak-index .hero-actions::-webkit-scrollbar{display:none}
  body.ak-index .hero-actions .btn{flex:0 0 auto;min-height:38px;padding:.5rem .95rem!important;font-size:.83rem;white-space:nowrap}
  body.ak-index .hero-install-note{display:none}
- body.ak-index .ak-hero-side{flex-direction:row;align-items:stretch;gap:.55rem}
- body.ak-index .promo-banner{flex:1.25;display:flex}
- body.ak-index .promo-banner a{height:100%}
- body.ak-index .trust-strip{flex:1;padding:.6rem .4rem}
+ body.ak-index .ak-hero-side{flex-direction:column;align-items:stretch;gap:.55rem;width:100%}
+ body.ak-index .promo-banner{display:block;width:100%}
+ body.ak-index .promo-banner a{height:auto;border-radius:16px!important;padding:.7rem .85rem!important;justify-content:flex-start!important;text-align:left}
+ body.ak-index .trust-strip{width:100%;padding:.55rem .4rem;border-radius:16px}
  body.ak-index .trust-strip-inner{gap:.2rem}
  body.ak-index .trust-num{font-size:.95rem}
  body.ak-index .trust-label{font-size:.6rem;line-height:1.25}
@@ -164,9 +164,23 @@ body.ak-index .hero p{margin-inline:0!important;text-align:left}
  .service-card>*{min-width:0}
  .service-media{width:104px;min-width:0}
  .service-media img{width:104px!important;max-width:104px}
- body.ak-index .promo-banner{flex:1}
- body.ak-index .trust-strip{flex:1.15}
+ body.ak-index .promo-banner{width:100%}
+ body.ak-index .trust-strip{width:100%}
  body.ak-index .trust-item{min-width:0}
  body.ak-index .trust-label{font-size:.55rem}
  body.ak-manga select,body.ak-browse select{background:var(--surface)!important;color:var(--fg)!important;min-height:38px;font-size:.82rem;border:1px solid var(--border)}
 }
+
+/* koreksi screenshot Bos 29 Des: promo+rating bertumpuk rapi, WA kecil di atas bottom nav */
+body.ak-index .ak-hero-side{max-width:560px}
+body.ak-index .promo-banner,body.ak-index .trust-strip{position:relative;transform:none}
+@media(max-width:640px){
+ body.ak-index .hero{padding-top:1rem}
+ body.ak-index .hero h1{font-size:1.9rem!important;line-height:1.12}
+ body.ak-index .ak-hero-side{max-width:none}
+ .chat-float{right:14px!important;bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;z-index:940!important}
+ .chat-float-label{display:none!important}
+ .ak-bottomnav{box-shadow:0 10px 28px rgba(36,31,24,.16)}
+}
+body.ak-index .trust-label{font-size:.69rem!important}
+body.ak-index .hero-badge{font-size:.72rem!important}
