@@ -1,4 +1,4 @@
-/* Akino Layout v4.9.59 — rombak penempatan semua halaman (29 Des 2026)
+/* Akino Layout v4.9.60 — rombak penempatan semua halaman (29 Des 2026)
    Token easing/ukuran subset terinspirasi Open Props (argyleink/open-props, MIT):
    --ease-out-3, --ease-3, skala --size-* dipakai di bawah. */
 :root{--ease-out-3:cubic-bezier(0,0,.3,1);--ease-3:cubic-bezier(.25,0,.3,1);--size-2:.5rem;--size-3:1rem;--size-5:1.5rem;--size-7:2rem;--size-8:3rem;--ak-wrap:1180px}
@@ -90,3 +90,83 @@ body.ak-index .hero p{margin-inline:0!important;text-align:left}
 .section-label::after,.section-title::after{margin-inline:0!important}
 .toolbar,.unlimited-tools,.filter-bar,.catalog-toolbar{border-radius:18px!important}
 .unlimited-tools{padding:.7rem!important}
+
+/* ===== MOBILE KHUSUS v4.9.60 (Bos: HP terasa sama) =====
+   Layout HP bukan tumpukan PC: bottom nav aplikasi, hero ringkas,
+   layanan baris thumb kiri, hub geser horizontal, strip promo/rating rapat. */
+.ak-bottomnav{display:none}
+@media(max-width:640px){
+ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+ body.ak-reader,body.ak-admin,body.ak-login{padding-bottom:0}
+ .ak-bottomnav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:950;background:var(--nav-bg);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:20px;padding:6px;box-shadow:var(--shadow)}
+ .ak-bottomnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:14px;color:var(--fg-secondary);text-decoration:none;font-size:.66rem;font-weight:600;line-height:1}
+ .ak-bottomnav a i{font-size:1.02rem}
+ .ak-bottomnav a.ak-active{background:var(--accent);color:var(--accent-ink)}
+ .chat-float{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+ .back-to-top{bottom:calc(152px + env(safe-area-inset-bottom,0px))!important}
+ .unlimited-cart-fab{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+ /* hero ringkas beda susunan */
+ body.ak-index .hero{padding:1.1rem .9rem .9rem;background:radial-gradient(420px 240px at 85% -40px,var(--accent-dim),transparent 70%)}
+ body.ak-index .hero-content{gap:.8rem}
+ body.ak-index .hero-badge{font-size:.68rem;padding:.32rem .65rem}
+ body.ak-index .hero h1{font-size:2.05rem!important;margin:.55rem 0 .45rem}
+ body.ak-index .hero p{font-size:.9rem;line-height:1.5;margin:0}
+ body.ak-index .hero-actions{flex-wrap:nowrap!important;overflow-x:auto;padding:.65rem 0 .2rem;scrollbar-width:none}
+ body.ak-index .hero-actions::-webkit-scrollbar{display:none}
+ body.ak-index .hero-actions .btn{flex:0 0 auto;min-height:38px;padding:.5rem .95rem!important;font-size:.83rem;white-space:nowrap}
+ body.ak-index .hero-install-note{display:none}
+ body.ak-index .ak-hero-side{flex-direction:row;align-items:stretch;gap:.55rem}
+ body.ak-index .promo-banner{flex:1.25;display:flex}
+ body.ak-index .promo-banner a{height:100%}
+ body.ak-index .trust-strip{flex:1;padding:.6rem .4rem}
+ body.ak-index .trust-strip-inner{gap:.2rem}
+ body.ak-index .trust-num{font-size:.95rem}
+ body.ak-index .trust-label{font-size:.6rem;line-height:1.25}
+ /* judul seksi ringkas garis oranye */
+ .section-label,.section-title,.hub-head,.section-header{padding-inline:.9rem}
+ .section-label h2,.section-title h2,.hub-head h2{font-size:1.35rem!important;margin:.2rem 0}
+ /* layanan: baris daftar thumb kiri, bukan kartu tegak gede */
+ .services-grid{grid-template-columns:1fr!important;gap:.55rem;padding-inline:.9rem}
+ .service-card{display:flex!important;flex-direction:row;align-items:stretch;gap:.75rem;padding:.55rem!important;border-radius:16px}
+ .service-media{flex:0 0 104px;border-radius:12px;overflow:hidden}
+ .service-media img{height:100%!important;aspect-ratio:auto!important}
+ .service-media-cta{display:none!important}
+ .service-card h3{font-size:.95rem;margin:.15rem 0 .25rem}
+ .service-card p{font-size:.78rem;line-height:1.45;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ body.ak-cpm .services-grid{grid-template-columns:1fr!important}
+ /* hub: geser horizontal snap */
+ body.ak-index .hub-grid,body.ak-katalog .hub-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:.2rem .9rem .8rem;scrollbar-width:none}
+ body.ak-index .hub-grid::-webkit-scrollbar{display:none}
+ body.ak-index .hub-card,body.ak-katalog .hub-card{flex:0 0 82%;scroll-snap-align:start}
+ /* halaman lain ringkas */
+ .page-hero,.catalog-intro,.wallpaper-hero,.browse-header,.page-header{padding:1rem .9rem .8rem!important;border-left-width:3px}
+ .page-hero h1,.catalog-intro h1,.wallpaper-hero h1,.browse-header h1{font-size:1.55rem!important}
+ .container,.unlimited-wrap,.p-wrap{padding-inline:.9rem}
+ .toolbar,.unlimited-tools,.filter-bar,.catalog-toolbar{top:52px;border-radius:16px!important;margin-inline:.9rem}
+ .unlimited-grid{gap:.55rem}
+ .manga-grid{gap:.5rem}
+ .wallpaper-grid{column-gap:.55rem}
+ .footer-grid{gap:1rem;padding:1.4rem .9rem}
+ .navbar .nav-links a{font-size:.8rem}
+}
+@media(max-width:640px){
+ body.ak-index .hero-actions{flex-wrap:wrap!important;overflow:visible}
+ body.ak-index .ak-hero-side{min-width:0}
+ body.ak-index .promo-banner,body.ak-index .trust-strip{min-width:0}
+ body.ak-index .promo-text{font-size:.78rem;line-height:1.35}
+ .service-card{display:grid!important;grid-template-columns:104px 1fr;grid-template-rows:auto auto;column-gap:.75rem;row-gap:.1rem}
+ .service-media{grid-row:1/3;height:100%}
+ .service-card h3{grid-column:2}
+ .service-card p{grid-column:2}
+}
+@media(max-width:640px){
+ .service-card{grid-template-columns:104px minmax(0,1fr)}
+ .service-card>*{min-width:0}
+ .service-media{width:104px;min-width:0}
+ .service-media img{width:104px!important;max-width:104px}
+ body.ak-index .promo-banner{flex:1}
+ body.ak-index .trust-strip{flex:1.15}
+ body.ak-index .trust-item{min-width:0}
+ body.ak-index .trust-label{font-size:.55rem}
+ body.ak-manga select,body.ak-browse select{background:var(--surface)!important;color:var(--fg)!important;min-height:38px;font-size:.82rem;border:1px solid var(--border)}
+}
