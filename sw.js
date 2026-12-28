@@ -3,11 +3,11 @@
 // ============================================================
 
 // 🔥 VERSI - Ganti angka ini setiap kali update
-const APP_VERSION = 'v4.9.52';
+const APP_VERSION = 'v4.9.53';
 const CACHE_NAME = `akino-store-${APP_VERSION}`;
 
 // 🖼️ Cache terpisah untuk gambar cover (stale-while-revalidate, maks ~100 entri)
-const COVERS_CACHE_NAME = 'akino-covers-v4.9.52';
+const COVERS_CACHE_NAME = 'akino-covers-v4.9.53';
 const COVERS_CACHE_MAX = 100;
 
 // Hapus entri terlama (cache.keys() urut dari yang paling lama dimasukkan)
@@ -237,7 +237,8 @@ self.addEventListener('push', event => {
     badge: 'https://res.cloudinary.com/d39mdjct/image/upload/v1783493763/apk_pgxcmo.png',
     vibrate: [100, 50, 100],
     data: {
-      url: data.url || '/'
+      // Tujuan klik mengikuti topic: manga -> manga.html, stock -> stockunlimited.html
+      url: data.url || (data.topic === 'manga' ? '/manga.html' : data.topic === 'stock' ? '/stockunlimited.html' : '/')
     }
   };
   event.waitUntil(
@@ -247,7 +248,16 @@ self.addEventListener('push', event => {
 
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  event.waitUntil(
-    clients.openWindow(event.notification.data.url || '/')
-  );
+  const target = new URL((event.notification.data && event.notification.data.url) || '/', self.location.origin);
+  const url = target.origin === self.location.origin ? target.href : self.location.origin + '/';
+  event.waitUntil((async () => {
+    const wins = await clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const win of wins) {
+      if (new URL(win.url).origin === self.location.origin && 'navigate' in win) {
+        await win.navigate(url);
+        return win.focus();
+      }
+    }
+    return clients.openWindow(url);
+  })());
 });
