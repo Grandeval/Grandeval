@@ -21,14 +21,14 @@
   }
 })();
 
-/* Bottom nav mobile + paksa SW versi baru (4.9.61) */
+/* Bottom nav mobile + paksa SW versi baru (4.9.62) */
 (function(){
   var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
-  if(['reader.html','admin.html','login.html','profile.html','manga.html','browse.html','detail.html','bookmarks.html'].indexOf(page)<0){
+  if(['reader.html','admin.html','login.html','profile.html'].indexOf(page)<0){
     var items=[['index.html','fa-house','Beranda'],['stockunlimited.html','fa-car','Stock'],['manga.html','fa-book-open','Manga'],['wallpaper.html','fa-image','Wallpaper'],['order.html','fa-cart-shopping','Order']];
     var nav=document.createElement('nav');nav.className='ak-bottomnav';nav.setAttribute('aria-label','Navigasi bawah');
     nav.innerHTML=items.map(function(it){
-      var active=(page===it[0]||(it[0]==='manga.html'&&['browse.html','detail.html','bookmarks.html'].indexOf(page)>=0))?' class="ak-active"':'';
+      var active=(page===it[0]||(it[0]==='manga.html'&&['manga.html','browse.html','detail.html','bookmarks.html'].indexOf(page)>=0))?' class="ak-active"':'';
       return '<a href="'+it[0]+'"'+active+'><i class="fas '+it[1]+'"></i>'+it[2]+'</a>';
     }).join('');
     document.body.appendChild(nav);
