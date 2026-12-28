@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Ribuan judul manga, manhwa, dan manhua terjemahan Indonesia &amp; Inggris. Baca gratis, bookmark, dan komentar.">
   <meta name="twitter:image" content="https://akinoch.my.id/assets/preview/catalog-manga.webp">
   <meta name="description" content="Baca manga, manhwa, dan manhua terjemahan Indonesia. Ribuan judul gratis dengan bookmark dan komentar." />
-  <link rel="manifest" href="/manifest.json?v=4.9.53" />
+  <link rel="manifest" href="/manifest.json?v=4.9.54" />
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -35,7 +35,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.53"></script>
+  <script src="firebase-init.js?v=4.9.54"></script>
   <style>
     :root {
       --bg-primary: #0f0f0f;
@@ -1090,7 +1090,7 @@
       .latest-item .detail h4 { font-size:0.65rem; }
     }
   
-    /* === Akino UI polish v4.9.53 (Kantor Web, 21 Des 2026) ===
+    /* === Akino UI polish v4.9.54 (Kantor Web, 21 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -1136,9 +1136,9 @@
     }
   .origin-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0 .25rem}.origin-tabs button{min-height:44px;padding:.55rem 1rem;border-radius:999px;border:1px solid var(--border,#333);background:var(--bg-card,#17171f);color:inherit;font:inherit;font-weight:700;cursor:pointer}.origin-tabs button[aria-selected="true"]{background:var(--accent,#e10600);border-color:transparent;color:#fff}.origin-note{font-size:.8rem;color:var(--fg-secondary);margin:.35rem 0 0}
 </style>
-  <link rel="stylesheet" href="assets/site.css?v=4.9.53">
-  <script src="assets/theme-sync.js?v=4.9.53" defer></script>
-  <!-- v4.9.53 overrides: blok ini SETELAH semua <link> CSS agar menang atas assets/site.css -->
+  <link rel="stylesheet" href="assets/site.css?v=4.9.54">
+  <script src="assets/theme-sync.js?v=4.9.54" defer></script>
+  <!-- v4.9.54 overrides: blok ini SETELAH semua <link> CSS agar menang atas assets/site.css -->
   <style>
     :root { --fg: var(--fg-primary); --muted: var(--fg-secondary); }
     body.light-theme { --fg: #121212; --muted: #555555; }
@@ -1204,7 +1204,7 @@
       .manga-card .read-btn { opacity: 1; transform: none; }
     }
   
-    /* === Akino UI polish v4.9.53 (Kantor Web, 26 Des 2026) manga ===
+    /* === Akino UI polish v4.9.54 (Kantor Web, 26 Des 2026) manga ===
        Audit HP390/PC1280: retry 25px, view-all 40px, label bottom-nav
        8,8px, meta kartu HP 8px. Nav atas HP tetap 40px agar tidak overflow. */
     .retry-btn{min-height:44px;padding:.6rem 1.3rem;display:inline-flex;align-items:center;justify-content:center}
@@ -1218,6 +1218,35 @@
       .manga-card .info .meta{font-size:.65rem}
     }
   </style>
+<style id="manga-pro-20261229">
+/* Manga profesional 29 Des 2026: toolbar katalog, chip filter, cover 18+ buram */
+.mature-cover{filter:blur(18px) saturate(.65);transform:scale(1.1);transition:filter .25s ease,transform .25s ease}
+.mature-cover.revealed{filter:none;transform:none}
+.catalog-toolbar{margin:1rem 0 .5rem;padding:1rem;border:1px solid var(--border-color,var(--border,#2a2a35));border-radius:16px;background:var(--bg-card,#17171f)}
+.catalog-toolbar h2{font-size:1rem;margin:0 0 .25rem}
+.catalog-toolbar p{font-size:.8rem;color:var(--fg-secondary);margin:0 0 .8rem}
+.catalog-form{display:grid;grid-template-columns:2fr repeat(5,1fr) auto;gap:.55rem}
+.catalog-form label{display:flex;flex-direction:column;gap:.3rem;font-size:.72rem;font-weight:700;color:var(--fg-secondary)}
+.catalog-form input,.catalog-form select{min-height:44px;border-radius:10px;border:1px solid var(--border-color,var(--border,#333));background:var(--bg,#0f0f14);color:inherit;padding:.55rem .7rem;font:inherit;font-size:.85rem;min-width:0}
+.catalog-form button{min-height:44px;align-self:end;border:0;border-radius:10px;padding:.55rem 1.1rem;font:inherit;font-weight:800;cursor:pointer;background:var(--accent,#e10600);color:#fff}
+.catalog-quick{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}
+.catalog-quick a{min-height:36px;display:inline-flex;align-items:center;padding:.35rem .8rem;border-radius:999px;border:1px solid var(--border-color,var(--border,#333));color:inherit;text-decoration:none;font-size:.78rem;font-weight:700}
+.result-count{font-size:.85rem;color:var(--fg-secondary);margin:.8rem 0 .4rem}
+.active-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0 .8rem}
+.active-chip{display:inline-flex;align-items:center;gap:.4rem;min-height:36px;padding:.3rem .45rem .3rem .8rem;border-radius:999px;background:var(--accent,#e10600);color:#fff;font-size:.78rem;font-weight:700}
+.active-chip button{border:0;background:rgba(255,255,255,.22);color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-weight:800}
+.empty-state{grid-column:1/-1;text-align:center;padding:2.5rem 1rem;border:1px dashed var(--border-color,var(--border,#333));border-radius:16px;color:var(--fg-secondary)}
+.empty-state h3{color:var(--fg-primary,inherit);margin:.2rem 0}
+.empty-state button{min-height:44px;border:0;border-radius:10px;padding:.55rem 1.1rem;font:inherit;font-weight:800;cursor:pointer;background:var(--accent,#e10600);color:#fff}
+.skeleton-card{aspect-ratio:2/3.4;border-radius:14px;background:linear-gradient(100deg,var(--bg-card,#17171f) 40%,rgba(255,255,255,.07) 50%,var(--bg-card,#17171f) 60%);background-size:200% 100%;animation:ak-skel 1.2s infinite}
+@keyframes ak-skel{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skeleton-card{animation:none}.mature-cover{transition:none}}
+.filter-bar label{display:flex;flex-direction:column;gap:.3rem;font-size:.72rem;font-weight:700;color:var(--fg-secondary);flex:1 1 140px}
+.filter-bar label select{min-height:44px;width:100%}
+.reader-nav-btn{min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--border-color,var(--border,#333));background:var(--bg-card,#17171f);color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:.45rem .7rem}
+.reader-nav-btn:disabled{opacity:.4;cursor:default}
+@media(max-width:900px){.catalog-form{grid-template-columns:1fr 1fr}.catalog-form .wide{grid-column:1/-1}.catalog-form button{grid-column:1/-1}}
+</style>
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Manga – Baca Manga Bahasa Indonesia di Akino Store</h1>
@@ -1303,6 +1332,26 @@
     </nav>
     <p class="origin-note">Sumber chapter: MangaDex. Chapter Indonesia didahulukan; bila belum ada, judul berlabel <strong>Chapter EN</strong>.</p>
 
+    <section class="catalog-toolbar" id="catalogToolbar" aria-label="Cari dan filter komik">
+      <h2>🔎 Cari &amp; Filter Komik</h2>
+      <p>Cari judul, lalu saring jenis, genre, status, bahasa chapter, dan urutan. Filter 18+ mati secara bawaan.</p>
+      <form class="catalog-form" id="catalogForm">
+        <label class="wide">Judul<input type="search" id="catalogSearch" placeholder="Cari judul manga, manhwa, manhua..." autocomplete="off"></label>
+        <label>Jenis<select id="catalogOrigin"><option value="">Semua</option><option value="ja">🇯🇵 Manga</option><option value="ko">🇰🇷 Manhwa</option><option value="zh">🇨🇳 Manhua</option></select></label>
+        <label>Genre<select id="catalogGenre"><option value="">Semua Genre</option><option>Action</option><option>Adventure</option><option>Comedy</option><option>Drama</option><option>Fantasy</option><option>Horror</option><option>Martial Arts</option><option>Mystery</option><option>Romance</option><option>Sci-Fi</option><option>Slice of Life</option><option>Sports</option><option>Supernatural</option><option>Thriller</option></select></label>
+        <label>Status<select id="catalogStatus"><option value="">Semua</option><option value="ongoing">Ongoing</option><option value="completed">Completed</option><option value="hiatus">Hiatus</option><option value="cancelled">Cancelled</option></select></label>
+        <label>Bahasa chapter<select id="catalogLang"><option value="id">Chapter ID</option><option value="en">Chapter EN</option><option value="all">ID + EN</option></select></label>
+        <label>Urutkan<select id="catalogSort"><option value="latestUploadedChapter">Terbaru</option><option value="followedCount">Populer</option><option value="rating">Rating</option></select></label>
+        <button type="submit">Cari Komik</button>
+      </form>
+      <div class="catalog-quick" aria-label="Pintasan katalog">
+        <a href="browse.html?sort=latestUploadedChapter">📰 Update Terbaru</a>
+        <a href="browse.html?sort=followedCount">🔥 Paling Populer</a>
+        <a href="browse.html?status=completed">✅ Tamat</a>
+        <a href="browse.html?origin=ko">🇰🇷 Manhwa</a>
+        <a href="browse.html?origin=zh">🇨🇳 Manhua</a>
+      </div>
+    </section>
     <div class="layout-two-col">
 
       <div class="main-col">
@@ -1519,7 +1568,8 @@
     let heroInterval = null;
     let heroIndex = 0;
     let pendingMangaId = null;
-    let showMature = false;
+    let pendingToggleMature = false;
+    let showMature = (() => { try { return localStorage.getItem('showMature') === 'true'; } catch (e) { return false; } })();
     let autoUpdateTimer = null;
     let fetchInFlight = false;
     let authBooted = false;
@@ -1632,7 +1682,6 @@
             const ic = authBtn.querySelector('i');
             if (ic) ic.className = 'fas fa-user';
             currentUserBookmarks = [];
-            showMature = false;
             updateMatureLabel();
             renderContinueReading();
           }
@@ -1772,32 +1821,28 @@
       else window.location.href = `detail.html?id=${encodeURIComponent(manga.id)}`;
     }
 
-    function toggleMature() {
-      const user = currentUser();
-      if (!user) {
-        showToast('Silakan login terlebih dahulu untuk mengakses konten 18+!', 'fa-exclamation-circle');
-        setTimeout(() => { window.location.href = 'login.html'; }, 1500);
-        return;
-      }
-      showMature = !showMature;
+    function setShowMature(v) {
+      showMature = v;
+      try { localStorage.setItem('showMature', String(v)); } catch (e) { /* abaikan */ }
       updateMatureLabel();
-      fetchInFlight = false; // P0-2: toggle boleh refetch — reset flag dulu.
+      fetchInFlight = false;
       fetchAllSections();
+    }
+    function toggleMature() {
+      if (showMature) { setShowMature(false); return; }
+      pendingToggleMature = true;
+      pendingMangaId = null;
+      modalLoginMsg.style.display = 'none';
+      modalConfirmBtn.style.display = 'block';
+      modal18plus.classList.add('active');
     }
 
     function handleMatureClick(mangaId) {
-      const user = currentUser();
-      if (!user) {
-        modalLoginMsg.style.display = 'block';
-        modalConfirmBtn.style.display = 'none';
-        modal18plus.classList.add('active');
-        pendingMangaId = mangaId;
-        return;
-      }
-      if (is18plusConfirmed(mangaId)) {
+      if (showMature || is18plusConfirmed(mangaId)) {
         window.location.href = `detail.html?id=${encodeURIComponent(mangaId)}`;
         return;
       }
+      pendingToggleMature = false;
       modalLoginMsg.style.display = 'none';
       modalConfirmBtn.style.display = 'block';
       pendingMangaId = mangaId;
@@ -1805,17 +1850,18 @@
     }
 
     modalConfirmBtn.addEventListener('click', function () {
-      if (!pendingMangaId) { modal18plus.classList.remove('active'); return; }
-      const user = currentUser();
-      if (!user) { redirectToLogin(); return; }
+      modal18plus.classList.remove('active');
+      if (pendingToggleMature) { pendingToggleMature = false; setShowMature(true); return; }
+      if (!pendingMangaId) return;
       set18plusConfirmed(pendingMangaId);
+      try { localStorage.setItem('showMature', 'true'); } catch (e) { /* abaikan */ }
+      showMature = true; updateMatureLabel();
       const targetId = pendingMangaId;
       pendingMangaId = null;
-      modal18plus.classList.remove('active');
       window.location.href = `detail.html?id=${encodeURIComponent(targetId)}`;
     });
     modalCancelBtn.addEventListener('click', function () {
-      pendingMangaId = null;
+      pendingMangaId = null; pendingToggleMature = false;
       modal18plus.classList.remove('active');
       modalLoginMsg.style.display = 'none';
       modalConfirmBtn.style.display = 'block';
@@ -2479,7 +2525,7 @@
           ${rankHtml}
           ${isMature ? `<div class="mature-badge"><i class="fas fa-lock"></i> 18+</div>` : ''}
           <div class="bookmark-indicator" title="Tersimpan di bookmark"><i class="fas fa-bookmark"></i></div>
-          <img class="cover" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.onerror=null;this.src='${COVER_PLACEHOLDER}'" />
+          <img class="cover${isMature ? ' mature-cover' : ''}" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.onerror=null;this.src='${COVER_PLACEHOLDER}'" />
           <div class="info">
             <h4>${escapeHtml(title)}</h4>
             <div class="meta">
@@ -2538,7 +2584,7 @@
         item.setAttribute('role', 'link');
         item.setAttribute('aria-label', title);
         item.innerHTML = `
-          <div class="thumb"><img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.onerror=null;this.src='${COVER_PLACEHOLDER}'" /></div>
+          <div class="thumb"><img class="${isMature ? 'mature-cover' : ''}" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.onerror=null;this.src='${COVER_PLACEHOLDER}'" /></div>
           <div class="detail">
             <h4>${escapeHtml(title)} ${isMature ? '🔞' : ''}</h4>
             <div class="meta">
@@ -2576,10 +2622,11 @@
         div.setAttribute('role', 'link');
         div.setAttribute('aria-label', title);
         const sub = subFn ? subFn(manga) : (manga.attributes?.status || '');
+        const isMature = isMatureContent(getContentRating(manga));
         div.innerHTML = `
-          <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.onerror=null;this.src='${COVER_PLACEHOLDER}'" />
+          <img class="${isMature ? 'mature-cover' : ''}" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.onerror=null;this.src='${COVER_PLACEHOLDER}'" />
           <div class="info">
-            <div class="title">${escapeHtml(title)}</div>
+            <div class="title">${isMature ? '🔞 ' : ''}${escapeHtml(title)}</div>
             <div class="sub">${escapeHtml(sub)}</div>
           </div>
         `;
@@ -2884,7 +2931,7 @@
           div.setAttribute('role', 'link');
           div.setAttribute('aria-label', title);
           div.innerHTML = `
-            <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.onerror=null;this.src='${COVER_PLACEHOLDER}'" />
+            <img class="${isMature ? 'mature-cover' : ''}" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.onerror=null;this.src='${COVER_PLACEHOLDER}'" />
             <div class="info">
               <h4>${escapeHtml(title)} ${isMature ? '🔞' : ''}</h4>
               <span>${escapeHtml(getStatusLabel(manga.attributes.status))} ${isMature ? '· 18+' : ''}${ch ? ` · Ch. ${escapeHtml(ch)}` : ''}${when ? ` · ${escapeHtml(when)}` : ''}</span>
@@ -3012,7 +3059,24 @@
     const footerYear = document.getElementById('footerYear');
     if (footerYear) footerYear.textContent = String(new Date().getFullYear());
 
-    console.log('📚 Manga App Ready v4.9.53 — auto-update 5 mnt (skip bila hidden)');
+    document.getElementById('catalogForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const p = new URLSearchParams();
+      const q = document.getElementById('catalogSearch').value.trim();
+      if (q) p.set('q', q);
+      const o = document.getElementById('catalogOrigin').value; if (o) p.set('origin', o);
+      const g = document.getElementById('catalogGenre').value; if (g) p.set('genre', g);
+      const st = document.getElementById('catalogStatus').value; if (st) p.set('status', st);
+      const lg = document.getElementById('catalogLang').value; if (lg !== 'id') p.set('lang', lg);
+      const so = document.getElementById('catalogSort').value; if (so !== 'latestUploadedChapter') p.set('sort', so);
+      window.location.href = 'browse.html' + (p.toString() ? '?' + p.toString() : '');
+    });
+    document.addEventListener('click', (e) => {
+      const img = e.target.closest?.('img.mature-cover:not(.revealed)');
+      if (img) { e.preventDefault(); e.stopPropagation(); img.classList.add('revealed'); }
+    }, true);
+
+    console.log('📚 Manga App Ready v4.9.54 — auto-update 5 mnt (skip bila hidden)');
   </script>
 
   <script>
@@ -3082,7 +3146,7 @@
 </script>
 
 <script>
-/* akino-ui-polish v4.9.53: reveal halus saat scroll (transform/opacity saja). */
+/* akino-ui-polish v4.9.54: reveal halus saat scroll (transform/opacity saja). */
 (function(){try{
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!('IntersectionObserver' in window))return;
@@ -3102,7 +3166,7 @@
   scan();
 }catch(e){}})();
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.53" defer></script>
-<script src="/notif-stock.js?v=4.9.53" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.54" defer></script>
+<script src="/notif-stock.js?v=4.9.54" defer></script>
 </body>
 </html>

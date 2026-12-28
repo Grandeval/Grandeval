@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Cari dan filter manga, manhwa, manhua berdasarkan genre, origin, status, dan lainnya.">
   <meta name="twitter:image" content="https://akinoch.my.id/assets/preview/catalog-manga.webp">
   <meta name="description" content="Cari dan filter manga, manhwa, manhua berdasarkan genre, origin, status, dan lainnya." />
-  <link rel="manifest" href="/manifest.json?v=4.9.53" />
+  <link rel="manifest" href="/manifest.json?v=4.9.54" />
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -34,7 +34,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.53"></script>
+  <script src="firebase-init.js?v=4.9.54"></script>
   <style>
     :root {
       --bg-primary: #0a0a0f;
@@ -607,12 +607,12 @@
       .search-bar .btn-search, .search-bar .btn-reset-search { font-size:0.7rem; padding:0.3rem 0.6rem; }
     }
   
-    /* akino-color-scheme v4.9.53: picker dropdown native ikut tema gelap */
+    /* akino-color-scheme v4.9.54: picker dropdown native ikut tema gelap */
     :root{color-scheme:dark}
     body.light,[data-theme="light"],.light-theme{color-scheme:light}
     select{min-height:44px}
   
-    /* === Akino UI polish v4.9.53 (Kantor Web, 24 Des 2026) ===
+    /* === Akino UI polish v4.9.54 (Kantor Web, 24 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     :root{color-scheme:dark}
@@ -657,8 +657,37 @@
       .manga-card:hover{transform:translateY(-4px)}
     }
   </style>
-  <link rel="stylesheet" href="assets/site.css?v=4.9.53">
-  <script src="assets/theme-sync.js?v=4.9.53" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=4.9.54">
+  <script src="assets/theme-sync.js?v=4.9.54" defer></script>
+<style id="manga-pro-20261229">
+/* Manga profesional 29 Des 2026: toolbar katalog, chip filter, cover 18+ buram */
+.mature-cover{filter:blur(18px) saturate(.65);transform:scale(1.1);transition:filter .25s ease,transform .25s ease}
+.mature-cover.revealed{filter:none;transform:none}
+.catalog-toolbar{margin:1rem 0 .5rem;padding:1rem;border:1px solid var(--border-color,var(--border,#2a2a35));border-radius:16px;background:var(--bg-card,#17171f)}
+.catalog-toolbar h2{font-size:1rem;margin:0 0 .25rem}
+.catalog-toolbar p{font-size:.8rem;color:var(--fg-secondary);margin:0 0 .8rem}
+.catalog-form{display:grid;grid-template-columns:2fr repeat(5,1fr) auto;gap:.55rem}
+.catalog-form label{display:flex;flex-direction:column;gap:.3rem;font-size:.72rem;font-weight:700;color:var(--fg-secondary)}
+.catalog-form input,.catalog-form select{min-height:44px;border-radius:10px;border:1px solid var(--border-color,var(--border,#333));background:var(--bg,#0f0f14);color:inherit;padding:.55rem .7rem;font:inherit;font-size:.85rem;min-width:0}
+.catalog-form button{min-height:44px;align-self:end;border:0;border-radius:10px;padding:.55rem 1.1rem;font:inherit;font-weight:800;cursor:pointer;background:var(--accent,#e10600);color:#fff}
+.catalog-quick{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}
+.catalog-quick a{min-height:36px;display:inline-flex;align-items:center;padding:.35rem .8rem;border-radius:999px;border:1px solid var(--border-color,var(--border,#333));color:inherit;text-decoration:none;font-size:.78rem;font-weight:700}
+.result-count{font-size:.85rem;color:var(--fg-secondary);margin:.8rem 0 .4rem}
+.active-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0 .8rem}
+.active-chip{display:inline-flex;align-items:center;gap:.4rem;min-height:36px;padding:.3rem .45rem .3rem .8rem;border-radius:999px;background:var(--accent,#e10600);color:#fff;font-size:.78rem;font-weight:700}
+.active-chip button{border:0;background:rgba(255,255,255,.22);color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-weight:800}
+.empty-state{grid-column:1/-1;text-align:center;padding:2.5rem 1rem;border:1px dashed var(--border-color,var(--border,#333));border-radius:16px;color:var(--fg-secondary)}
+.empty-state h3{color:var(--fg-primary,inherit);margin:.2rem 0}
+.empty-state button{min-height:44px;border:0;border-radius:10px;padding:.55rem 1.1rem;font:inherit;font-weight:800;cursor:pointer;background:var(--accent,#e10600);color:#fff}
+.skeleton-card{aspect-ratio:2/3.4;border-radius:14px;background:linear-gradient(100deg,var(--bg-card,#17171f) 40%,rgba(255,255,255,.07) 50%,var(--bg-card,#17171f) 60%);background-size:200% 100%;animation:ak-skel 1.2s infinite}
+@keyframes ak-skel{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skeleton-card{animation:none}.mature-cover{transition:none}}
+.filter-bar label{display:flex;flex-direction:column;gap:.3rem;font-size:.72rem;font-weight:700;color:var(--fg-secondary);flex:1 1 140px}
+.filter-bar label select{min-height:44px;width:100%}
+.reader-nav-btn{min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--border-color,var(--border,#333));background:var(--bg-card,#17171f);color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:.45rem .7rem}
+.reader-nav-btn:disabled{opacity:.4;cursor:default}
+@media(max-width:900px){.catalog-form{grid-template-columns:1fr 1fr}.catalog-form .wide{grid-column:1/-1}.catalog-form button{grid-column:1/-1}}
+</style>
 </head>
 <body>
 
@@ -674,7 +703,7 @@
       <div class="nav-actions">
         <button class="theme-btn" id="themeToggle"><i class="fas fa-moon"></i></button>
         <button class="mature-toggle-btn" id="matureToggleBtn" onclick="toggleMature()" disabled>
-          <i class="fas fa-lock"></i> <span id="matureToggleLabel">18+ </span>
+          <i class="fas fa-lock"></i> <span id="matureToggleLabel">18+ Mati</span>
         </button>
         <a href="login.html" class="auth-btn" id="authBtn">
           <i class="fas fa-user"></i> <span id="authText">Login</span>
@@ -715,8 +744,8 @@
 
   <div class="container" id="mainContent">
     <div class="browse-header">
-      <h1><i class="fas fa-search"></i> Jelajahi Manga</h1>
-      <div class="sub">Cari, filter, dan temukan manga favoritmu.</div>
+      <h1><i class="fas fa-search"></i> Katalog Komik</h1>
+      <div class="sub">Cari manga, manhwa, dan manhua. Saring genre, jenis, status, bahasa chapter, dan urutan — filter 18+ mati secara bawaan.</div>
     </div>
 
     <a href="manga.html" class="back-link"><i class="fas fa-arrow-left"></i> Kembali ke Manga</a>
@@ -731,28 +760,40 @@
     </div>
 
     <div class="filter-bar" id="filterBar">
-      <select id="genreFilter"><option value="">Semua Genre</option></select>
-      <select id="originFilter">
-        <option value="">Semua Origin</option>
+      <label>Genre<select id="genreFilter"><option value="">Semua Genre</option></select></label>
+      <label>Jenis<select id="originFilter">
+        <option value="">Semua Jenis</option>
         <option value="ja">🇯🇵 Manga</option>
         <option value="ko">🇰🇷 Manhwa</option>
         <option value="zh">🇨🇳 Manhua</option>
-      </select>
-      <select id="statusFilter">
+      </select></label>
+      <label>Status<select id="statusFilter">
         <option value="">Semua Status</option>
         <option value="ongoing">Ongoing</option>
         <option value="completed">Completed</option>
         <option value="hiatus">Hiatus</option>
         <option value="cancelled">Cancelled</option>
-      </select>
-      <select id="sortFilter">
+      </select></label>
+      <label>Bahasa chapter<select id="langFilter">
+        <option value="id">Chapter ID</option>
+        <option value="en">Chapter EN</option>
+        <option value="all">ID + EN</option>
+      </select></label>
+      <label>Konten 18+<select id="matureFilter">
+        <option value="off">18+ Mati</option>
+        <option value="on">18+ Aktif</option>
+      </select></label>
+      <label>Urutkan<select id="sortFilter">
         <option value="latestUploadedChapter">Terbaru</option>
         <option value="followedCount">Populer</option>
         <option value="rating">Rating</option>
-      </select>
+      </select></label>
       <button class="btn-filter" id="applyFilter"><i class="fas fa-filter"></i> Terapkan</button>
       <button class="btn-reset" id="resetFilter"><i class="fas fa-undo"></i> Reset</button>
     </div>
+
+    <p class="result-count" id="resultCount" aria-live="polite"></p>
+    <div class="active-chips" id="activeChips" aria-label="Filter aktif"></div>
 
     <div class="manga-grid" id="mangaGrid"></div>
 
@@ -823,6 +864,7 @@
       origin: '',
       status: '',
       sort: 'latestUploadedChapter',
+      lang: 'id',
       searchQuery: '',
       isFetching: false,
     };
@@ -835,6 +877,10 @@
     const originFilter = $('originFilter');
     const statusFilter = $('statusFilter');
     const sortFilter = $('sortFilter');
+    const langFilter = $('langFilter');
+    const matureFilter = $('matureFilter');
+    const resultCount = $('resultCount');
+    const activeChips = $('activeChips');
     const applyFilter = $('applyFilter');
     const resetFilter = $('resetFilter');
     const prevPage = $('prevPage');
@@ -858,37 +904,19 @@
         authText.textContent = 'Profil';
         authBtn.href = 'profile.html';
         authBtn.querySelector('i').className = 'fas fa-user-check';
-        matureToggleBtn.disabled = false;
-        matureToggleBtn.title = 'Klik untuk menampilkan atau menyembunyikan konten 18+';
-        const stored = localStorage.getItem('showMature') === 'true';
-        if (stored !== showMature) {
-          showMature = stored;
-          updateMatureUI();
-        }
-        if (state.mangaList.length === 0) {
-          fetchMangaList(1).then(() => { renderMangaGrid(); renderPagination(); });
-        }
       } else {
         authText.textContent = 'Login';
         authBtn.href = 'login.html';
         authBtn.querySelector('i').className = 'fas fa-user';
-        showMature = false;
-        localStorage.setItem('showMature', 'false');
-        matureToggleBtn.disabled = true;
-        matureToggleBtn.classList.remove('active');
-        matureToggleLabel.textContent = '18+ ';
-        fetchMangaList(1).then(() => { renderMangaGrid(); renderPagination(); });
       }
+      matureToggleBtn.disabled = false;
+      updateMatureUI();
     });
 
     function updateMatureUI() {
-      if (showMature) {
-        matureToggleBtn.classList.add('active');
-        matureToggleLabel.textContent = '18+ ';
-      } else {
-        matureToggleBtn.classList.remove('active');
-        matureToggleLabel.textContent = '18+ ';
-      }
+      matureToggleBtn.classList.toggle('active', showMature);
+      matureToggleLabel.textContent = showMature ? '18+ Aktif' : '18+ Mati';
+      if (matureFilter) matureFilter.value = showMature ? 'on' : 'off';
     }
 
     function getTitle(attrs) {
@@ -917,7 +945,7 @@
     }
 
     function getOriginLabel(lang) {
-      const map = { 'ja':'🇯🇵 Manga', 'ko':'🇰🇷 Manhwa', 'zh':'🇨🇳 Manhua' };
+      const map = { 'ja':'🇯🇵 Manga', 'ko':'🇰🇷 Manhwa', 'zh':'🇨🇳 Manhua', 'zh-hk':'🇨🇳 Manhua' };
       return map[lang] || lang || '';
     }
 
@@ -952,18 +980,8 @@
     }
 
     function handleMatureClick(mangaId) {
-      const user = firebase.auth().currentUser;
-      if (!user) {
-        modalLoginMsg.style.display = 'block';
-        modalConfirmBtn.style.display = 'none';
-        modal18plus.classList.add('active');
-        pendingMangaId = mangaId;
-        return;
-      }
-      if (is18plusConfirmed(mangaId)) {
-        window.location.href = `detail.html?id=${mangaId}`;
-        return;
-      }
+      if (showMature || is18plusConfirmed(mangaId)) { window.location.href = `detail.html?id=${mangaId}`; return; }
+      pendingToggleMature = false;
       modalLoginMsg.style.display = 'none';
       modalConfirmBtn.style.display = 'block';
       pendingMangaId = mangaId;
@@ -971,21 +989,30 @@
     }
 
     let pendingMangaId = null;
+    let pendingToggleMature = false;
 
     modalConfirmBtn.addEventListener('click', function() {
-      if (!pendingMangaId) { modal18plus.classList.remove('active'); return; }
-      const user = firebase.auth().currentUser;
-      if (!user) { redirectToLogin(); return; }
+      modal18plus.classList.remove('active');
+      showMature = true;
+      try { localStorage.setItem('showMature', 'true'); } catch (e) {}
+      updateMatureUI();
+      if (pendingToggleMature) {
+        pendingToggleMature = false;
+        state.currentPage = 1;
+        fetchMangaList(1).then(() => { renderMangaGrid(); renderPagination(); renderActiveChips(); });
+        return;
+      }
+      if (!pendingMangaId) return;
       set18plusConfirmed(pendingMangaId);
       const targetId = pendingMangaId;
       pendingMangaId = null;
-      modal18plus.classList.remove('active');
       window.location.href = `detail.html?id=${targetId}`;
     });
 
     modalCancelBtn.addEventListener('click', function() {
-      pendingMangaId = null;
+      pendingMangaId = null; pendingToggleMature = false;
       modal18plus.classList.remove('active');
+      updateMatureUI();
       modalLoginMsg.style.display = 'none';
       modalConfirmBtn.style.display = 'block';
     });
@@ -1000,20 +1027,19 @@
     });
 
     function toggleMature() {
-      const user = firebase.auth().currentUser;
-      if (!user) {
-        showToast('Silakan login terlebih dahulu untuk mengakses konten 18+!', 'fa-exclamation-circle');
-        setTimeout(() => window.location.href = 'login.html', 1500);
+      if (showMature) {
+        showMature = false;
+        try { localStorage.setItem('showMature', 'false'); } catch (e) {}
+        updateMatureUI();
+        state.currentPage = 1;
+        fetchMangaList(1).then(() => { renderMangaGrid(); renderPagination(); renderActiveChips(); });
         return;
       }
-      showMature = !showMature;
-      localStorage.setItem('showMature', String(showMature));
-      updateMatureUI();
-      state.currentPage = 1;
-      fetchMangaList(1).then(() => {
-        renderMangaGrid();
-        renderPagination();
-      });
+      pendingToggleMature = true;
+      pendingMangaId = null;
+      modalLoginMsg.style.display = 'none';
+      modalConfirmBtn.style.display = 'block';
+      modal18plus.classList.add('active');
     }
 
     async function apiFetch(endpoint, params = {}) {
@@ -1039,10 +1065,13 @@
       return resp.json();
     }
 
+    let genreCache = null;
     async function fetchGenres() {
+      if (genreCache) return genreCache;
       try {
         const data = await apiFetch('/manga/tag');
-        return data.data || [];
+        genreCache = data.data || [];
+        return genreCache;
       } catch (err) {
         console.error(err);
         return [];
@@ -1052,12 +1081,14 @@
     async function fetchMangaList(page = 1) {
       if (state.isFetching) return;
       state.isFetching = true;
+      mangaGrid.innerHTML = Array.from({length: 12}, () => '<div class="skeleton-card" aria-hidden="true"></div>').join('');
+      if (resultCount) resultCount.textContent = 'Memuat komik...';
       try {
         const offset = (page - 1) * PER_PAGE;
         const params = {
           limit: PER_PAGE,
           offset: offset,
-          'availableTranslatedLanguage[]': ['id'],
+          'availableTranslatedLanguage[]': state.lang === 'all' ? ['id', 'en'] : [state.lang],
           'includes[]': ['cover_art', 'artist', 'author'],
           order: { [state.sort]: 'desc' },
         };
@@ -1077,9 +1108,8 @@
           );
           if (found) params['includedTags[]'] = [found.id];
         }
-        if (state.origin && ['ja','ko','zh'].includes(state.origin)) {
-          params['originalLanguage[]'] = [state.origin];
-        }
+        if (state.origin === 'zh') params['originalLanguage[]'] = ['zh', 'zh-hk'];
+        else if (state.origin && ['ja','ko'].includes(state.origin)) params['originalLanguage[]'] = [state.origin];
         if (state.status) {
           params['status[]'] = [state.status];
         }
@@ -1102,7 +1132,8 @@
     function renderMangaGrid() {
       mangaGrid.innerHTML = '';
       if (!state.mangaList.length) {
-        mangaGrid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--fg-secondary);padding:2.5rem 0;font-size:0.9rem;">Tidak ada manga ditemukan.</p>`;
+        mangaGrid.innerHTML = `<div class="empty-state"><h3>Tidak ada komik yang cocok</h3><p>Coba longgarkan filter, ganti bahasa chapter, atau cari judul lain.</p><button type="button" data-reset-filters>Reset semua filter</button></div>`;
+        mangaGrid.querySelector('[data-reset-filters]')?.addEventListener('click', resetFilters);
         return;
       }
       state.mangaList.forEach(manga => {
@@ -1121,13 +1152,14 @@
         card.dataset.isMature = isMature ? 'true' : 'false';
         card.innerHTML = `
           ${isMature ? `<div class="mature-badge"><i class="fas fa-lock"></i> 18+</div>` : ''}
-          <img class="cover" src="${coverSrc}" alt="${title}" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 300%22%3E%3Crect width=%22200%22 height=%22300%22 fill=%22%23222%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23555%22 font-size=%2214%22%3ENo%20Cover%3C/text%3E%3C/svg%3E'" />
+          <img class="cover${isMature ? ' mature-cover' : ''}" src="${coverSrc}" alt="${title}" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 300%22%3E%3Crect width=%22200%22 height=%22300%22 fill=%22%23222%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23555%22 font-size=%2214%22%3ENo%20Cover%3C/text%3E%3C/svg%3E'" />
           <div class="info">
             <h4>${title}</h4>
             <div class="meta">
               <span class="badge ${getStatusBadge(status)}">${getStatusLabel(status)}</span>
               ${rating ? `<span class="badge badge-rating"><i class="fas fa-star"></i> ${rating.toFixed(1)}</span>` : ''}
               ${origin ? `<span class="badge badge-origin">${originLabel}</span>` : ''}
+              <span class="badge badge-origin">${(manga.attributes.availableTranslatedLanguages || []).includes('id') ? 'Chapter ID' : 'Chapter EN'}</span>
               ${isMature ? `<span class="badge badge-18plus"><i class="fas fa-lock" style="font-size:0.4rem;margin-right:0.1rem;"></i> 18+</span>` : ''}
             </div>
           </div>
@@ -1150,6 +1182,31 @@
         });
         mangaGrid.appendChild(card);
       });
+    }
+
+    function renderActiveChips() {
+      if (resultCount) resultCount.textContent = state.total ? `Menampilkan ${state.mangaList.length} dari ${state.total.toLocaleString('id-ID')} komik · halaman ${state.currentPage}` : 'Tidak ada komik yang cocok dengan filter ini.';
+      if (!activeChips) return;
+      const chips = [];
+      if (state.searchQuery) chips.push(['q', '“' + state.searchQuery + '”']);
+      if (state.genre) chips.push(['genre', state.genre]);
+      if (state.origin) chips.push(['origin', getOriginLabel(state.origin)]);
+      if (state.status) chips.push(['status', getStatusLabel(state.status)]);
+      if (state.lang !== 'id') chips.push(['lang', state.lang === 'en' ? 'Chapter EN' : 'ID + EN']);
+      if (showMature) chips.push(['mature', '18+ Aktif']);
+      if (state.sort !== 'latestUploadedChapter') chips.push(['sort', sortFilter.options[sortFilter.selectedIndex]?.textContent || state.sort]);
+      activeChips.innerHTML = chips.map(([k, v]) => `<span class="active-chip">${v}<button type="button" data-clear="${k}" aria-label="Hapus filter ${v}">×</button></span>`).join('');
+      activeChips.querySelectorAll('[data-clear]').forEach(b => b.addEventListener('click', () => {
+        const k = b.dataset.clear;
+        if (k === 'q') { searchInput.value = ''; state.searchQuery = ''; }
+        if (k === 'genre') genreFilter.value = '';
+        if (k === 'origin') originFilter.value = '';
+        if (k === 'status') statusFilter.value = '';
+        if (k === 'lang') langFilter.value = 'id';
+        if (k === 'sort') sortFilter.value = 'latestUploadedChapter';
+        if (k === 'mature') { toggleMature(); return; }
+        applyFilters();
+      }));
     }
 
     function renderPagination() {
@@ -1218,10 +1275,12 @@
       state.origin = originFilter.value;
       state.status = statusFilter.value;
       state.sort = sortFilter.value;
+      state.lang = langFilter.value;
       state.searchQuery = searchInput.value.trim();
       await fetchMangaList(1);
       renderMangaGrid();
       renderPagination();
+      renderActiveChips();
       updateURL();
     }
 
@@ -1230,6 +1289,7 @@
       originFilter.value = '';
       statusFilter.value = '';
       sortFilter.value = 'latestUploadedChapter';
+      langFilter.value = 'id';
       searchInput.value = '';
       state.searchQuery = '';
       applyFilters();
@@ -1242,6 +1302,7 @@
       if (state.origin) params.set('origin', state.origin);
       if (state.status) params.set('status', state.status);
       if (state.sort && state.sort !== 'latestUploadedChapter') params.set('sort', state.sort);
+      if (state.lang && state.lang !== 'id') params.set('lang', state.lang);
       const newUrl = `${window.location.pathname}?${params.toString()}`;
       window.history.replaceState({}, '', newUrl);
     }
@@ -1283,6 +1344,16 @@
       if (state.currentPage < state.totalPages) goToPage(state.currentPage + 1);
     });
 
+    [genreFilter, originFilter, statusFilter, sortFilter, langFilter].forEach(el => el.addEventListener('change', applyFilters));
+    matureFilter.addEventListener('change', () => {
+      if ((matureFilter.value === 'on') !== showMature) toggleMature(); else updateMatureUI();
+    });
+    let searchDebounce;
+    searchInput.addEventListener('input', () => { clearTimeout(searchDebounce); searchDebounce = setTimeout(applyFilters, 600); });
+    document.addEventListener('click', (e) => {
+      const img = e.target.closest?.('img.mature-cover:not(.revealed)');
+      if (img) { e.preventDefault(); e.stopPropagation(); img.classList.add('revealed'); }
+    }, true);
     searchBtn.addEventListener('click', applyFilters);
     resetSearchBtn.addEventListener('click', function() {
       searchInput.value = '';
@@ -1304,6 +1375,7 @@
         const originParam = params.get('origin');
         const statusParam = params.get('status');
         const sortParam = params.get('sort');
+        const langParam = params.get('lang');
 
         if (searchParam) {
           searchInput.value = searchParam;
@@ -1324,24 +1396,24 @@
         if (originParam) originFilter.value = originParam;
         if (statusParam) statusFilter.value = statusParam;
         if (sortParam) sortFilter.value = sortParam;
+        if (['id','en','all'].includes(langParam)) langFilter.value = langParam;
 
         state.genre = genreFilter.value;
         state.origin = originFilter.value;
         state.status = statusFilter.value;
         state.sort = sortFilter.value;
+        state.lang = langFilter.value;
 
-        matureToggleBtn.disabled = true;
-        matureToggleLabel.textContent = '18+ ';
+        matureToggleBtn.disabled = false;
+        updateMatureUI();
 
         await fetchMangaList(1);
         renderMangaGrid();
         renderPagination();
+        renderActiveChips();
 
         applyFilter.addEventListener('click', applyFilters);
         resetFilter.addEventListener('click', resetFilters);
-        document.querySelectorAll('#filterBar select').forEach(el => {
-          el.addEventListener('change', applyFilters);
-        });
 
         showToast('Filter dan pencarian siap digunakan!', 'fa-filter');
       } catch (err) {
@@ -1385,10 +1457,10 @@
     });
   }
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.53" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.54" defer></script>
 
 <script>
-/* akino-ui-polish v4.9.53: reveal halus saat scroll (transform/opacity saja). */
+/* akino-ui-polish v4.9.54: reveal halus saat scroll (transform/opacity saja). */
 (function(){try{
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!('IntersectionObserver' in window))return;
@@ -1405,6 +1477,6 @@
   });
 }catch(e){}})();
 </script>
-<script src="/notif-stock.js?v=4.9.53" defer></script>
+<script src="/notif-stock.js?v=4.9.54" defer></script>
 </body>
 </html>

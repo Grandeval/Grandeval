@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Baca manga, manhwa, dan manhua terjemahan Indonesia. Detail, sinopsis, dan chapter.">
   <meta name="twitter:image" content="https://akinoch.my.id/assets/preview/catalog-manga.webp">
   <meta name="description" content="Detail manga, sinopsis, daftar chapter, dan komentar." />
-  <link rel="manifest" href="/manifest.json?v=4.9.53" />
+  <link rel="manifest" href="/manifest.json?v=4.9.54" />
   <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -34,7 +34,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.53"></script>
+  <script src="firebase-init.js?v=4.9.54"></script>
   <style>
     :root {
       --bg-primary: #0f0f0f;
@@ -893,7 +893,7 @@
       .recommendations .rec-grid { grid-template-columns:repeat(2,1fr); }
     }
   
-    /* === Akino UI polish v4.9.53 (Kantor Web, 24 Des 2026) ===
+    /* === Akino UI polish v4.9.54 (Kantor Web, 24 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     :root{color-scheme:dark}
@@ -935,8 +935,37 @@
       .manga-card:hover{transform:translateY(-4px)}
     }
   </style>
-  <link rel="stylesheet" href="assets/site.css?v=4.9.53">
-  <script src="assets/theme-sync.js?v=4.9.53" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=4.9.54">
+  <script src="assets/theme-sync.js?v=4.9.54" defer></script>
+<style id="manga-pro-20261229">
+/* Manga profesional 29 Des 2026: toolbar katalog, chip filter, cover 18+ buram */
+.mature-cover{filter:blur(18px) saturate(.65);transform:scale(1.1);transition:filter .25s ease,transform .25s ease}
+.mature-cover.revealed{filter:none;transform:none}
+.catalog-toolbar{margin:1rem 0 .5rem;padding:1rem;border:1px solid var(--border-color,var(--border,#2a2a35));border-radius:16px;background:var(--bg-card,#17171f)}
+.catalog-toolbar h2{font-size:1rem;margin:0 0 .25rem}
+.catalog-toolbar p{font-size:.8rem;color:var(--fg-secondary);margin:0 0 .8rem}
+.catalog-form{display:grid;grid-template-columns:2fr repeat(5,1fr) auto;gap:.55rem}
+.catalog-form label{display:flex;flex-direction:column;gap:.3rem;font-size:.72rem;font-weight:700;color:var(--fg-secondary)}
+.catalog-form input,.catalog-form select{min-height:44px;border-radius:10px;border:1px solid var(--border-color,var(--border,#333));background:var(--bg,#0f0f14);color:inherit;padding:.55rem .7rem;font:inherit;font-size:.85rem;min-width:0}
+.catalog-form button{min-height:44px;align-self:end;border:0;border-radius:10px;padding:.55rem 1.1rem;font:inherit;font-weight:800;cursor:pointer;background:var(--accent,#e10600);color:#fff}
+.catalog-quick{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}
+.catalog-quick a{min-height:36px;display:inline-flex;align-items:center;padding:.35rem .8rem;border-radius:999px;border:1px solid var(--border-color,var(--border,#333));color:inherit;text-decoration:none;font-size:.78rem;font-weight:700}
+.result-count{font-size:.85rem;color:var(--fg-secondary);margin:.8rem 0 .4rem}
+.active-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0 .8rem}
+.active-chip{display:inline-flex;align-items:center;gap:.4rem;min-height:36px;padding:.3rem .45rem .3rem .8rem;border-radius:999px;background:var(--accent,#e10600);color:#fff;font-size:.78rem;font-weight:700}
+.active-chip button{border:0;background:rgba(255,255,255,.22);color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-weight:800}
+.empty-state{grid-column:1/-1;text-align:center;padding:2.5rem 1rem;border:1px dashed var(--border-color,var(--border,#333));border-radius:16px;color:var(--fg-secondary)}
+.empty-state h3{color:var(--fg-primary,inherit);margin:.2rem 0}
+.empty-state button{min-height:44px;border:0;border-radius:10px;padding:.55rem 1.1rem;font:inherit;font-weight:800;cursor:pointer;background:var(--accent,#e10600);color:#fff}
+.skeleton-card{aspect-ratio:2/3.4;border-radius:14px;background:linear-gradient(100deg,var(--bg-card,#17171f) 40%,rgba(255,255,255,.07) 50%,var(--bg-card,#17171f) 60%);background-size:200% 100%;animation:ak-skel 1.2s infinite}
+@keyframes ak-skel{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skeleton-card{animation:none}.mature-cover{transition:none}}
+.filter-bar label{display:flex;flex-direction:column;gap:.3rem;font-size:.72rem;font-weight:700;color:var(--fg-secondary);flex:1 1 140px}
+.filter-bar label select{min-height:44px;width:100%}
+.reader-nav-btn{min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--border-color,var(--border,#333));background:var(--bg-card,#17171f);color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:.45rem .7rem}
+.reader-nav-btn:disabled{opacity:.4;cursor:default}
+@media(max-width:900px){.catalog-form{grid-template-columns:1fr 1fr}.catalog-form .wide{grid-column:1/-1}.catalog-form button{grid-column:1/-1}}
+</style>
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Detail Manga – Akino Store</h1>
@@ -1188,7 +1217,7 @@
     }
 
     function getOriginLabel(lang) {
-      const map = { 'ja':'🇯🇵 Manga', 'ko':'🇰🇷 Manhwa', 'zh':'🇨🇳 Manhua' };
+      const map = { 'ja':'🇯🇵 Manga', 'ko':'🇰🇷 Manhwa', 'zh':'🇨🇳 Manhua', 'zh-hk':'🇨🇳 Manhua' };
       return map[lang] || lang || 'Unknown';
     }
 
@@ -1271,18 +1300,8 @@
 
     function checkMatureContent(manga) {
       const contentRating = manga?.attributes?.contentRating || 'safe';
-      const isMature = isMatureContent(contentRating);
-      if (!isMature) return true;
-
-      const user = firebase.auth().currentUser;
-      if (!user) {
-        overlayLoginMsg.style.display = 'block';
-        overlayConfirmBtn.style.display = 'none';
-        overlay18plus.classList.add('active');
-        return false;
-      }
-
-      if (is18plusConfirmed(manga.id)) return true;
+      if (!isMatureContent(contentRating)) return true;
+      if (showMature || is18plusConfirmed(manga.id)) return true;
       overlayLoginMsg.style.display = 'none';
       overlayConfirmBtn.style.display = 'block';
       overlay18plus.classList.add('active');
@@ -1290,17 +1309,17 @@
     }
 
     overlayConfirmBtn.addEventListener('click', function() {
-      const user = firebase.auth().currentUser;
-      if (!user) { redirectToLogin(); return; }
+      showMature = true;
+      try { localStorage.setItem('showMature', 'true'); } catch (e) {}
+      overlay18plus.classList.remove('active');
+      if (pendingMangaId) { const t = pendingMangaId; pendingMangaId = null; window.location.href = `detail.html?id=${t}`; return; }
       if (currentManga) {
         set18plusConfirmed(currentManga.id);
-        overlay18plus.classList.remove('active');
-        renderDetail();
-        applyLanguageFilter(currentLang);
-        loadComments(mangaId);
-        loadingSpinner.style.display = 'none';
-        detailContent.style.display = 'block';
-        loadRecommendations(currentManga);
+        if (allChapters.length) {
+          renderDetail(); applyLanguageFilter(currentLang); loadComments(mangaId);
+          loadingSpinner.style.display = 'none'; detailContent.style.display = 'block';
+          loadRecommendations(currentManga);
+        } else if (mangaId) loadDetail(mangaId);
       }
     });
 
@@ -1453,6 +1472,7 @@
       const coverSrc = coverUrl || 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Crect width="200" height="300" fill="%23222"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" fill="%23555" font-size="14"%3ENo%20Cover%3C/text%3E%3C/svg%3E';
 
       const origin = attrs.originalLanguage || '';
+      const isMature = isMatureContent(attrs.contentRating || 'safe');
       const originLabel = getOriginLabel(origin);
 
       const genreHtml = genres.map(g => {
@@ -1476,7 +1496,7 @@
 
       detailMain.innerHTML = `
         <div class="cover-wrap">
-          <img src="${coverSrc}" alt="${title}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 300%22%3E%3Crect width=%22200%22 height=%22300%22 fill=%22%23222%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23555%22 font-size=%2214%22%3ENo%20Cover%3C/text%3E%3C/svg%3E'" />
+          <img class="${isMature ? 'mature-cover' : ''}" src="${coverSrc}" alt="${title}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 300%22%3E%3Crect width=%22200%22 height=%22300%22 fill=%22%23222%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23555%22 font-size=%2214%22%3ENo%20Cover%3C/text%3E%3C/svg%3E'" />
         </div>
         <div class="info-wrap">
           <h2>${title}</h2>
@@ -1597,19 +1617,21 @@
           const coverSrc = cover || 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Crect width="200" height="300" fill="%23222"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" fill="%23555" font-size="14"%3ENo%20Cover%3C/text%3E%3C/svg%3E';
           const isMature = isMatureContent(item.attributes?.contentRating || 'safe');
           const origin = item.attributes?.originalLanguage || '';
-          const originEmoji = origin === 'ja' ? '🇯🇵' : origin === 'ko' ? '🇰🇷' : origin === 'zh' ? '🇨🇳' : '';
+          const originEmoji = origin === 'ja' ? '🇯🇵' : origin === 'ko' ? '🇰🇷' : (origin === 'zh' || origin === 'zh-hk') ? '🇨🇳' : '';
 
           const div = document.createElement('div');
           div.className = 'rec-item';
           div.innerHTML = `
-            <img src="${coverSrc}" alt="${title}" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 300%22%3E%3Crect width=%22200%22 height=%22300%22 fill=%22%23222%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23555%22 font-size=%2214%22%3ENo%20Cover%3C/text%3E%3C/svg%3E'" />
+            <img class="${isMature ? 'mature-cover' : ''}" src="${coverSrc}" alt="${title}" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 300%22%3E%3Crect width=%22200%22 height=%22300%22 fill=%22%23222%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23555%22 font-size=%2214%22%3ENo%20Cover%3C/text%3E%3C/svg%3E'" />
             <div class="rec-info">
               <h4>${title}</h4>
               <div class="rec-meta">${originEmoji} ${isMature ? '🔞 18+' : ''} ${getStatusLabel(item.attributes.status)}</div>
             </div>
           `;
-          div.addEventListener('click', () => {
-            if (isMature) {
+          div.addEventListener('click', (e) => {
+            const img = e.target.closest?.('img.mature-cover:not(.revealed)');
+            if (img) { img.classList.add('revealed'); return; }
+            if (isMature && !showMature) {
               pendingMangaId = item.id;
               overlayLoginMsg.style.display = 'none';
               overlayConfirmBtn.style.display = 'block';
@@ -1934,6 +1956,10 @@
       if (e.key === 'Enter') { e.preventDefault(); submitComment(); }
     });
 
+    document.addEventListener('click', (e) => {
+      const img = e.target.closest?.('.cover-wrap img.mature-cover:not(.revealed)');
+      if (img) { e.preventDefault(); img.classList.add('revealed'); }
+    });
     (function navbar() {
       const navbar = document.getElementById('navbar');
       window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 40); });
@@ -2007,10 +2033,10 @@
     });
   }
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.53" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.54" defer></script>
 
 <script>
-/* akino-ui-polish v4.9.53: reveal halus saat scroll (transform/opacity saja). */
+/* akino-ui-polish v4.9.54: reveal halus saat scroll (transform/opacity saja). */
 (function(){try{
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!('IntersectionObserver' in window))return;
@@ -2027,6 +2053,6 @@
   });
 }catch(e){}})();
 </script>
-<script src="/notif-stock.js?v=4.9.53" defer></script>
+<script src="/notif-stock.js?v=4.9.54" defer></script>
 </body>
 </html>
