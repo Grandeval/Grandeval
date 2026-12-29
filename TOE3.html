@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="manifest" href="/manifest.json?v=4.9.64">
+  <link rel="manifest" href="/manifest.json?v=4.9.65">
   <meta name="theme-color" content="#14120f">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -351,7 +351,7 @@
       .chat-float-label { display:none; }
     }
   
-    /* === Akino UI polish 4.9.64 (Kantor Web, 23 Des 2026) ===
+    /* === Akino UI polish 4.9.65 (Kantor Web, 23 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     :root{color-scheme:dark}
@@ -393,13 +393,13 @@
       .toe-card:hover{transform:translateY(-4px)}
     }
   </style>
-  <link rel="stylesheet" href="assets/nav.css?v=4.9.64">
-  <link rel="stylesheet" href="assets/site.css?v=4.9.64">
-  <script src="assets/theme-sync.js?v=4.9.64" defer></script>
-<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.64">
-<link rel="stylesheet" href="assets/akino-layout.css?v=4.9.64">
-<script src="assets/akino-motion.js?v=4.9.64" defer></script>
-<script src="assets/akino-layout.js?v=4.9.64" defer></script>
+  <link rel="stylesheet" href="assets/nav.css?v=4.9.65">
+  <link rel="stylesheet" href="assets/site.css?v=4.9.65">
+  <script src="assets/theme-sync.js?v=4.9.65" defer></script>
+<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.65">
+<link rel="stylesheet" href="assets/akino-layout.css?v=4.9.65">
+<script src="assets/akino-motion.js?v=4.9.65" defer></script>
+<script src="assets/akino-layout.js?v=4.9.65" defer></script>
 </head>
 <body>
   <div class="toast" id="toast"><i class="fas fa-exclamation-circle"></i> <span id="toastMessage"></span></div>
@@ -687,7 +687,7 @@
     });
   </script>
 
-  <script src="firebase-init.js?v=4.9.64"></script>
+  <script src="firebase-init.js?v=4.9.65"></script>
 
   <script type="module">
     import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
@@ -807,7 +807,7 @@
 
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js?v=4.9.64')
+      navigator.serviceWorker.register('/sw.js?v=4.9.65')
         .then(function (reg) { return reg.update(); })
         .catch(function () {});
       let refreshing = false;
@@ -818,10 +818,10 @@
       });
     }
   </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.64" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.65" defer></script>
 
 <script>
-/* akino-ui-polish 4.9.64: reveal halus saat scroll (transform/opacity saja). */
+/* akino-ui-polish 4.9.65: reveal halus saat scroll (transform/opacity saja). */
 (function(){try{
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!('IntersectionObserver' in window))return;
@@ -838,6 +838,6 @@
   });
 }catch(e){}})();
 </script>
-<script src="/notif-stock.js?v=4.9.64" defer></script>
+<script src="/notif-stock.js?v=4.9.65" defer></script>
 </body>
 </html>

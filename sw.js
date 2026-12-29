@@ -3,11 +3,11 @@
 // ============================================================
 
 // 🔥 VERSI - Ganti angka ini setiap kali update
-const APP_VERSION = 'v4.9.64';
+const APP_VERSION = 'v4.9.65';
 const CACHE_NAME = `akino-store-${APP_VERSION}`;
 
 // 🖼️ Cache terpisah untuk gambar cover (stale-while-revalidate, maks ~100 entri)
-const COVERS_CACHE_NAME = 'akino-covers-v4.9.64';
+const COVERS_CACHE_NAME = 'akino-covers-v4.9.65';
 const COVERS_CACHE_MAX = 100;
 
 // Hapus entri terlama (cache.keys() urut dari yang paling lama dimasukkan)
@@ -229,13 +229,15 @@ self.addEventListener('message', event => {
 // 🔥 PUSH NOTIFICATION (Opsional)
 // ============================================================
 self.addEventListener('push', event => {
-  if (!event.data) return;
-  const data = event.data.json();
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (e) { data = {}; }
   const options = {
     body: data.body || 'Ada update baru!',
     icon: 'https://res.cloudinary.com/d39mdjct/image/upload/v1783493763/apk_pgxcmo.png',
     badge: 'https://res.cloudinary.com/d39mdjct/image/upload/v1783493763/apk_pgxcmo.png',
     vibrate: [100, 50, 100],
+    tag: 'akino-' + (data.topic || 'update'),
+    renotify: true,
     data: {
       // Tujuan klik mengikuti topic: manga -> manga.html, stock -> stockunlimited.html
       url: data.url || (data.topic === 'manga' ? '/manga.html' : data.topic === 'stock' ? '/stockunlimited.html' : '/')
@@ -251,13 +253,31 @@ self.addEventListener('notificationclick', event => {
   const target = new URL((event.notification.data && event.notification.data.url) || '/', self.location.origin);
   const url = target.origin === self.location.origin ? target.href : self.location.origin + '/';
   event.waitUntil((async () => {
-    const wins = await clients.matchAll({ type: 'window', includeUncontrolled: true });
-    for (const win of wins) {
-      if (new URL(win.url).origin === self.location.origin && 'navigate' in win) {
-        await win.navigate(url);
-        return win.focus();
+    // Klik notif WAJIB menampilkan halaman tujuan (Bos 29 Des 2026: klik
+    // notif manga tidak menampilkan apa-apa). Handler lama: win.navigate()
+    // yang reject membuat waitUntil gagal total, focus/openWindow tidak
+    // pernah jalan. Sekarang: fokus dulu, navigate dibungkus try/catch,
+    // gagal apa pun jatuh ke openWindow.
+    try {
+      const wins = await clients.matchAll({ type: 'window', includeUncontrolled: true });
+      const sameOrigin = wins.filter(w => {
+        try { return new URL(w.url).origin === self.location.origin; } catch (e) { return false; }
+      });
+      // Utamakan jendela yang sudah di halaman tujuan, lalu jendela mana pun.
+      const win = sameOrigin.find(w => { try { return new URL(w.url).pathname === target.pathname; } catch (e) { return false; } })
+        || sameOrigin[0];
+      if (win) {
+        try { await win.focus(); } catch (e) { /* lanjut navigate */ }
+        if (win.url !== url && 'navigate' in win) {
+          try {
+            const navigated = await win.navigate(url);
+            if (navigated) { try { await navigated.focus(); } catch (e) {} return; }
+          } catch (e) { /* jatuh ke openWindow di bawah */ }
+        } else {
+          return; // sudah di tujuan + terfokus
+        }
       }
-    }
-    return clients.openWindow(url);
+    } catch (e) { /* jatuh ke openWindow */ }
+    try { await clients.openWindow(url); } catch (e) { /* tidak ada jalur lain */ }
   })());
 });
