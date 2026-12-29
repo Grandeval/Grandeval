@@ -24,8 +24,20 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/pro.css?v=4">
   
-<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.62">
-<script src="assets/akino-motion.js?v=4.9.62" defer></script>
+<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.64">
+<script src="assets/akino-motion.js?v=4.9.64" defer></script>
+<style>
+    /* === Akino UI polish v4.9.64 (Kantor Web, 29 Des 2026) contoh bisnis ===
+       Audit HP390/PC1280: link kembali 17px, tombol Pesan 31px,
+       link katalog bawah 17px. Overflow X 0, layout rapi. */
+    .biz-strip a{min-height:44px;display:inline-flex;align-items:center;touch-action:manipulation}
+    .biz-item-link{min-height:44px;display:inline-flex;align-items:center;padding:.55rem .95rem;touch-action:manipulation}
+    .biz-footer a{min-height:44px;display:inline-flex;align-items:center;touch-action:manipulation}
+    :focus-visible{outline:2px solid #bc3f08;outline-offset:2px;border-radius:6px}
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    }
+</style>
 </head>
 <body class="biz biz--laundry">
   <div class="biz-strip"><div class="p-wrap biz-strip-inner"><span class="biz-strip-brand"><i class="fas fa-shirt"></i> Laundry Kilat</span><a href="mini-landing.html"><i class="fas fa-arrow-left"></i> Kembali ke katalog</a></div></div>
@@ -60,6 +72,6 @@
 
     <div class="biz-footer"><span>Dibuat oleh Akino Store · Laundry Kilat</span><a href="mini-landing.html">Lihat katalog digital &amp; QR menu</a></div>
   </main>
-<script src="assets/stock-unlimited-ad.js?v=4.9.62" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.64" defer></script>
 </body>
 </html>
