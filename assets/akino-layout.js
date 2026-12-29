@@ -21,7 +21,7 @@
   }
 })();
 
-/* Bottom nav mobile + paksa SW versi baru (4.9.62) */
+/* Bottom nav mobile + paksa SW versi baru (4.9.63) */
 (function(){
   var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
   if(['reader.html','admin.html','login.html','profile.html'].indexOf(page)<0){
@@ -37,8 +37,8 @@
     navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();}).catch(function(){});
     var hadController=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange',function(){
-      if(hadController&&!sessionStorage.getItem('ak-sw-reloaded')){
-        sessionStorage.setItem('ak-sw-reloaded','1');location.reload();
+      if(hadController&&!sessionStorage.getItem('ak-sw-reloaded-4.9.66')){
+        sessionStorage.setItem('ak-sw-reloaded-4.9.66','1');location.reload();
       }
     });
   }

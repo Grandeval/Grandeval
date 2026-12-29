@@ -3,11 +3,11 @@
 // ============================================================
 
 // 🔥 VERSI - Ganti angka ini setiap kali update
-const APP_VERSION = 'v4.9.65';
+const APP_VERSION = 'v4.9.66';
 const CACHE_NAME = `akino-store-${APP_VERSION}`;
 
 // 🖼️ Cache terpisah untuk gambar cover (stale-while-revalidate, maks ~100 entri)
-const COVERS_CACHE_NAME = 'akino-covers-v4.9.65';
+const COVERS_CACHE_NAME = 'akino-covers-v4.9.66';
 const COVERS_CACHE_MAX = 100;
 
 // Hapus entri terlama (cache.keys() urut dari yang paling lama dimasukkan)
@@ -150,7 +150,7 @@ self.addEventListener('fetch', event => {
   }
 
   // HTML/navigasi: Network First agar pembaruan langsung tampil (cache hanya fallback offline)
-  if (request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/') {
+  if (request.mode === 'navigate' || /\.(html|css|js)$/.test(url.pathname) || url.pathname === '/') {
     event.respondWith(
       fetch(request).then(networkResponse => {
         if (networkResponse && networkResponse.ok) {
