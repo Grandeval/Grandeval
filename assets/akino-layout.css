@@ -246,3 +246,5 @@ body.ak-cpm .service-card .cpm-addcart{width:100%;min-height:42px!important;padd
 .share-sheet{z-index:1200!important}
 .lightbox{z-index:1100!important}
 .lightbox-close{z-index:1110!important}
+/* Modal/drawer semua halaman wajib di atas chrome — audit tumpang tindih 30 Des 2026 (jastip/SosialMedia/TOE3 modal z300, CPM drawer z320 kalah dari navbar/bottomnav/WA) */
+.modal-overlay,.cpm-cart-drawer{z-index:1150!important}

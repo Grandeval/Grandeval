@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Ribuan judul manga, manhwa, dan manhua terjemahan Indonesia &amp; Inggris. Baca gratis, bookmark, dan komentar.">
   <meta name="twitter:image" content="https://akinoch.my.id/assets/preview/catalog-manga.webp">
   <meta name="description" content="Baca manga, manhwa, dan manhua terjemahan Indonesia. Ribuan judul gratis dengan bookmark dan komentar." />
-  <link rel="manifest" href="/manifest.json?v=4.9.68" />
+  <link rel="manifest" href="/manifest.json?v=4.9.69" />
   <meta name="theme-color" content="#14120f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -35,7 +35,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="firebase-init.js?v=4.9.68"></script>
+  <script src="firebase-init.js?v=4.9.69"></script>
   <style>
     :root {
       --bg-primary: #0f0f0f;
@@ -1090,7 +1090,7 @@
       .latest-item .detail h4 { font-size:0.65rem; }
     }
   
-    /* === Akino UI polish 4.9.68 (Kantor Web, 21 Des 2026) ===
+    /* === Akino UI polish 4.9.69 (Kantor Web, 21 Des 2026) ===
        Tap target nyaman, tipografi konsisten, animasi halus CSS-only.
        Hanya transform/opacity; hormati prefers-reduced-motion. */
     html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -1136,9 +1136,9 @@
     }
   .origin-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0 .25rem}.origin-tabs button{min-height:44px;padding:.55rem 1rem;border-radius:999px;border:1px solid var(--border,#333);background:var(--bg-card,#17171f);color:inherit;font:inherit;font-weight:700;cursor:pointer}.origin-tabs button[aria-selected="true"]{background:var(--accent,#e10600);border-color:transparent;color:#fff}.origin-note{font-size:.8rem;color:var(--fg-secondary);margin:.35rem 0 0}
 </style>
-  <link rel="stylesheet" href="assets/site.css?v=4.9.68">
-  <script src="assets/theme-sync.js?v=4.9.68" defer></script>
-  <!-- 4.9.68 overrides: blok ini SETELAH semua <link> CSS agar menang atas assets/site.css -->
+  <link rel="stylesheet" href="assets/site.css?v=4.9.69">
+  <script src="assets/theme-sync.js?v=4.9.69" defer></script>
+  <!-- 4.9.69 overrides: blok ini SETELAH semua <link> CSS agar menang atas assets/site.css -->
   <style>
     :root { --fg: var(--fg-primary); --muted: var(--fg-secondary); }
     body.light-theme { --fg: #121212; --muted: #555555; }
@@ -1204,7 +1204,7 @@
       .manga-card .read-btn { opacity: 1; transform: none; }
     }
   
-    /* === Akino UI polish 4.9.68 (Kantor Web, 26 Des 2026) manga ===
+    /* === Akino UI polish 4.9.69 (Kantor Web, 26 Des 2026) manga ===
        Audit HP390/PC1280: retry 25px, view-all 40px, label bottom-nav
        8,8px, meta kartu HP 8px. Nav atas HP tetap 40px agar tidak overflow. */
     .retry-btn{min-height:44px;padding:.6rem 1.3rem;display:inline-flex;align-items:center;justify-content:center}
@@ -1366,11 +1366,11 @@
 }
 
 </style>
-  <link rel="stylesheet" href="assets/manga-dropdown.css?v=4.9.68">
-<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.68">
-<link rel="stylesheet" href="assets/akino-layout.css?v=4.9.68">
-<script src="assets/akino-motion.js?v=4.9.68" defer></script>
-<script src="assets/akino-layout.js?v=4.9.68" defer></script>
+  <link rel="stylesheet" href="assets/manga-dropdown.css?v=4.9.69">
+<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.69">
+<link rel="stylesheet" href="assets/akino-layout.css?v=4.9.69">
+<script src="assets/akino-motion.js?v=4.9.69" defer></script>
+<script src="assets/akino-layout.js?v=4.9.69" defer></script>
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Manga – Baca Manga Bahasa Indonesia di Akino Store</h1>
@@ -3190,7 +3190,7 @@
       if (img) { e.preventDefault(); e.stopPropagation(); img.classList.add('revealed'); }
     }, true);
 
-    console.log('📚 Manga App Ready 4.9.68 — auto-update 5 mnt (skip bila hidden)');
+    console.log('📚 Manga App Ready 4.9.69 — auto-update 5 mnt (skip bila hidden)');
   </script>
 
   <script>
@@ -3271,7 +3271,7 @@
 </script>
 
 <script>
-/* akino-ui-polish 4.9.68: reveal halus saat scroll (transform/opacity saja). */
+/* akino-ui-polish 4.9.69: reveal halus saat scroll (transform/opacity saja). */
 (function(){try{
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!('IntersectionObserver' in window))return;
@@ -3291,8 +3291,8 @@
   scan();
 }catch(e){}})();
 </script>
-<script src="assets/stock-unlimited-ad.js?v=4.9.68" defer></script>
-<script src="assets/manga-dropdown.js?v=4.9.68" defer></script>
-<script src="/notif-stock.js?v=4.9.68" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.69" defer></script>
+<script src="assets/manga-dropdown.js?v=4.9.69" defer></script>
+<script src="/notif-stock.js?v=4.9.69" defer></script>
 </body>
 </html>
