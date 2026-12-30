@@ -238,3 +238,11 @@ body.ak-cpm .service-card .badge-category,body.ak-cpm .service-card .option-badg
 body.ak-cpm .service-card .btn-order-group{display:flex!important;gap:.45rem;flex-wrap:nowrap}
 body.ak-cpm .service-card .btn-order{flex:1;min-height:42px!important;padding:.5rem .4rem!important;font-size:.85rem!important;border-radius:12px!important}
 body.ak-cpm .service-card .cpm-addcart{width:100%;min-height:42px!important;padding:.5rem .4rem!important;font-size:.85rem!important;margin-top:.45rem!important;border-radius:12px!important}
+
+/* Lightbox/overlay wajib di atas navbar(900)/toolbar(800)/bottomnav(950) — klik foto stock tidak tumpang tindih (30 Des 2026) */
+.unlimited-lightbox{z-index:1100!important}
+.unlimited-lb-close{z-index:1110!important}
+.unlimited-cart-drawer{z-index:1150!important}
+.share-sheet{z-index:1200!important}
+.lightbox{z-index:1100!important}
+.lightbox-close{z-index:1110!important}
