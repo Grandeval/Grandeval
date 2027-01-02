@@ -23,9 +23,19 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/pro.css?v=4">
-  <script src="assets/order-qr.js?v=4.9.70" defer></script>
-<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.70">
-<script src="assets/akino-motion.js?v=4.9.70" defer></script>
+  <script src="assets/order-qr.js?v=4.9.72" defer></script>
+<link rel="stylesheet" href="assets/akino-theme.css?v=4.9.72">
+<script src="assets/akino-motion.js?v=4.9.72" defer></script>
+<style>
+    /* === Akino UI polish v4.9.72 (Kantor Web, 2 Jan 2027) contoh qr menu ===
+       Audit HP390/PC1280: link katalog 17px, tombol Tambah 29px. Overflow X 0, layout rapi. */
+    .biz-strip a,.biz-footer a{min-height:44px;display:inline-flex;align-items:center;touch-action:manipulation}
+    .qr-add{min-height:44px;touch-action:manipulation}
+    :focus-visible{outline:2px solid #bc3f08;outline-offset:2px;border-radius:6px}
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    }
+</style>
 </head>
 <body class="biz biz--warung">
   <div class="biz-strip"><div class="p-wrap biz-strip-inner"><span class="biz-strip-brand"><i class="fas fa-qrcode"></i> Warung Bu Tini</span><a href="mini-landing.html#qr-menu"><i class="fas fa-arrow-left"></i> Kembali ke katalog</a></div></div>
@@ -68,6 +78,6 @@
 
     <div class="biz-footer"><span>Dibuat oleh Akino Store · Warung Bu Tini</span><a href="mini-landing.html#qr-menu">Lihat katalog digital &amp; QR menu</a></div>
   </main>
-<script src="assets/stock-unlimited-ad.js?v=4.9.70" defer></script>
+<script src="assets/stock-unlimited-ad.js?v=4.9.72" defer></script>
 </body>
 </html>
